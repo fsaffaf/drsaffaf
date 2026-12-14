@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Understanding the Main Claim of an Argument | ORLD 5050</title>
+
+    <meta
+        name="description"
+        content="Learn how to identify the main claim of an argument and understand how supporting reasons and evidence connect to it.">
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   LEARNING OBJECTIVES
+========================= */
+
+.learning-objectives{
+    background:#e8f4fc;
+    border-left:5px solid #084f8c;
+    padding:16px 20px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+.learning-objectives strong{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:0;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:28px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.highlight{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    padding-left:25px;
+}
+
+ol{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+
+<div class="container">
+
+    <h1>The Main Claim</h1>
+
+
+    <!-- =========================
+         OVERVIEW
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Overview</h2>
+
+        <p>
+            A <strong>claim</strong> is a statement that expresses what someone
+            believes, thinks should happen, or wants others to accept. It is an
+            opinion on how things should be done.
+        </p>
+
+        <p>A claim answers questions such as:</p>
+
+        <ul>
+            <li>What should happen?</li>
+            <li>What method should be used?</li>
+            <li>What should change?</li>
+        </ul>
+
+        <div class="highlight">
+            <p>
+                <strong>A claim is not a fact.</strong> A fact is a piece of
+                collected data. A fact is something that cannot be debated.
+            </p>
+
+            <p>
+                <strong>A claim is not a topic.</strong> A topic identifies the
+                subject someone is discussing. A topic does not express a
+                specific opinion.
+            </p>
+        </div>
+
+        <p>
+            Your goal is not to choose the biggest topic. Your goal is to choose
+            a specific issue about which you have something meaningful to say
+            and can realistically find information to explore.
+        </p>
+
+    </section>
+
+
+    <div class="argument-map">
+        <img
+            src="../map/fullmap.jpg"
+            alt="Argument Map showing a main claim, subclaims, premises, evidence, counterarguments, and rebuttals"
+        >
+    </div>
+    <!-- =========================
+         REQUIREMENTS
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Three Requirements of a Claim</h2>
+
+        <p>
+            A claim has three main requirements. It must be something people can
+            disagree on, it must pick a side, and it must be specific.
+        </p>
+
+        <h3>It Must Be Debatable</h3>
+
+        <p>
+            A claim should express a position that reasonable people could
+            discuss or disagree about. If everyone must accept the statement as
+            true, it is probably a fact rather than a claim.
+        </p>
+
+        <h3>It Must Pick a Side</h3>
+
+        <p>
+            A claim cannot say “either way is good.” It must clearly state which
+            option is best.
+        </p>
+
+        <h3>It Must Be Clear and Specific</h3>
+
+        <p>
+            The reader should understand what the person is saying. Avoid
+            statements that are too vague or confusing. A claim does not have
+            to be complicated. A short, direct statement is often easier to
+            understand and evaluate than a long, complicated one.
+        </p>
+
+        <div class="highlight">
+            <p><strong>Unclear</strong><br>
+            Technology is good.</p>
+
+            <p><strong>Clearer</strong><br>
+            Companies should use technology to make employee training easier
+            to access.</p>
+        </div>
+
+        <p>
+            A useful claim gives people something specific to consider. The
+            person making the claim should be able to explain why it makes
+            sense.
+        </p>
+
+        <div class="highlight">
+            <p><strong>Too Vague</strong><br>
+            Employee training is important.</p>
+
+            <p><strong>Stronger</strong><br>
+            Companies should provide cybersecurity training to all new
+            employees before they begin working with customer information.</p>
+        </div>
+
+        <p>
+            The stronger statement identifies a specific action that a company
+            could consider. Someone could discuss whether the action is
+            necessary, practical, or effective.
+        </p>
+
+    </section>
+
+
+
+<!-- =========================
+     DEVELOP A MAIN CLAIM
+========================== -->
+
+<!-- =========================
+     DEVELOP A MAIN CLAIM
+========================== -->
+
+<section class="card">
+
+    <h2>How to Develop a Main Claim</h2>
+
+    <p>
+        A main claim is an arguable recommendation that explains what
+        you think should happen and why. A strong main claim takes a
+        clear position, identifies a specific business application,
+        and provides reasons to support the recommendation.
+    </p>
+
+    <p>
+        Follow these five steps to develop a main claim for your
+        argumentative essay.
+    </p>
+
+    <hr>
+
+    <h3>Step 1: Choose Your Program</h3>
+
+    <p>
+        Begin by identifying your graduate program. Your program will
+        help you focus on issues, decisions, and practices that are
+        relevant to your field of study.
+    </p>
+
+    <p>Ask yourself:</p>
+
+    <ul>
+        <li>What field am I studying?</li>
+        <li>
+            What kinds of decisions or problems matter in this field?
+        </li>
+        <li>
+            What practices or approaches in this field could be
+            improved?
+        </li>
+    </ul>
+
+    <div class="highlight">
+        <p>
+            <strong>Goal:</strong> Establish a starting point for an
+            argument that is relevant to your graduate program.
+        </p>
+    </div>
+
+    <hr>
+
+    <h3>Step 2: Choose Your Position</h3>
+
+    <p>
+        Decide what you think someone should do, change, prioritize,
+        require, or stop doing. Your position is the central
+        recommendation you will defend in your essay.
+    </p>
+
+    <p>
+        A position is more than a topic. For example, "data analytics
+        in business" identifies a topic, but it does not communicate
+        what you believe should happen.
+    </p>
+
+    <p>Ask yourself:</p>
+
+    <ul>
+        <li>What do I think should happen?</li>
+        <li>
+            What practice or decision do I want to support or challenge?
+        </li>
+        <li>
+            What should an organization or decision-maker do differently?
+        </li>
+        <li>
+            Could a reasonable person disagree with my position?
+        </li>
+    </ul>
+
+    <h3>Example</h3>
+
+    <div class="highlight">
+
+        <p>
+            <strong>Topic</strong><br>
+            Data analytics in business
+        </p>
+
+        <p>
+            <strong>Position</strong><br>
+            We should require data analysts to disclose the limitations
+            of their analytical methods.
+        </p>
+
+    </div>
+
+    <p>
+        The position gives you something specific to argue for. You
+        will use evidence and reasoning to explain why your
+        recommendation is justified.
+    </p>
+
+    <hr>
+
+    <h3>Step 3: Choose Your Industry</h3>
+
+    <p>
+        Identify the industry where you want to apply your position.
+        An industry is a broad area of business or professional
+        activity, such as healthcare, banking, retail, manufacturing,
+        education, or information technology.
+    </p>
+
+    <p>
+        Choosing an industry helps you move from a general
+        recommendation to a context that is more relevant to your
+        argument.
+    </p>
+
+    <p>Ask yourself:</p>
+
+    <ul>
+        <li>Which industry would be affected by my recommendation?</li>
+        <li>
+            In what industry would this recommendation be useful or
+            important?
+        </li>
+        <li>
+            Which industry would give me access to relevant examples
+            and credible evidence?
+        </li>
+    </ul>
+
+    <h3>Example</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Level</th>
+                <th>Focus</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>General topic</td>
+                <td>Data analytics</td>
+            </tr>
+            <tr>
+                <td>Industry</td>
+                <td>Retail</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        Selecting retail gives you a specific industry in which to
+        examine your recommendation. Your next step is to identify
+        the particular business application you will focus on.
+    </p>
+
+    <hr>
+
+    <h3>Step 4: Choose Your Business Application</h3>
+
+    <p>
+        Narrow your focus further by identifying a specific business
+        application, system, process, or organizational activity
+        within your chosen industry.
+    </p>
+
+    <p>
+        The industry tells your reader <strong>where</strong> your
+        argument applies. The business application tells your reader
+        <strong>what specifically</strong> you will examine within
+        that industry.
+    </p>
+
+    <p>Ask yourself:</p>
+
+    <ul>
+        <li>What specific process or system will I focus on?</li>
+        <li>
+            Where would my recommendation be used within this industry?
+        </li>
+        <li>
+            Can I find credible evidence about this application?
+        </li>
+        <li>
+            Is the application specific enough to guide my research?
+        </li>
+    </ul>
+
+    <h3>Example</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Level</th>
+                <th>Focus</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>General topic</td>
+                <td>Data analytics</td>
+            </tr>
+            <tr>
+                <td>Industry</td>
+                <td>Retail</td>
+            </tr>
+            <tr>
+                <td>Business application</td>
+                <td>
+                    Customer behavior and purchasing pattern analysis
+                    systems in retail
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        This application gives you a concrete context for exploring
+        your position. You can now consider why your recommendation
+        would be beneficial in this setting.
+    </p>
+
+    <div class="highlight">
+        <p>
+            <strong>Remember:</strong> You do not need to identify a
+            particular company unless your argument requires it.
+            Focus on a specific application that you can investigate
+            using credible evidence.
+        </p>
+    </div>
+
+    <hr>
+
+    <h3>Step 5: Choose Three Reasons Why</h3>
+
+    <p>
+        Identify three distinct reasons why your recommendation is
+        justified. These reasons explain why someone should agree
+        with your position and provide the foundation for your essay.
+    </p>
+
+    <p>
+        Think about the benefits your recommendation could produce,
+        the problems it could prevent, or the improvements it could
+        support.
+    </p>
+
+    <p>Ask yourself:</p>
+
+    <ul>
+        <li>What benefits could this recommendation produce?</li>
+        <li>What problems could it prevent or reduce?</li>
+        <li>How could it improve decisions or business practices?</li>
+        <li>Why should someone agree with my recommendation?</li>
+    </ul>
+
+    <p>
+        Choose three different reasons. Each reason should contribute
+        a distinct point rather than repeat the same idea using
+        different words.
+    </p>
+
+    <h3>Example</h3>
+
+    <p>
+        Consider the position that data analysts should disclose the
+        limitations of their analytical methods.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reason</th>
+                <th>Why It Matters</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Reason 1</td>
+                <td>
+                    Improve the accuracy of business decisions.
+                </td>
+            </tr>
+            <tr>
+                <td>Reason 2</td>
+                <td>
+                    Reduce operational costs and wasted resources.
+                </td>
+            </tr>
+            <tr>
+                <td>Reason 3</td>
+                <td>
+                    Identify patterns and trends that managers might
+                    overlook.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight">
+        <p>
+            <strong>Important:</strong> These reasons are starting
+            points for your argument, not facts you can automatically
+            assume are true. You will need credible evidence to
+            demonstrate that each reason supports your recommendation.
+        </p>
+    </div>
+
+    <hr>
+
+    <h3>Putting It All Together</h3>
+
+    <p>
+        Once you have selected your program, position, industry,
+        business application, and three reasons, combine your
+        selections into a clear main claim.
+    </p>
+
+    <div class="highlight">
+
+        <p>
+            <strong>Main Claim Structure</strong>
+        </p>
+
+        <p>
+            I think we should <strong>[recommended action]</strong>
+            because it will <strong>[reason 1]</strong>,
+            <strong>[reason 2]</strong>, and
+            <strong>[reason 3]</strong>.
+        </p>
+
+        <p>
+            <strong>Scope Statement</strong>
+        </p>
+
+        <p>
+            To narrow my scope, I will focus on
+            <strong>[specific business application]</strong>
+            in the <strong>[chosen industry]</strong> industry.
+        </p>
+
+    </div>
+
+    <h3>Completed Example</h3>
+
+    <div class="highlight">
+
+        <p>
+            <strong>Main Claim</strong>
+        </p>
+
+        <p>
+            I think we should require data analysts to disclose the
+            limitations of their analytical methods because it will
+            improve the accuracy of business decisions, reduce
+            operational costs and wasted resources, and identify
+            patterns and trends that managers might overlook.
+        </p>
+
+        <p>
+            <strong>Industry</strong><br>
+            Retail
+        </p>
+
+        <p>
+            <strong>Business Application</strong><br>
+            Customer behavior and purchasing pattern analysis systems
+            in retail
+        </p>
+
+    </div>
+
+    <hr>
+
+    <h3>What Comes Next?</h3>
+
+    <p>
+        Your main claim establishes what you think should happen,
+        why you think it should happen, and where you will apply
+        your argument. The next step is to research your reasons
+        and find credible evidence to support them.
+    </p>
+
+    <p>
+        As you research, consider whether the available evidence
+        supports your position, challenges it, or suggests that
+        your claim needs to be revised.
+    </p>
+
+    <div class="highlight">
+        <p>
+            <strong>Key takeaway:</strong> A strong main claim
+            presents a clear recommendation, three distinct reasons
+            for that recommendation, and a specific business
+            application within a chosen industry.
+        </p>
+    </div>
+
+</section>
+
+
+    <!-- =========================
+         MANAGEABLE AND SEARCHABLE
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Is Your Topic Manageable and Searchable?</h2>
+
+        <p>
+            Choosing a topic is not just about finding something interesting.
+            You also need to choose something you can realistically explore and
+            find information about.
+        </p>
+
+        <p>
+            A topic may sound important but still be too large to address in
+            one assignment. For example, explaining how cybersecurity affects
+            every business around the world would require far more time and
+            information than you have available.
+        </p>
+
+        <p>
+            A strong topic gives you enough to explore without requiring you to
+            solve an entire industry's problems.
+        </p>
+
+
+        <h3>1. Choose Something You Can Realistically Address</h3>
+
+        <div class="highlight">
+            <p>
+                <strong>Ask yourself:</strong> Could I meaningfully explore
+                this issue in one assignment, or would I need an entire book
+                to cover it?
+            </p>
+        </div>
+
+        <p>
+            Some topics involve too many questions, groups, or problems to
+            address at once.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Too Large to Manage Easily</th>
+                    <th>More Manageable</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>How can we eliminate cybercrime?</td>
+                    <td>
+                        Should businesses require employees to complete
+                        cybersecurity training annually?
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>How can leaders make every employee happy?</td>
+                    <td>
+                        Should managers offer employees more frequent
+                        performance feedback?
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>How can data analytics solve business problems?</td>
+                    <td>
+                        Should companies use employee turnover data to identify
+                        departments that may need additional support?
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        How will artificial intelligence change the entire
+                        economy?
+                    </td>
+                    <td>
+                        Should organizations allow employees to use approved
+                        AI tools for routine administrative tasks?
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            The more manageable topics focus on a particular decision,
+            practice, or problem.
+        </p>
+
+        <p>
+            You are not expected to solve cybersecurity, fix every workplace,
+            or explain the future of technology. You are exploring one issue
+            and developing a clear position about it.
+        </p>
+
+
+        <h3>2. Make Sure You Can Find Information</h3>
+
+        <p>
+            A topic may be specific and interesting but still be difficult to
+            research.
+        </p>
+
+        <p>
+            For example, you might want to argue that your employer should
+            change its cybersecurity policies because employees are making too
+            many mistakes. Investigating that claim might require access to
+            private security reports, internal company policies, employee
+            records, or confidential incident data.
+        </p>
+
+        <p>
+            You may not have permission to access that information. Even if
+            you work for the organization, you should not assume that you can
+            use its private information for a class assignment.
+        </p>
+
+        <p>
+            Instead, choose a topic you can explore using information that is
+            publicly available, such as:
+        </p>
+
+        <ul>
+            <li>Published research articles</li>
+            <li>Government reports and statistics</li>
+            <li>Public company reports</li>
+            <li>Professional and industry publications</li>
+            <li>Publicly available case studies</li>
+            <li>
+                Information published by recognized professional
+                organizations
+            </li>
+        </ul>
+
+        <p>
+            For example, instead of trying to prove that employees at your
+            company frequently fall for phishing emails, you could explore
+            whether organizations should conduct regular phishing-awareness
+            training using published research and publicly available reports.
+        </p>
+
+        <div class="learning-objectives">
+            <strong>Important</strong>
+            <p>
+                Do not choose a topic that requires confidential company
+                information, private employee records, or unauthorized access
+                to internal systems. You should be able to investigate your
+                topic without requesting special access to an employer's data.
+            </p>
+        </div>
+
+
+        <h3>3. Test Your Topic Before You Commit</h3>
+
+        <p>
+            Before settling on a claim, spend a few minutes searching for
+            information about your topic. You do not need to conduct all your
+            research yet. You are simply checking whether useful information
+            appears to be available.
+        </p>
+
+        <p>
+            Try searching Google Scholar, your university library, or a
+            reputable organization's website.
+        </p>
+
+        <p>
+            Use search terms that describe your specific issue.
+        </p>
+
+        <div class="highlight">
+            <p><strong>Example: Cybersecurity</strong></p>
+
+            <ul>
+                <li>
+                    <strong>Broad search:</strong> cybersecurity
+                </li>
+                <li>
+                    <strong>More focused search:</strong>
+                    employee cybersecurity training
+                </li>
+                <li>
+                    <strong>More useful search:</strong>
+                    research on effectiveness of employee cybersecurity
+                    training
+                </li>
+            </ul>
+        </div>
+
+        <p>
+            Look for evidence that researchers or professionals have studied
+            the issue. Check whether you can find articles, reports, or other
+            sources that could help you understand the topic.
+        </p>
+
+        <p>
+            If your searches produce little useful information, try changing
+            your search terms or choosing a related topic.
+        </p>
+
+        <p>
+            A topic is not researchable just because you can find a few
+            websites mentioning it. You need a reasonable path toward finding
+            credible information that can help you evaluate your position.
+        </p>
+
+
+        <h3>4. Use Four Questions to Evaluate Your Topic</h3>
+
+        <p>
+            Before choosing your final topic, ask yourself:
+        </p>
+
+        <ol>
+            <li>
+                <strong>Specific:</strong> Can I describe the exact issue I
+                want to explore in one sentence?
+            </li>
+
+            <li>
+                <strong>Manageable:</strong> Can I address this issue within
+                the scope of one course assignment?
+            </li>
+
+            <li>
+                <strong>Searchable:</strong> Can I find credible, publicly
+                available information about this issue?
+            </li>
+
+            <li>
+                <strong>Appropriate:</strong> Can I research this issue
+                without needing confidential company information or
+                unauthorized access to private data?
+            </li>
+        </ol>
+
+        <div class="highlight">
+            <p>
+                <strong>If you answer no to any of these questions, revise
+                your topic before moving forward.</strong>
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         REVISION
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Your First Claim Does Not Have to Be Perfect</h2>
+
+        <p>
+            Writing often involves exploring an idea, learning more about it,
+            and revising what you think. You do not need to prove your claim
+            before you begin, but you should be willing to examine information
+            that might support or challenge your initial position.
+        </p>
+
+        <p>
+            A clear claim helps people understand exactly what is being
+            proposed or discussed. Without one, a conversation can become
+            unfocused because people may not know exactly what point they are
+            considering.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         CLAIM GENERATOR
+    ========================== -->
+
+    <section class="card">
+
+        <h2>Main Claim Generator</h2>
+
+        <p>
+            Ready to develop your own claim? Use the Main Claim Generator to
+            move from a general topic to a more focused, researchable claim.
+        </p>
+
+        <p>
+            The tool will guide you through identifying your topic, narrowing
+            your focus, and developing a position you can explore using
+            credible evidence.
+        </p>
+
+    <p>
+        <a href="../tools/claimselector.html" class="button">
+            Open the Main Claim Generator
+        </a>
+    </p>
+</section>
+</div>
+
+    
