@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Research Design Selector</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f4f6f9;
+  color: #222222;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: none;
+}
+
+.design-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.glass {
+  width: 100%;
+  max-width: 720px;
+  padding: 2.5rem;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.glass h2 {
+  margin: 0 0 0.75rem;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #0e68b3;
+}
+
+.glass p {
+  margin: 0 0 2rem;
+  text-align: center;
+  color: #444444;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* QUESTION ROWS */
+
+.question-row {
+  margin-bottom: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.question-row.hidden {
+  display: none;
+}
+
+.question-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: #0e68b3;
+}
+
+.question-number {
+  color: #0e68b3;
+  margin-right: 0.4rem;
+}
+
+/* OPTIONS */
+
+.feature-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.feature-option {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  color: #222222;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.feature-option:hover {
+  background: #f0f7fc;
+  border-color: #0e68b3;
+  transform: translateY(-1px);
+}
+
+.feature-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #0e68b3;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.feature-title {
+  font-weight: 600;
+  color: #0e68b3;
+}
+
+.feature-subtitle {
+  font-size: 0.85rem;
+  color: #555555;
+  margin-top: 0.15rem;
+}
+
+/* ERROR MESSAGE */
+
+.error-message {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+
+  border-radius: 10px;
+  border: 1px solid #e5a4a4;
+  background: #fff1f1;
+
+  color: #9b1c1c;
+  line-height: 1.5;
+
+  animation: fadeIn 0.2s ease;
+}
+
+.error-message.show {
+  display: block;
+}
+
+/* RESULT PANEL */
+
+.result-panel {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+
+  border-radius: 12px;
+  border: 1px solid #b9d8ef;
+  background: #f0f7fc;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.3s ease;
+}
+
+.result-panel.correlation {
+  border-color: #d9e2ec;
+  background: #f4f6f9;
+}
+
+.result-panel.quasi {
+  border-color: #f0c58a;
+  background: #fff4e6;
+}
+
+.result-panel.true {
+  border-color: #b9d8ef;
+  background: #f0f7fc;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #555555;
+  margin-bottom: 0.4rem;
+}
+
+.result-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 650;
+  color: #0e68b3;
+}
+
+.result-description {
+  margin-top: 0.75rem;
+  color: #333333;
+  line-height: 1.8;
+}
+
+/* RESET BUTTON */
+
+.reset-button {
+  display: none;
+  width: 100%;
+  margin-top: 1rem;
+
+  border: 1px solid #0e68b3;
+  border-radius: 999px;
+  padding: 0.9rem 1.25rem;
+
+  background: #0e68b3;
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.reset-button:hover {
+  background: #2b6cb0;
+  border-color: #2b6cb0;
+  transform: translateY(-1px);
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .design-wrapper {
+    padding: 1rem;
+  }
+
+  .glass {
+    padding: 1.5rem;
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+  
+</head>
+
+<body>
+
+<div class="design-wrapper">
+
+  <div class="glass">
+
+    <h2>Research Design Selector</h2>
+
+    <p>
+      Answer each question to determine the research design.
+    </p>
+
+
+    <!-- ========================================= -->
+    <!-- QUESTION 1 -->
+    <!-- ========================================= -->
+
+    <div class="question-row" id="question1">
+
+      <div class="question-title">
+        <span class="question-number">1.</span>
+        Does the study have distinct groups?
+      </div>
+
+      <div class="feature-list">
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="groups"
+            id="groups"
+            onchange="handleGroups()"
+          >
+
+          <span>
+            <span class="feature-title">Yes</span>
+            <br>
+            <span class="feature-subtitle">
+              The research includes two or more distinct groups.
+            </span>
+          </span>
+        </label>
+
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="groups"
+            id="noGroups"
+            onchange="handleGroups()"
+          >
+
+          <span>
+            <span class="feature-title">No</span>
+            <br>
+            <span class="feature-subtitle">
+              The research does not include distinct groups.
+            </span>
+          </span>
+        </label>
+
+      </div>
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- QUESTION 2 -->
+    <!-- ========================================= -->
+
+    <div class="question-row hidden" id="question2">
+
+      <div class="question-title">
+        <span class="question-number">2.</span>
+        Were participants randomly assigned to groups?
+      </div>
+
+      <div class="feature-list">
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="assignment"
+            id="random"
+            onchange="handleAssignment()"
+          >
+
+          <span>
+            <span class="feature-title">Yes</span>
+            <br>
+            <span class="feature-subtitle">
+              The researcher randomly assigned participants to groups.
+            </span>
+          </span>
+        </label>
+
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="assignment"
+            id="noRandom"
+            onchange="handleAssignment()"
+          >
+
+          <span>
+            <span class="feature-title">No</span>
+            <br>
+            <span class="feature-subtitle">
+              Participants were not randomly assigned to groups.
+            </span>
+          </span>
+        </label>
+
+      </div>
+
+      <div id="assignmentError" class="error-message">
+        <strong>This combination is not possible.</strong><br>
+        Random assignment requires participants to be assigned to
+        distinct groups. Because you selected <strong>No Groups</strong>
+        in Question 1, select <strong>No</strong> for random assignment.
+      </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- QUESTION 3 -->
+    <!-- ========================================= -->
+
+    <div class="question-row hidden" id="question3">
+
+      <div class="question-title">
+        <span class="question-number">3.</span>
+        Does the study have strong research control?
+      </div>
+
+      <div class="feature-list">
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="control"
+            id="control"
+            onchange="handleControl()"
+          >
+
+          <span>
+            <span class="feature-title">Yes</span>
+            <br>
+            <span class="feature-subtitle">
+              Besides the independent variable, the researcher keep other factors as similar as possible between the groups.
+            </span>
+          </span>
+        </label>
+
+
+        <label class="feature-option">
+          <input
+            type="radio"
+            name="control"
+            id="noControl"
+            onchange="handleControl()"
+          >
+
+          <span>
+            <span class="feature-title">No</span>
+            <br>
+            <span class="feature-subtitle">
+              The researcher does not keep both groups similar as possible (besides the independent variable).
+            </span>
+          </span>
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- ========================================= -->
+    <!-- RESULT -->
+    <!-- ========================================= -->
+
+    <div id="resultPanel" class="result-panel">
+
+      <div class="result-label">
+        Research Design
+      </div>
+
+      <h3 id="result" class="result-title"></h3>
+
+      <div id="resultDescription" class="result-description"></div>
+
+    </div>
+
+
+    <!-- RESET -->
+
+    <button
+      id="resetButton"
+      class="reset-button"
+      onclick="resetSelector()"
+    >
+      Start Over
+    </button>
+
+  </div>
+</div>
+
+
+<script>
+
+/* =========================================
+   QUESTION 1
+   ========================================= */
+
+function handleGroups() {
+
+  const groups = document.getElementById("groups").checked;
+  const noGroups = document.getElementById("noGroups").checked;
+
+  const question2 = document.getElementById("question2");
+  const question3 = document.getElementById("question3");
+  const resultPanel = document.getElementById("resultPanel");
+
+  /*
+    Once Question 1 is answered,
+    Question 2 becomes visible.
+  */
+
+  if (groups || noGroups) {
+
+    question2.classList.remove("hidden");
+
+    /*
+      Reset Questions 2 and 3 if the student
+      changes their Question 1 answer.
+    */
+
+    document.getElementById("random").checked = false;
+    document.getElementById("noRandom").checked = false;
+
+    document.getElementById("control").checked = false;
+    document.getElementById("noControl").checked = false;
+
+    question3.classList.add("hidden");
+    resultPanel.style.display = "none";
+
+    document
+      .getElementById("assignmentError")
+      .classList.remove("show");
+  }
+}
+
+
+/* =========================================
+   QUESTION 2
+   ========================================= */
+
+function handleAssignment() {
+
+  const groups = document.getElementById("groups").checked;
+  const random = document.getElementById("random").checked;
+  const noRandom = document.getElementById("noRandom").checked;
+
+  const question3 = document.getElementById("question3");
+  const error = document.getElementById("assignmentError");
+
+  /*
+    IMPOSSIBLE COMBINATION:
+
+    No Groups + Random Assignment
+
+    Random assignment requires groups.
+  */
+
+  if (!groups && random) {
+
+    /*
+      Remove the invalid selection.
+    */
+
+    document.getElementById("random").checked = false;
+
+    /*
+      Show error message.
+    */
+
+    error.classList.add("show");
+
+    /*
+      Question 3 stays hidden.
+    */
+
+    question3.classList.add("hidden");
+
+    return;
+  }
+
+  /*
+    Valid Question 2 selection.
+  */
+
+  if (random || noRandom) {
+
+    error.classList.remove("show");
+
+    question3.classList.remove("hidden");
+  }
+}
+
+
+/* =========================================
+   QUESTION 3
+   ========================================= */
+
+function handleControl() {
+
+  const groups = document.getElementById("groups").checked;
+  const random = document.getElementById("random").checked;
+  const noRandom = document.getElementById("noRandom").checked;
+
+  const control = document.getElementById("control").checked;
+  const noControl = document.getElementById("noControl").checked;
+
+  /*
+    Only determine the design after
+    Question 3 has been answered.
+  */
+
+  if (control || noControl) {
+
+    determineDesign(
+      groups,
+      random,
+      noRandom,
+      control,
+      noControl
+    );
+  }
+}
+
+
+/* =========================================
+   DETERMINE DESIGN
+   ========================================= */
+
+/* =========================================
+   DETERMINE DESIGN
+   ========================================= */
+
+function determineDesign(
+  groups,
+  random,
+  noRandom,
+  control,
+  noControl
+) {
+
+  const resultPanel = document.getElementById("resultPanel");
+  const result = document.getElementById("result");
+  const description = document.getElementById("resultDescription");
+
+  /*
+    Remove previous result styling.
+  */
+
+  resultPanel.classList.remove(
+    "correlation",
+    "quasi",
+    "true"
+  );
+
+
+  /* =========================================
+     TRUE EXPERIMENT
+     
+     Groups = YES
+     Random assignment = YES
+     Strong control = YES
+     ========================================= */
+
+  if (groups && random && control) {
+
+    result.textContent = "True Experiment";
+
+    description.textContent =
+      "This design has distinct groups, random assignment, and strong research control. These features allow the researcher to make stronger conclusions about cause and effect.";
+
+    resultPanel.classList.add("true");
+  }
+
+
+  /* =========================================
+     QUASI-EXPERIMENT
+     
+     Any study with distinct groups that does
+     not meet ALL three requirements for a
+     true experiment is classified as quasi.
+     
+     This includes:
+     YES + YES + NO
+     YES + NO + YES
+     YES + NO + NO
+     ========================================= */
+
+  else if (groups) {
+
+    result.textContent = "Quasi-Experiment";
+
+    description.textContent =
+      "This design includes distinct groups but does not have all of the features required for a true experiment. Because at least one important feature—random assignment or strong research control—is missing, the design is classified as a quasi-experiment.";
+
+    resultPanel.classList.add("quasi");
+  }
+
+
+  /* =========================================
+     CORRELATIONAL — HIGH CONTROL
+     
+     Groups = NO
+     Random assignment = NO
+     Strong control = YES
+     
+     Strong control does NOT make this
+     experimental because there are no
+     distinct groups or random assignment.
+     ========================================= */
+
+  else if (noGroups && noRandom && control) {
+
+    result.textContent = "Correlational Study";
+
+    description.textContent =
+      "This is still a correlational study because the researcher is measuring naturally occurring variables rather than randomly assigning participants to groups. However, the study has strong research control, meaning the researcher has taken steps to control important outside influences.";
+
+    resultPanel.classList.add("correlation");
+  }
+
+
+  /* =========================================
+     CORRELATIONAL — LOW CONTROL
+     
+     Groups = NO
+     Random assignment = NO
+     Strong control = NO
+     ========================================= */
+
+  else if (noGroups && noRandom && noControl) {
+
+    result.textContent = "Correlational Study";
+
+    description.textContent =
+      "This design does not involve distinct groups or random assignment and does not have strong research control. It is used to examine relationships between naturally occurring variables rather than determine cause and effect.";
+
+    resultPanel.classList.add("correlation");
+  }
+
+
+  /* =========================================
+     SHOW RESULT
+     ========================================= */
+
+  resultPanel.style.display = "block";
+
+
+  /* =========================================
+     SHOW RESET BUTTON
+     ========================================= */
+
+  document.getElementById("resetButton").style.display = "block";
+
+
+  /* =========================================
+     SCROLL TO RESULT
+     ========================================= */
+
+  setTimeout(function() {
+
+    resultPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+
+  }, 100);
+}
+
+/* =========================================
+   RESET
+   ========================================= */
+
+function resetSelector() {
+
+  /*
+    Clear all selections.
+  */
+
+  document
+    .querySelectorAll('input[type="radio"]')
+    .forEach(function(input) {
+      input.checked = false;
+    });
+
+
+  /*
+    Hide Questions 2 and 3.
+  */
+
+  document
+    .getElementById("question2")
+    .classList.add("hidden");
+
+  document
+    .getElementById("question3")
+    .classList.add("hidden");
+
+
+  /*
+    Hide error.
+  */
+
+  document
+    .getElementById("assignmentError")
+    .classList.remove("show");
+
+
+  /*
+    Hide result.
+  */
+
+  document
+    .getElementById("resultPanel")
+    .style.display = "none";
+
+
+  /*
+    Hide reset button.
+  */
+
+  document
+    .getElementById("resetButton")
+    .style.display = "none";
+
+
+  /*
+    Return to top.
+  */
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+</script>
+
+</body>
+</html>
