@@ -1,307 +1,321 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inferential Test Selector (Responsive Grid Flow)</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AA 5221 Applied Analytics & Research Methods I</title>
 
-  <style>
-    body {
-      font-family: Verdana, Geneva, sans-serif;
-      background: #f7fbfd;
-      margin: 0;
-      padding: 30px;
-    }
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: transparent;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
 
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      background: white;
-      border-radius: 16px;
-      padding: 25px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.06);
-    }
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
 
-    h1 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
+/* NAV */
+.glass-nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(10, 15, 25, 0.6);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 8px 30px rgba(0,0,0,0.35);
+}
 
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: stretch;
-    }
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.7rem 1.5rem;
+  display: flex;
+}
 
-    .step {
-      background: #f0f8ff;
-      border: 1px solid #c6ddea;
-      border-radius: 12px;
-      padding: 15px;
-      min-height: 240px;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.2s ease;
-      opacity: 1;
-    }
+.nav-item {
+  flex: 1;
+  position: relative;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-    .step.active {
-      border: 2px solid #0d4a75;
-      box-shadow: 0 6px 18px rgba(13,74,117,0.15);
-      transform: translateY(-2px);
-    }
+  text-align: center;
 
-    .step.completed {
-      opacity: 0.5;
-    }
 
-    .step h3 {
-      font-size: 16px;
-      margin: 0 0 10px 0;
-    }
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
 
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 5px;
-    }
+  padding: 0.6rem 0;
+  cursor: pointer;
 
-    button {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: #0d4a75;
-      color: white;
-      cursor: pointer;
-      font-size: 14px;
-      width: 100%;
-    }
+}
 
-    button:hover {
-      opacity: 0.9;
-    }
+/* Divider */
+.nav-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);
+}
 
-    .result {
-      margin-top: 20px;
-      padding: 20px;
-      background: #eaf6fc;
-      border-radius: 12px;
-      border: 1px solid #c6ddea;
-      display: none;
-    }
+/* Glow */
+.nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: radial-gradient(circle, rgba(125,211,252,0.18), transparent 70%);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: 0.25s;
+}
 
-    .result-inner {
-      display: grid;
-      grid-template-columns: 3fr 1fr;
-      align-items: center;
-      gap: 15px;
-    }
+.nav-item:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
 
-    .test {
-      font-size: 22px;
-      font-weight: bold;
-    }
+.nav-item:hover {
+  color: white;
+}
 
-    .chi-square { color: #d00000; }
-    .ttest { color: #0057d9; }
-    .correlation { color: #0a7a2f; }
+/* Label */
+.nav-label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 
-    .startover {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 16px 20px;
-      border: none;
-      border-radius: 10px;
-      background: #333;
-      color: white;
-      cursor: pointer;
-      font-size: 18px;
-      width: auto;
-      justify-self: end;
-    }
+/* Underline */
+.nav-label::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7dd3fc, transparent);
+  transform: translateX(-50%);
+  transition: 0.25s;
+  opacity: 0;
+}
 
-    @media (max-width: 768px) {
-      body { padding: 15px; }
-      .flow { grid-template-columns: 1fr; }
-      .result-inner { grid-template-columns: 1fr; }
-      .startover { justify-self: start; }
-    }
-  </style>
+.nav-item:hover .nav-label::after {
+  width: 60%;
+  opacity: 1;
+}
+
+
+.nav-label span {
+  line-height: 1.1;
+}
+
+
+/* Dropdown */
+.dropdown-panel {
+  position: absolute;
+  top: 100%;
+  min-width: 220px;
+  background: rgba(15,15,30,0.95);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 0px;
+  display: none;
+}
+
+.dropdown:hover .dropdown-panel {
+  display: block;
+}
+
+.dropdown-panel a {
+  display: block;
+  padding: 0.7rem 1rem;
+  font-size: 0.7rem;
+  text-decoration: none;
+  color: rgba(255,255,255,0.85);
+}
+
+.dropdown-panel a:hover {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+/* Content */
+.home-container {
+  position: relative;
+  z-index: 1;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  color: white;
+  padding: 0 1.5rem;
+}
+
+/* Optional soft background halo behind title */
+.home-container::before {
+  content: "";
+  position: absolute;
+  width: min(520px, 80vw);
+  height: min(520px, 80vw);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(circle,
+      rgba(125, 211, 252, 0.14) 0%,
+      rgba(59, 130, 246, 0.07) 35%,
+      transparent 70%
+    );
+
+  filter: blur(18px);
+  z-index: -1;
+}
+
+.home-container h1 {
+  margin: 0;
+
+  font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(3.25rem, 8vw, 6.5rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1;
+
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dbeafe 48%,
+    #93c5fd 100%
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  text-shadow:
+    0 1px 12px rgba(255, 255, 255, 0.12);
+}
+
+.home-container p {
+  margin-top: 1.15rem;
+
+  font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 0.09em;
+
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.site-footer {
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+
+  text-align: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(226, 232, 240, 0.6);
+}
+
+  /* Remove hyperlink underline from navigation */
+.nav-item,
+.nav-item:visited,
+.nav-item:hover,
+.nav-item:active {
+  text-decoration: none;
+}  
+</style>
 </head>
+
 <body>
 
-<div class="container">
+<canvas id="starfield"></canvas>
 
-  <h1>Inferential Test Selector</h1>
+<nav class="glass-nav">
+  <div class="nav-inner">
 
-  <div class="flow">
-
-    <div class="step" id="step1">
-      <h3>What level of measurement is the data?</h3>
-      <div class="btn-group">
-        <button onclick="choose('measurement','categorical')">Categorical only (Chi-square tests)</button>
-        <button onclick="choose('measurement','cat_cont')">Categorical + Continuous (t-tests)</button>
-        <button onclick="choose('measurement','continuous')">Continuous only (Correlation)</button>
-      </div>
-    </div>
-
-    <div class="step" id="step2"></div>
-    <div class="step" id="step3"></div>
-
+<div class="nav-item dropdown">
+  <div class="nav-label">
+    <span>AA 5221 Course<br>Readings</span>
   </div>
-
-  <div class="result" id="resultBox">
-    <h3>Recommended Test</h3>
-    <div class="result-inner">
-      <div class="test" id="resultText"></div>
-      <button class="startover" id="startBtn" onclick="resetAll()">↻ Start Over</button>
-    </div>
+  <div class="dropdown-panel">
+    <a href="readings/defining_science.html">Defining Science</a>
+    <a href="readings/research_designs.html">Research Designs</a>
+    <a href="readings/typesofdata.html">Types of Data</a>
+    <a href="readings2/datacleaning.html">Data Cleaning</a>
+    <a href="readings/descriptive_statistics.html">Descriptive Statistics</a>
+    <a href="readings/inferential_statistics.html">Inferential Statistics</a>
+    <a href="readings/inferentialtesting.html">Inferential Statistics NEW</a>
   </div>
-
 </div>
+    
+<div class="nav-item dropdown">
+  <div class="nav-label">
+    <span>Interactive<br>Tools</span>
+  </div>
+  <div class="dropdown-panel">
+    <a href="interactivetools/research_design_selector.html">Research Design Selector</a>
+    <a href="interactivetools/hypothesis_writer.html">Hypothesis Writer</a>
+    <a href="interactivetools/level_of_measurement_converter.html">Level of Measurement Converter</a>
+    <a href="interactivetools/p_value_interpreter.html">P-Value Interpreter</a>
+    <a href="interactivetools/inferential_test_selector.html">Inferential Test Selector</a>
+  </div>
+</div>
+    <!-- AI Tutor -->
+    <a href="https://m365.cloud.microsoft/chat/?titleId=T_32948e9e-3e4e-07ef-1067-eb85a5badf73&source=embedded-builder" class="nav-item">
+      <div class="nav-label">
+        <span>🤖 <br>AI Tutor</span>
+      </div>
+    </a>
+
+
+  </div>
+</nav>
+
+<div class="home-container">
+<h1>DR. SAFFAF</h1>
+<p>Website for Falak Saffaf, PhD</p>
+</div>
+  
+<!-- ✅ Correct script -->
+<script src="assets/stars.js"></script>
+
+
+<div id="footer-placeholder"></div>
 
 <script>
-
-const state = {
-  measurement: null,
-  design: null,
-  normality: null
-};
-
-function setStepState(id, stateClass) {
-  const el = document.getElementById(id);
-  el.classList.remove('active','completed');
-  el.classList.add(stateClass);
-}
-
-function choose(type, value) {
-  state[type] = value;
-
-  if (type === 'measurement') renderStep2(value);
-  if (type === 'design') handleDesign(value);
-  if (type === 'normality') showResult();
-}
-
-function renderStep2(value) {
-  const step2 = document.getElementById('step2');
-  setStepState('step2','active');
-
-  if (value === 'categorical') {
-    step2.innerHTML = `
-      <h3>What are the details of the research design?</h3>
-      <div class="btn-group">
-        <button onclick="choose('design','two_var')">Association between two different variables</button>
-        <button onclick="choose('design','one_var')">Expected vs observed data for one variable</button>
-      </div>
-    `;
-  }
-
-  if (value === 'cat_cont') {
-    step2.innerHTML = `
-      <h3>What are the details of the research design?</h3>
-      <div class="btn-group">
-        <button onclick="choose('design','between')">Between-subjects</button>
-        <button onclick="choose('design','within')">Within-subjects</button>
-      </div>
-    `;
-  }
-
-  if (value === 'continuous') {
-    step2.innerHTML = `
-      <h3>What are the details of the research design?</h3>
-      <div class="btn-group">
-        <button onclick="choose('design','relationship')">Relationship between variables</button>
-      </div>
-    `;
-  }
-
-  document.getElementById('step3').innerHTML = '';
-}
-
-function handleDesign(value) {
-
-  if (state.measurement === 'categorical') {
-    let test = '';
-
-    if (value === 'two_var') test = 'Chi-Square Test of Independence';
-    if (value === 'one_var') test = 'Chi-Square Goodness of Fit';
-
-    setStepState('step1','completed');
-    setStepState('step2','completed');
-
-    showResult(test, 'chi-square');
-    return;
-  }
-
-  const step3 = document.getElementById('step3');
-  setStepState('step3','active');
-
-  step3.innerHTML = `
-    <h3>Is the data normally distributed?</h3>
-    <div class="btn-group">
-      <button onclick="choose('normality','normal')">Normal</button>
-      <button onclick="choose('normality','not_normal')">Not normal</button>
-    </div>
-  `;
-}
-
-function showResult(testOverride=null, typeOverride=null) {
-
-  let test = testOverride;
-  let type = typeOverride;
-
-  if (!test) {
-    if (state.measurement === 'cat_cont' && state.design === 'between' && state.normality === 'normal') {
-      test = 'Independent t-test'; type = 'ttest';
-    }
-    if (state.measurement === 'cat_cont' && state.design === 'between' && state.normality === 'not_normal') {
-      test = 'Mann–Whitney U'; type = 'ttest';
-    }
-    if (state.measurement === 'cat_cont' && state.design === 'within' && state.normality === 'normal') {
-      test = 'Dependent t-test'; type = 'ttest';
-    }
-    if (state.measurement === 'cat_cont' && state.design === 'within' && state.normality === 'not_normal') {
-      test = 'Wilcoxon Signed-Rank'; type = 'ttest';
-    }
-    if (state.measurement === 'continuous' && state.normality === 'normal') {
-      test = 'Pearson Correlation'; type = 'correlation';
-    }
-    if (state.measurement === 'continuous' && state.normality === 'not_normal') {
-      test = 'Spearman Correlation'; type = 'correlation';
-    }
-  }
-
-  setStepState('step1','completed');
-  setStepState('step2','completed');
-  setStepState('step3','completed');
-
-  const el = document.getElementById('resultText');
-  el.innerText = test;
-  el.className = 'test ' + type;
-
-  document.getElementById('resultBox').style.display = 'block';
-}
-
-function resetAll() {
-  state.measurement = null;
-  state.design = null;
-  state.normality = null;
-
-  document.getElementById('step2').innerHTML = '';
-  document.getElementById('step3').innerHTML = '';
-
-  document.getElementById('resultBox').style.display = 'none';
-
-  document.querySelectorAll('.step').forEach(s => {
-    s.classList.remove('active','completed');
-  });
-}
-
+  fetch("assets/footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    });
 </script>
-
+  
 </body>
 </html>
