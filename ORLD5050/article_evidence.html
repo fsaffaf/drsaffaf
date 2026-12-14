@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Evidence</title>
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   LEARNING OBJECTIVES
+========================= */
+
+.learning-objectives{
+    background:#e8f4fc;
+    border-left:5px solid #084f8c;
+    padding:16px 20px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+.learning-objectives strong{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:0;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:28px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.highlight{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    padding-left:25px;
+}
+
+ol{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+<main class="container">
+
+
+   </head>
+<body>
+
+<div class="container">
+
+    <h1>Evidence</h1>
+
+    <div class="card">
+        <h2>Overview</h2>
+
+        <p>
+            Evidence is essential to a strong argument. An argument may sound logical,
+            but without evidence to support its claims, it has little persuasive strength.
+            However, more evidence does not necessarily make an argument stronger.
+            The goal is to use an appropriate amount of high-quality evidence that directly
+            supports the argument. Too much evidence can overwhelm readers and make it
+            harder for them to identify the most important points.
+        </p>
+
+        <ul>
+            <li>Evidence can improve the quality of decisions.</li>
+            <li>Careful evaluation can reduce bias and errors in reasoning.</li>
+            <li>Credible evidence strengthens arguments and their defensibility.</li>
+            <li>Multiple sources can provide a more complete picture.</li>
+            <li>Quality, relevance, and limitations matter more than quantity alone.</li>
+        </ul>
+    </div>
+   
+<div class="card">
+    <div class="argument-map">
+        <img
+            src="../map/fullmap.jpg"
+            alt="Argument Map showing a main claim, subclaims, premises, evidence, counterarguments, and rebuttals"
+            style="display:block; width:100%; max-width:100%; height:auto; margin:20px auto;"
+        >
+    </div>
+</div>
+
+   
+    <div class="card">
+        <h2>Finding Articles</h2>
+
+        <h3>Step 1: Transform Subclaims into Research Questions</h3>
+
+        <p>
+            Once you identify your subclaims, turn each into a research question.
+            A clear question helps you identify what information to search for and
+            which sources are relevant.
+        </p>
+
+        <div class="highlight">
+            <strong>Subclaim</strong>
+            A four-day workweek can improve employee well-being.
+            <br><br>
+
+            <strong>Research question:</strong>
+            Does a four-day workweek improve employee well-being?
+        </div>
+    </div>
+   
+    <div class="card">
+        <h3>Step 2: Identify the Keywords in the Research Question</h3>
+
+        <p>
+            A <strong>keyword</strong> represents an important concept in your research question.
+            <strong>Search terms</strong> are alternative words or phrases authors might use
+            to discuss that concept.
+        </p>
+
+        <p>
+            <strong>Research Question:</strong>
+            Does a four-day workweek improve employee well-being?
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Keyword</th>
+                    <th>Alternative Search Terms</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><strong>Four-day workweek</strong></td>
+                    <td>
+                        "four-day work week," "4-day workweek," "compressed workweek,"
+                        "reduced workweek," "shorter workweek," "reduced working hours"
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Employee</strong></td>
+                    <td>
+                        employees, workers, working adults, workforce, personnel, staff
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Well-being</strong></td>
+                    <td>
+                        "employee well-being," "employee wellbeing,"
+                        "psychological well-being," "workplace well-being,"
+                        "mental health," "life satisfaction," "work-life balance"
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><strong>Improve</strong></td>
+                    <td>
+                        improvement, effects, impact, influence, outcomes,
+                        benefits, association
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="highlight">
+            <strong>Research Tip:</strong>
+            You do not need to use every term in every search.
+            Start with the main concepts, then adjust your search
+            based on the articles you find.
+        </div>
+    </div>
+   
+    <div class="card">
+        <h3>Step 3: Search for Articles Using the Keywords</h3>
+
+        <p>Recommended research databases include:</p>
+
+        <ul>
+            <li><strong>Google Scholar</strong> for academic studies and scholarly books.</li>
+            <li><strong>University library databases</strong> for scholarly articles and research reports.</li>
+            <li><strong>Government publications</strong> for reports, guidance, and statistics.</li>
+            <li><strong>Professional organizations</strong> for standards and industry reports.</li>
+            <li><strong>Public case studies</strong> describing organizational implementations and outcomes.</li>
+        </ul>
+
+        <h3>Tips for Combining Keywords</h3>
+
+        <p>
+            Use <strong>OR</strong> to include alternative terms and
+            <strong>AND</strong> to combine different concepts.
+        </p>
+
+        <div class="highlight">
+            <strong>OR: Find Alternative Terms</strong>
+            <br><br>
+            "four-day workweek" OR "compressed workweek" OR "reduced working hours"
+        </div>
+
+        <div class="highlight">
+            <strong>AND: Combine Concepts</strong>
+            <br><br>
+            ("four-day workweek" OR "compressed workweek")
+            AND
+            ("employee well-being" OR "mental health" OR "job satisfaction")
+        </div>
+
+        <div class="highlight">
+            <strong>Find Research Studies</strong>
+            <br><br>
+
+            ("four-day workweek" OR "reduced working hours")
+            AND
+            ("employee well-being" OR "mental health")
+            AND
+            (study OR experiment OR evaluation)
+        </div>
+
+        <h3>Recommended Search Strategy</h3>
+
+        <ol>
+            <li><strong>Start broad.</strong> Search for four-day workweeks and alternative work schedules.</li>
+            <li><strong>Add related terms.</strong> Try mental health, stress, burnout, job satisfaction, and work-life balance.</li>
+            <li><strong>Look for research.</strong> Find studies that measure employee outcomes or compare different work schedules.</li>
+            <li><strong>Check the work hours.</strong> Determine whether employees work fewer total hours or fit their usual hours into four longer days.</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h3>Step 4: Organize Research by Subclaim</h3>
+
+        <p>
+            Have three folders: One for each subclaim. Store your articles based on which subclaim they support.?
+           Organize your research around the structure of your argument rather than storing
+            every source in one folder. Once you have found 8-10 articles for each subclaim, it is time to start evaluating their quality.
+           Finding an article about a topic does not automatically mean it supports your argument.
+            Evaluate each source in relation to the specific statement you need to establish.
+        </p>
+    </div>
+           <div class="card">
+              <h2>Step 5:Evaluate Articles Based Relevance, Credibility, and Evidence</h2>
+<h3>Step 5a: Is this article relevant?</h3>
+      <p>Ideally, you should be able to answer "Yes" to all of the questions below. If you cannot, think about whether or not this article is truly related to your subclaim.</p>
+
+<ul>
+    <li>Does the article provide information that directly helps explain or support your subclaim?</li>
+    <li>Does the research study the specific issue you are writing about?</li>
+    <li>Does the article examine the same type of people, workplace, industry, or situation discussed in your subclaim?</li>
+</ul>
+           </div>
+
+           <div class="card">
+       <h3>Step 5b: Is the author/ publisher of this article credible?</h3>
+      <p>Ideally, you should be able to answer "Yes" to all of the questions below. If you cannot, think about whether or not you can truly trust the article.</p>
+<ul>
+    <li>Does the author list a degree, professional license, or job title that shows they have experience in this subject?</li>
+    <li>Does the author work for a university, research center, government agency, or professional organization related to the topic?</li>
+    <li>Does the article say it is "peer-reviewed," meaning other experts checked the research before it was published?</li>
+    <li>Does the article include a reference list or links to the sources used to support its claims?</li>
+    <li>Can you find and check the original sources the author used?</li>
+    <li>Is the article published by a university, government agency, professional organization, or well-known research journal?</li>
+    <li>Does the publisher explain how it checks information for accuracy before publishing it?</li>
+    <li>Does the author or publisher sell a product, promote a service, or receive money from a group that could benefit from the article's claims?</li>
+    <li>Does the author explain any financial support or other connections that could affect how the information is presented?</li>
+</ul>
+           </div>
+
+           <div class="card">
+<h3>Step 5c: Does this article provide enough evidence?</h3>
+      <p>Ideally, you should be able to answer "Yes" to all of the questions below. If you cannot, think about whether or not this article truly provides enough evidence.</p>
+
+<ul>
+    <li>Does the article include research findings, numbers, data, or examples to support its claims?</li>
+    <li>Does the author explain how the research was done or how the information was collected?</li>
+    <li>Does the article link to research studies, reports, or other sources that you can check?</li>
+    <li>Do the results actually support what the author says, or does the author make claims that go beyond the evidence?</li>
+    <li>Does the research show that two things are connected, or does it provide evidence that one thing causes the other?</li>
+    <li>Does the author explain any problems or limits with the research that could affect the results?</li>
+    <li>Does the article explain how many people or cases were studied and how they were chosen, when this information is important?</li>
+    <li>Are the research methods appropriate for answering the question being studied?</li>
+    <li>Can you use the evidence in this article to support your specific subclaim?</li>
+    <li>Are there any limits to the research that make it difficult to use the findings to support your subclaim?</li>
+</ul>
+
+<p>Even a trustworthy article about your topic may have limits. These limits do not automatically make the article unreliable. However, you need to understand what the research can and cannot prove before using it to support your subclaim.</p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Concept</th>
+                    <th>Explanation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td><strong>Correlation vs. Causation</strong></td>
+                    <td>Two variables can be related without one causing the other. For example, a study may find that employees who work shorter weeks report greater well-being, but this does not automatically prove that shorter workweeks caused the improvement.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Sampling Bias</strong></td>
+                    <td>A research sample may differ systematically from the population the researcher wants to understand. For example, a survey about employee well-being that includes only volunteers may not represent all employees.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Ecological Fallacy</strong></td>
+                    <td>Group-level patterns do not necessarily apply to individuals. For example, finding that companies with shorter workweeks have higher productivity does not prove that every employee is more productive under that schedule.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Overgeneralization</strong></td>
+                    <td>An author draws conclusions that go beyond what the evidence supports. For example, a study of employees at one company may not justify a conclusion about all industries or workplaces.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Statistical Significance vs. Effect Size</strong></td>
+                    <td>A statistically significant finding is not necessarily large or practically important. For example, a study may find a statistically significant improvement in job satisfaction, but the actual improvement may be very small.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Misleading Data Displays</strong></td>
+                    <td>Graphs and visualizations can distort interpretation through truncated axes, missing labels, unclear denominators, or inappropriate scales. Check whether the display presents the data accurately and provides enough context to interpret the results.</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Out-of-Date Information</strong></td>
+                    <td>Information may no longer accurately reflect current conditions, standards, technologies, or practices. Whether a source is too old depends on the field and research question. For example, older research may still be useful for established psychological theories, while cybersecurity recommendations may need to reflect current threats and technologies.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+    </div>
+
+</div>
+
+</body>
+</html>
+
+    
