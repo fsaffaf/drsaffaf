@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Warrants</title>
+
+<style>
+/* BASE */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222222;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+/* PAGE TITLE */
+h1 {
+    text-align: left;
+    color: #666666;
+    font-size: 2.75rem;
+    font-weight: 200;
+    letter-spacing: .08em;
+    margin: 0 0 25px;
+}
+
+/* HEADINGS */
+h2 {
+    color: #0e68b3;
+    font-weight: 500;
+    margin: 0 0 22px;
+    padding-bottom: 6px;
+}
+
+h3 {
+    color: #0e68b3;
+    font-weight: 500;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+/* BODY TEXT */
+p {
+    line-height: 1.8;
+}
+
+/* CARDS */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #d9e2ec;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    animation: fadeUp .6s ease forwards;
+    transition: box-shadow .25s ease;
+    min-width: 0;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(14,104,179,.15);
+}
+
+/* IMAGES */
+.card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.image-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* CALLOUTS */
+.definition {
+    background: #ffffff;
+    border-left: 3px solid #0e68b3;
+    padding: 14px 18px;
+    margin: 20px 0 35px;
+}
+
+.highlight {
+    background: #f4f9fe;
+    border-left: 4px solid #0e68b3;
+    padding: 16px 20px;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+.button {
+    display: inline-block;
+    background: linear-gradient(135deg, #0e68b3, #1c84d8);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px rgba(14,104,179,.20);
+    transition: all .25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(14,104,179,.30);
+    background: linear-gradient(135deg, #095491, #0e68b3);
+}
+
+/* LISTS */
+ul, ol {
+    margin-left: 25px;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th {
+    background: #0e68b3;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #edf6ff;
+}
+
+/* SCATTERPLOTS */
+.scatterplot {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.scatterplot img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.scatterplot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.scatterplot-grid .scatterplot {
+    margin: 0;
+    min-width: 0;
+}
+
+/* OUTLIER EXAMPLES */
+.outlier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.outlier-example {
+    text-align: center;
+    min-width: 0;
+}
+
+.outlier-example h3 {
+    margin-top: 0;
+}
+
+.outlier-example img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto 0;
+    border-radius: 8px;
+}
+
+/* HORIZONTAL RULE */
+hr {
+    border: none;
+    height: 1px;
+    background: #d6e4f0;
+    margin: 30px 0;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 30px 14px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid {
+        grid-template-columns: 1fr;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: .95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+    
+    <h1>Warrants</h1>
+
+    <div class="card">
+        <h2>Overview</h2>
+
+        <p>
+            A <strong>warrant</strong> is the reasoning that explains why a premise supports a subclaim.
+            It connects the specific point you are making (premise) to the larger reason you are trying
+            to establish (subclaim).
+        </p>
+
+        <p>
+            In an argument, it is not enough to provide a premise and assume your audience will understand
+            why it matters. You must explain the connection between the premise and your subclaim.
+            The warrant makes that connection clear.
+        </p>
+
+        <div class="highlight">
+            <strong>Main claim:</strong> The overall position you want your audience to accept.<br>
+            <strong>Subclaims:</strong> The major reasons supporting your main claim.<br>
+            <strong>Premises:</strong> The specific statements that provide reasons to accept each subclaim.<br>
+            <strong>Warrants:</strong> The reasoning that explains why each premise supports its subclaim.
+        </div>
+
+        <p>
+            Think of a warrant as the explanation behind your reasoning. It helps your audience understand
+            why the information you have presented is relevant and how it contributes to your argument.
+        </p>
+    </div>
+
+<div class="card">
+    <div class="argument-map">
+        <img
+            src="../map/fullmap.jpg"
+            alt="Argument Map showing a main claim, subclaims, premises, evidence, counterarguments, and rebuttals"
+            style="display:block; width:100%; max-width:100%; height:auto; margin:20px auto;"
+        >
+    </div>
+</div>
+    
+    <div class="card">
+        <h2>How Does a Warrant Work?</h2>
+
+        <p>
+            A warrant connects a premise to its corresponding subclaim.
+            It explains why the premise provides a logical reason to accept the subclaim.
+        </p>
+
+        <h3>Example Argument</h3>
+
+        <div class="highlight">
+            <strong>Main Claim:</strong> Organizations should implement a four-day workweek.
+        </div>
+
+        <div class="highlight">
+            <strong>Subclaim:</strong> A four-day workweek can improve employee well-being.
+        </div>
+
+        <h3>Example Premise</h3>
+
+        <div class="highlight">
+            Providing employees with additional time away from work can help them manage personal
+            responsibilities and maintain a healthier work-life balance.
+        </div>
+
+        <h3>Example Warrant</h3>
+
+        <div class="highlight">
+            Employees who have sufficient time to manage their personal responsibilities and recover
+            from work-related demands are more likely to experience better overall well-being.
+        </div>
+
+        <p>
+            The premise identifies a specific benefit of additional time away from work.
+            The warrant explains why that benefit matters to employee well-being.
+            Together, they establish the reasoning behind the subclaim.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>What Does a Warrant Actually Explain?</h2>
+
+        <p>
+            A warrant answers the question:
+            <strong>"Why does this premise provide a good reason to believe my subclaim?"</strong>
+        </p>
+
+        <p>
+            When developing a warrant, you are explaining the relationship between two ideas.
+            You are showing your audience why the specific point identified in your premise
+            contributes to the larger point identified in your subclaim.
+        </p>
+
+        <h3>Questions to Help Develop a Warrant</h3>
+
+        <ul>
+            <li>Why does this premise matter to my subclaim?</li>
+            <li>How does the point identified in my premise contribute to the outcome described in my subclaim?</li>
+            <li>What relationship exists between the premise and the subclaim?</li>
+            <li>What would my audience need to understand to see why this premise supports my subclaim?</li>
+        </ul>
+
+        <div class="highlight">
+            <strong>Useful Test:</strong> If a reader asks, "So what? Why does that matter?",
+            your warrant should provide the explanation.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>How Do You Develop a Warrant?</h2>
+
+        <p>
+            Warrants are developed by thinking critically about the relationship between your premises
+            and subclaims. You are not simply repeating information from your research.
+            You are explaining the reasoning that connects the two.
+        </p>
+
+        <h3>Step 1: Identify Your Premise</h3>
+
+        <p>
+            Start with one premise that you have developed to support a particular subclaim.
+            Make sure you understand the specific point the premise is making.
+        </p>
+
+        <h3>Step 2: Identify Your Subclaim</h3>
+
+        <p>
+            Review the subclaim that the premise is intended to support.
+            Identify the larger reason or outcome that you are trying to establish.
+        </p>
+
+        <h3>Step 3: Explain the Connection</h3>
+
+        <p>
+            Ask yourself why the premise provides a reason to accept the subclaim.
+            Think about the relationship between the two statements.
+            Consider the underlying principle, process, or relationship that makes the premise relevant.
+        </p>
+
+        <h3>Step 4: Write Your Warrant</h3>
+
+        <p>
+            Write a statement that clearly explains the connection between the premise and the subclaim.
+            Your warrant should add reasoning rather than simply restating either statement.
+        </p>
+
+        <h3>Step 5: Check the Logic</h3>
+
+        <p>
+            Read your premise, warrant, and subclaim together.
+            Ask whether the warrant actually explains why the premise supports the subclaim.
+            If the connection is unclear, revise your reasoning.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Distinguish Between a Premise and a Warrant</h2>
+
+        <p>
+            Premises and warrants are closely related, but they serve different purposes.
+            A premise identifies a specific reason supporting a subclaim.
+            A warrant explains why that reason is relevant to the subclaim.
+        </p>
+
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td><strong>Subclaim</strong></td>
+                <td>Identifies a major reason supporting your main claim.</td>
+            </tr>
+            <tr>
+                <td><strong>Premise</strong></td>
+                <td>Identifies a specific point that helps establish the subclaim.</td>
+            </tr>
+            <tr>
+                <td><strong>Warrant</strong></td>
+                <td>Explains why the premise provides a logical reason to accept the subclaim.</td>
+            </tr>
+            <tr>
+                <td><strong>Evidence</strong></td>
+                <td>Provides research findings, facts, statistics, or expert information that supports the premise.</td>
+            </tr>
+        </table>
+
+        <div class="highlight">
+            <strong>Important:</strong> A warrant is not another piece of evidence.
+            It is the reasoning that explains the connection between your premise and subclaim.
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Do Warrants Need Evidence?</h2>
+
+        <p>
+            Warrants are based on reasoning, but they should still be logical and defensible.
+            Some warrants rely on widely accepted principles or relationships.
+            Others may involve assumptions that your audience does not automatically accept.
+        </p>
+
+        <p>
+            If your warrant depends on an assumption that is questionable or difficult to establish,
+            you may need additional research to support that reasoning.
+            For example, an audience may not automatically agree that a particular organizational
+            change will produce a specific employee or business outcome.
+        </p>
+
+        <p>
+            Consider whether your warrant is reasonable, whether it relies on an unsupported assumption,
+            and whether your audience would need additional information to accept the connection.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Final Considerations</h2>
+
+        <p>
+            Developing warrants requires you to explain the logic behind your argument.
+            Your premises identify the specific points you want to establish.
+            Your warrants explain why those points matter to your subclaims.
+        </p>
+
+        <p>
+            Before finalizing a warrant, ask yourself:
+        </p>
+
+        <ul>
+            <li>Does my warrant explain why the premise supports the subclaim?</li>
+            <li>Does it explain the relationship between the two statements?</li>
+            <li>Does it add reasoning rather than repeat the premise?</li>
+            <li>Is the reasoning logical and defensible?</li>
+            <li>Would my audience understand why the premise matters after reading the warrant?</li>
+        </ul
