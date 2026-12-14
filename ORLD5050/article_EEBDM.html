@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical, Evidence-Based Decision Making</title>
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   LEARNING OBJECTIVES
+========================= */
+
+.learning-objectives{
+    background:#e8f4fc;
+    border-left:5px solid #084f8c;
+    padding:16px 20px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+.learning-objectives strong{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:0;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:28px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.highlight{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    padding-left:25px;
+}
+
+ol{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+<div class="container">
+
+    <header>
+        <h1>Ethical, Evidence-Based Decision Making</h1>
+    </header>
+
+
+
+    <section class="card">
+        <h2>Overview</h2>
+
+        <ul>
+            <li>
+                EEBDM combines decisions, evidence, and ethics to support better decisions.
+            </li>
+            <li>
+                Decision-making is a process, not a random choice.
+            </li>
+            <li>
+                Evidence helps us understand what is likely to happen.
+            </li>
+            <li>
+                Ethics helps us think about what is right, fair, and responsible.
+            </li>
+            <li>
+                The EEBDM process helps decision-makers identify the decision,
+                examine options, consider stakeholders, evaluate evidence, consider
+                ethics, make a decision, and learn from the results.
+            </li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2>The Purpose of Ethical, Evidence-Based Decision-Making (EEBDM)</h2>
+
+        <p>
+            Organizations make decisions every day. These decisions affect
+            employees, customers, investors, and communities. They can also
+            affect whether an organization succeeds in the future.
+        </p>
+
+        <p>
+            Some decisions are routine. For example, a manager may create work
+            schedules or choose a supplier.Other decisions are much bigger and can affect an organization for
+            many years. Examples include launching a new product, entering a new
+            market, changing a department, using new technology, or responding
+            to a crisis.
+            Whether a decision is small or large, it can affect many people. Anyone affected by a decision is called a stakeholder.
+        </p>
+
+        <div class="highlight">
+            <strong class="blue-heading">Stakeholders</strong> are people or groups
+            who are affected by an organization's decisions.
+        </div>
+
+        <p>Stakeholders may include:</p>
+
+        <ul>
+            <li>Employees</li>
+            <li>Customers</li>
+            <li>Managers</li>
+            <li>Investors</li>
+            <li>Suppliers</li>
+            <li>Communities</li>
+            <li>Other groups</li>
+        </ul>
+
+        <p>
+            Identifying stakeholders helps decision-makers understand who may be
+            helped, harmed, or otherwise affected by each option.
+        </p>
+       <p>
+            Because decisions are so important, organizations need a good way
+            to make them.
+        </p>
+
+        <p>
+            People do not always use a clear process when making decisions.
+            They may rely on habits, traditions, personal experience, or limited
+            information. Sometimes these approaches work. Other times, they can
+            lead to mistakes, unfair decisions, or unnecessary risks.
+        </p>
+
+        <p>
+            Organizations today face many changes. New technology, changing
+            customer needs, competition, and different stakeholder concerns can
+            make decisions more difficult. Decision-makers need more than a gut
+            feeling or a simple rule. They need a way to gather information,
+            compare choices, explain their decisions, and learn from the results.
+        </p>
+
+        <div class="highlight">
+            <strong class="blue-heading">Ethical, Evidence-Based Decision-Making (EEBDM)</strong>
+            combines decisions, evidence, and ethics to help people make choices
+            that are both effective and responsible.
+        </div>
+
+        <p>
+            The goal is not to find a perfect answer. A perfect answer may not
+            exist. Instead, EEBDM helps decision-makers make the best choice they
+            can based on the information they have and the situation they are facing.
+        </p>
+    </section>
+
+
+    <!-- =========================
+         THREE PARTS
+    ========================== -->
+
+    <section class="card">
+        <h2>The Three Parts of EEBDM</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Part</th>
+                    <th scope="col">Question</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Decisions</strong></td>
+                    <td>What are our choices?</td>
+                </tr>
+                <tr>
+                    <td><strong>Evidence</strong></td>
+                    <td>What information can help us choose?</td>
+                </tr>
+                <tr>
+                    <td><strong>Ethics</strong></td>
+                    <td>What choice is right, fair, and responsible?</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            By using evidence and ethics together, organizations can make better
+            decisions, improve their work, build trust, and treat people fairly.
+        </p>
+
+        <h3>The EEBDM Process</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Step</th>
+                    <th scope="col">Question</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Identify the Decision</td>
+                    <td>What decision needs to be made?</td>
+                </tr>
+                <tr>
+                    <td>2. Identify the Options</td>
+                    <td>What could we do?</td>
+                </tr>
+                <tr>
+                    <td>3. Identify the Stakeholders</td>
+                    <td>Who could be affected?</td>
+                </tr>
+                <tr>
+                    <td>4. Gather and Evaluate Evidence</td>
+                    <td>What do we know, and can we trust it?</td>
+                </tr>
+                <tr>
+                    <td>5. Consider the Ethical Issues</td>
+                    <td>What is right, fair, and responsible?</td>
+                </tr>
+                <tr>
+                    <td>6. Compare Options and Decide</td>
+                    <td>Which option best meets our goals and responsibilities?</td>
+                </tr>
+                <tr>
+                    <td>7. Act, Evaluate, and Learn</td>
+                    <td>What happened, and what can we learn?</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+
+    <!-- =========================
+         DECISIONS
+    ========================== -->
+
+    <section class="card">
+        <h2>Decisions</h2>
+
+        <p>
+            An organizational decision means choosing what to do from two or more
+            possible choices. Every decision can have consequences.
+        </p>
+
+        <p>For example, a decision may affect:</p>
+
+        <ul>
+            <li>Money and profits</li>
+            <li>Employees</li>
+            <li>Customers</li>
+            <li>Legal requirements</li>
+            <li>The organization's reputation</li>
+            <li>The organization's future</li>
+        </ul>
+
+        <p>
+            Some decisions happen often and are part of everyday work. These might
+            include managing supplies or creating employee schedules.
+        </p>
+
+        <p>
+            Other decisions are much larger. They may involve major changes, large
+            investments, mergers, acquisitions, or new policies.
+        </p>
+
+        <p>
+            Some decision-making models assume that people can look at every
+            possible choice, collect all the information, and find the perfect
+            answer. In real life, this is usually not possible.
+        </p>
+
+        <p>Decision-makers often have:</p>
+
+        <ul>
+            <li>Limited time</li>
+            <li>Limited information</li>
+            <li>Limited resources</li>
+            <li>Limited ability to study every possible choice</li>
+        </ul>
+
+        <p>
+            Because of these limits, people often use <strong>satisficing</strong>.
+            Satisficing means choosing an option that meets the most important
+            needs, even if it is not perfect.
+        </p>
+
+        <div class="highlight">
+            <strong class="blue-heading">Satisficing Decision:</strong>
+            A choice that is not perfect, but is "good enough" for the situation.
+        </div>
+
+        <p>
+            Organizations often do not have enough time or money to carefully study
+            every possible choice. Leaders may also need to make a decision before
+            they have all the information.
+        </p>
+
+        <p>
+            For example, imagine that a human resources director needs to choose
+            a new computer system for hiring employees. There may be dozens of
+            systems to choose from. Looking at every system in great detail would
+            take a lot of time and money.
+        </p>
+
+        <p>
+            Instead, the director might decide what features are most important,
+            such as:
+        </p>
+
+        <ul>
+            <li>Cost</li>
+            <li>Security</li>
+            <li>Features</li>
+            <li>Ability to work with other systems</li>
+            <li>Ease of use</li>
+        </ul>
+
+        <p>
+            The director can then choose a system that meets the most important needs.
+        </p>
+
+        <p>
+            Satisficing does not mean making a bad decision. It is a practical way
+            to make decisions when time, information, or resources are limited.
+        </p>
+
+        <p>
+            In EEBDM, satisficing helps decision-makers focus on what matters most
+            to the organization, its stakeholders, and its ethical responsibilities.
+        </p>
+    </section>
+
+
+
+    <!-- =========================
+         EVIDENCE
+    ========================== -->
+
+    <section class="card">
+        <h2>Evidence</h2>
+
+        <p>
+            Evidence is information that helps people make decisions. It can help
+            decision-makers compare choices, understand possible results, identify
+            risks, and explain why they made a decision.
+        </p>
+
+        <div class="highlight">
+            <strong class="blue-heading">Evidence:</strong>
+            Information used to help guide a decision. Good evidence should be
+            relevant, trustworthy, and appropriate for the decision.
+        </div>
+
+        <p>Evidence can include:</p>
+
+        <ul>
+            <li>Organizational data</li>
+            <li>Financial reports</li>
+            <li>Market research</li>
+            <li>Industry information</li>
+            <li>Academic research</li>
+            <li>Professional knowledge</li>
+            <li>Feedback from stakeholders</li>
+            <li>Work performance data</li>
+            <li>Predictions and forecasts</li>
+            <li>Past experiences</li>
+        </ul>
+
+        <p>
+            However, not all information is good evidence.
+        </p>
+
+        <p>
+            Organizations often have more information than they know what to do
+            with. The challenge is deciding which information is actually useful.
+        </p>
+
+        <p>
+            Information becomes useful evidence when it is relevant to the decision
+            and comes from a source we can trust.
+        </p>
+
+        <h3>Questions to Ask About Evidence</h3>
+
+        <ul>
+            <li>Is this information related to the decision?</li>
+            <li>Can I trust this information?</li>
+            <li>Is the information accurate?</li>
+            <li>Does this information apply to this situation?</li>
+        </ul>
+
+        <div class="highlight">
+            The goal is not to collect as much information as possible.
+            <strong>The goal is to use the right information to help make the decision.</strong>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         ETHICS
+    ========================== -->
+
+    <section class="card">
+        <h2>Ethics</h2>
+
+        <p>
+            Organizations affect many people. These people may include employees,
+            customers, investors, suppliers, and members of the community.
+        </p>
+
+        <p>
+            Because organizational decisions can affect other people,
+            decision-makers need to think about more than business goals. They
+            also need to think about what is right, fair, and responsible.
+        </p>
+
+        <div class="highlight">
+            <strong class="blue-heading">Ethics:</strong>
+            Ways of thinking about what is right, fair, and responsible.
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Evidence</th>
+                    <th scope="col">Ethics</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>What is likely to happen?</td>
+                    <td>What should we do?</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            Evidence can help us understand what might happen if we make a certain
+            choice. Ethics helps us think about whether that choice is right and
+            responsible.
+        </p>
+
+        <p>
+            A decision can work well for an organization and still be unethical.
+        </p>
+
+        <p>
+            For example, an organization might make more money by cutting employee
+            pay. The decision could save money, but it could also create problems
+            for employees.
+        </p>
+
+        <p>
+            EEBDM asks decision-makers to think about both results and responsibility.
+        </p>
+
+        <h3>Before a Decision</h3>
+
+        <p>
+            Before making a decision, ethical thinking can help decision-makers
+            identify choices that should not be used, even if those choices could
+            provide benefits.
+        </p>
+
+        <p>
+            For example, an option might save money but treat people unfairly.
+            Ethics can help decision-makers recognize this problem before making
+            the choice.
+        </p>
+
+        <h3>After a Decision</h3>
+
+        <p>
+            Ethics can also be used after a decision is made.
+        </p>
+
+        <p>Organizations can ask:</p>
+
+        <ul>
+            <li>Did the decision match our values?</li>
+            <li>Did the decision treat people fairly?</li>
+            <li>Did anything unexpected happen?</li>
+            <li>Did the decision cause harm?</li>
+            <li>What can we learn from the experience?</li>
+        </ul>
+
+        <p>
+            This helps organizations learn from their decisions and improve in
+            the future.
+        </p>
+        <h3>Ethical Dilemmas</h3>
+
+        <div class="highlight">
+            An <strong class="blue-heading">ethical dilemma</strong> happens when
+            two or more important values conflict.
+        </div>
+
+        <p>
+            Ethical dilemmas are common in organizations. For example, an
+            organization may have to balance:
+        </p>
+
+        <ul>
+            <li>Profit and employee well-being</li>
+            <li>Transparency and confidentiality</li>
+            <li>Efficiency and fairness</li>
+            <li>Innovation and privacy</li>
+        </ul>
+
+        <p>
+            These situations can be difficult because there may not be an obvious
+            right answer.
+        </p>
+
+        <p>
+            Decision-makers must look carefully at their choices and think about
+            how each choice could affect different stakeholders.
+        </p>
+
+        <p>
+            EEBDM provides a structured way to think through these problems.
+    </section>
+
+</div>
