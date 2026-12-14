@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidence Organizer</title>
+<style>
+.article-tool {
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.5;
+}
+.article-tool h2 { color: #174a73; font-size: 22px; }
+.article-tool h3 { color: #0e68b3; font-size: 16px; margin-bottom: 8px; }
+.article-tool p { margin: 5px 0 12px; }
+.article-tool .intro {
+    background: #f4f9fe;
+    border-left: 4px solid #0e68b3;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+.article-tool .section {
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: white;
+}
+.article-tool .part-heading {
+    background: #174a73;
+    color: white;
+    border-radius: 7px;
+    padding: 12px 16px;
+    margin: 24px 0 14px;
+    font-size: 19px;
+}
+.article-tool .part-intro { color: #555; margin: 0 0 14px; }
+.article-tool .main-claim-box {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    padding: 18px;
+    border: 2px solid #0e68b3;
+    border-radius: 8px;
+    background: #f4f9fe;
+    text-align: center;
+}
+.article-tool .main-claim-box label { text-align: center; margin-top: 0; }
+.article-tool .main-claim-box textarea {
+    min-height: 75px;
+    text-align: center;
+    font-size: 16px;
+}
+.article-tool .subclaim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.article-tool .subclaim-card {
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    padding: 12px;
+    background: #fff;
+}
+.article-tool .subclaim-card label { margin-top: 0; }
+.article-tool .subclaim-card textarea { min-height: 110px; }
+.article-tool label {
+    display: block;
+    font-weight: bold;
+    color: #174a73;
+    margin: 12px 0 5px;
+}
+.article-tool input,
+.article-tool textarea,
+.article-tool select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #bdcbd8;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #fff;
+    color: #333;
+    margin-bottom: 5px;
+}
+.article-tool select { cursor: pointer; }
+.article-tool select option { color: #333; background-color: #fff; }
+.article-tool input::placeholder,
+.article-tool textarea::placeholder { color: #777; opacity: 1; }
+.article-tool textarea { min-height: 85px; resize: vertical; }
+.article-tool input:focus,
+.article-tool textarea:focus,
+.article-tool select:focus {
+    outline: 2px solid #0e68b3;
+    border-color: #0e68b3;
+}
+.article-tool .citation-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+}
+.article-tool .conditional-citation {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #d9e2ec;
+}
+.article-tool .evidence-box {
+    border: 1px solid #d9e2ec;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 16px 0;
+    background: #fafcfe;
+}
+.article-tool .required { color: #c45b18; }
+.article-tool .small-note { font-size: 13px; color: #555; }
+.article-tool .button-row { margin: 18px 0; }
+.article-tool button {
+    border: none;
+    border-radius: 5px;
+    padding: 11px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 5px 0;
+}
+.article-tool button:hover { opacity: .88; }
+.article-tool button:focus {
+    outline: 2px solid #174a73;
+    outline-offset: 2px;
+}
+.article-tool .primary { background: #0e68b3; color: white; }
+.article-tool .secondary { background: #e67e22; color: white; }
+.article-tool .reset,
+.article-tool .remove-evidence { background: #e9edf2; color: #333; }
+.article-tool .remove-evidence { font-size: 12px; padding: 7px 11px; }
+.article-tool .locked-claims {
+    background: #f4f9fe;
+    border: 1px solid #b9d3e8;
+    border-radius: 7px;
+    padding: 16px;
+    margin-bottom: 18px;
+}
+.article-tool .locked-claims h3 { margin-top: 0; }
+.article-tool .locked-claims p { margin: 8px 0; }
+.article-tool .claim-label { color: #174a73; font-weight: bold; }
+.article-tool .saved-article {
+    border: 1px solid #d9e2ec;
+    border-left: 4px solid #0e68b3;
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin: 12px 0;
+    background: #fff;
+}
+.article-tool .saved-article p { margin: 3px 0; }
+.article-tool .saved-article .edit-article { margin-top: 9px; }
+.article-tool .review-notes-row {
+    border-top: 2px solid #d9e2ec;
+    margin-top: 16px;
+    padding-top: 13px;
+}
+.article-tool .review-notes-row button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 13px 17px;
+    font-size: 15px;
+}
+.article-tool .output {
+    background: #f4f9fe;
+    border: 1px solid #b9d3e8;
+    border-radius: 7px;
+    padding: 18px;
+    margin-top: 25px;
+}
+.article-tool .output textarea {
+    min-height: 450px;
+    background: white;
+    line-height: 1.6;
+}
+.article-tool .status-message {
+    color: #174a73;
+    font-weight: bold;
+    margin: 12px 0;
+}
+.article-tool [hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+    .article-tool .section { padding: 12px; }
+    .article-tool .evidence-box { padding: 11px; }
+    .article-tool .subclaim-grid { grid-template-columns: 1fr; }
+    .article-tool .citation-grid { grid-template-columns: 1fr; gap: 0; }
+}
+</style>
+</head>
+<body>
+<div class="article-tool">
+
+    <!-- PAGE 1: CLAIMS -->
+    <section id="claimsPage">
+        <h2>Evidence Organizer</h2>
+        <div class="intro">
+            <strong>First, enter your main claim and the three subclaims that make up your argument. You will only need to do this once. After you continue, your claims will stay visible as a reference while you organize evidence from multiple articles.</strong>
+        </div>
+
+        <p class="part-intro">Enter your main claim and the three subclaims that support it. Review your statements before continuing because they will be locked in on the next page.</p>
+
+        <div class="section">
+            <div class="main-claim-box">
+                <label for="mainClaim">Main Claim <span class="required">*</span></label>
+                <textarea id="mainClaim" placeholder="Organizations should ..."></textarea>
+            </div>
+            <div class="subclaim-grid">
+                <div class="subclaim-card">
+                    <label for="subclaimA">Subclaim A <span class="required">*</span></label>
+                    <textarea id="subclaimA" placeholder="Because ..."></textarea>
+                </div>
+                <div class="subclaim-card">
+                    <label for="subclaimB">Subclaim B <span class="required">*</span></label>
+                    <textarea id="subclaimB" placeholder="Because ..."></textarea>
+                </div>
+                <div class="subclaim-card">
+                    <label for="subclaimC">Subclaim C <span class="required">*</span></label>
+                    <textarea id="subclaimC" placeholder="Because ..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button type="button" class="primary" onclick="lockClaimsAndContinue()">Lock In Claims and Continue</button>
+        </div>
+        <p class="small-note">Your work is automatically saved in this browser on this device. You can close the page and return later using the same browser. Use <strong>Start Over</strong> only if you want to clear the entire organizer.</p>
+        <p class="small-note status-message" id="storageStatus" aria-live="polite">Your work will be saved automatically on this device.</p>
+    </section>
+
+    <!-- PAGE 2: ARTICLES AND EVIDENCE -->
+    <section id="researchPage" hidden>
+        <h2>Evidence Organizer</h2>
+        <div class="intro">
+            <strong>Your main claim and subclaims are locked in below. You do not need to re-enter them for each article. Add the citation information and evidence for one article at a time, then save that article and move on to the next one.</strong>
+        </div>
+        <p class="small-note status-message" id="storageStatusResearch" aria-live="polite">Your work is automatically saved in this browser on this device.</p>
+
+        <div class="locked-claims" id="lockedClaims">
+            <h3>Your Locked-In Claims</h3>
+            <p><span class="claim-label">Main Claim:</span> <span id="displayMainClaim"></span></p>
+            <p><span class="claim-label">Subclaim A:</span> <span id="displaySubclaimA"></span></p>
+            <p><span class="claim-label">Subclaim B:</span> <span id="displaySubclaimB"></span></p>
+            <p><span class="claim-label">Subclaim C:</span> <span id="displaySubclaimC"></span></p>
+        </div>
+
+        <p class="part-intro">Enter the first author's last name and the year the article was published. Answer the questions below so the organizer can automatically format the in-text citation for your quotations and paraphrases.</p>
+
+        <div id="savedArticlesSection" class="section" hidden>
+            <h2>Your Saved Articles</h2>
+            <p class="part-intro">Your saved articles are listed here. You can edit an article, add a new article, or review all your research notes.</p>
+            <div id="savedArticlesList"></div>
+            <p class="status-message" id="savedStatus" aria-live="polite"></p>
+            <div class="button-row">
+                <button type="button" class="secondary" onclick="startAnotherArticle()">+ Add Another Article</button>
+            </div>
+            <div class="review-notes-row">
+                <button type="button" class="primary" onclick="showAllNotes()">Review All Research Notes</button>
+            </div>
+        </div>
+
+        <div id="articleForm">
+            <div class="section">
+                <h3 id="articleFormHeading">Article 1</h3>
+                <div class="citation-grid">
+                    <div>
+                        <label for="citationAuthor">First Author's Last Name <span class="required">*</span></label>
+                        <input type="text" id="citationAuthor" placeholder="e.g., Smith">
+                    </div>
+                    <div>
+                        <label for="citationYear">Year of Publication <span class="required">*</span></label>
+                        <input type="text" id="citationYear" inputmode="numeric" placeholder="e.g., 2025">
+                    </div>
+                </div>
+
+                <label for="multipleAuthors">Does the article have more than one author? <span class="required">*</span></label>
+                <select id="multipleAuthors">
+                    <option value="">Select an answer</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                </select>
+
+                <div id="additionalAuthorQuestions" class="conditional-citation" hidden>
+                    <label for="threeOrMoreAuthors">Does the article have three or more authors? <span class="required">*</span></label>
+                    <select id="threeOrMoreAuthors">
+                        <option value="">Select an answer</option>
+                        <option value="no">No, the article has exactly two authors</option>
+                        <option value="yes">Yes, the article has three or more authors</option>
+                    </select>
+                    <div id="secondAuthorContainer" hidden>
+                        <label for="secondAuthor">Second Author's Last Name <span class="required">*</span></label>
+                        <input type="text" id="secondAuthor" placeholder="e.g., Jones">
+                    </div>
+                </div>
+                <p class="small-note">The organizer will automatically format your citation according to the number of authors.</p>
+            </div>
+
+            <p class="part-intro">
+                Select the subclaim you want to support. Then find a relevant quotation, explain what the quotation communicates in your own words, and describe why the evidence supports your selected subclaim.
+                <strong>Remember:</strong> A quotation alone does not explain why your argument is correct. You must explain how the evidence supports the specific subclaim you selected.
+            </p>
+            <div class="section">
+                <div id="evidenceContainer"></div>
+                <button type="button" class="secondary" onclick="addEvidence()">+ Add Another Quote</button>
+                            </div>
+            <div class="button-row">
+                <button type="button" class="primary" id="saveArticleButton" onclick="saveArticleNotes()">Save Article</button>
+            </div>
+        </div>
+
+        <div class="output" id="outputSection" hidden>
+            <h3>Your Complete Research Notes</h3>
+            <p class="small-note">Your locked-in claims and notes from every saved article are included below. You can edit the text directly before copying it into your research document.</p>
+            <textarea id="generatedNotes"></textarea>
+            <button type="button" class="secondary" onclick="copyNotes()">Copy All Research Notes</button>
+            <button type="button" class="primary" onclick="downloadNotes()">Download Research Notes</button>
+            <p id="copyMessage" class="small-note" aria-live="polite"></p>
+        </div>
+
+        <div class="button-row">
+            <button type="button" class="reset" onclick="resetNotes()">Start Over and Clear Everything</button>
+        </div>
+    </section>
+</div>
+
+<script>
+const claims = {
+    main: "",
+    A: "",
+    B: "",
+    C: ""
+};
+
+let evidenceCount = 0;
+let articleCount = 1;
+let savedArticles = [];
+let editingArticleNumber = null;
+
+const STORAGE_KEY = "orld5050_evidence_organizer_v1";
+
+function setStorageStatus(message) {
+    ["storageStatus", "storageStatusResearch"].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = message;
+    });
+}
+
+function collectCurrentEvidence() {
+    return [...document.querySelectorAll(".evidence-entry")].map(function(box) {
+        return {
+            subclaim: box.querySelector("select")?.value || "",
+            quote: box.querySelector('textarea[id^="evidence"]')?.value || "",
+            premise: box.querySelector('textarea[id^="premise"]')?.value || "",
+            explanation: box.querySelector('textarea[id^="explanation"]')?.value || ""
+        };
+    });
+}
+
+function saveProgress() {
+    try {
+        const state = {
+            claims: {
+                main: claims.main,
+                A: claims.A,
+                B: claims.B,
+                C: claims.C
+            },
+            claimInputs: {
+                main: document.getElementById("mainClaim").value,
+                A: document.getElementById("subclaimA").value,
+                B: document.getElementById("subclaimB").value,
+                C: document.getElementById("subclaimC").value
+            },
+            savedArticles: savedArticles,
+            articleCount: articleCount,
+            editingArticleNumber: editingArticleNumber,
+            currentArticle: {
+                author: document.getElementById("citationAuthor").value,
+                year: document.getElementById("citationYear").value,
+                multipleAuthors: document.getElementById("multipleAuthors").value,
+                threeOrMoreAuthors: document.getElementById("threeOrMoreAuthors").value,
+                secondAuthor: document.getElementById("secondAuthor").value,
+                evidence: collectCurrentEvidence()
+            },
+            view: {
+                claimsPage: !document.getElementById("claimsPage").hidden,
+                articleForm: !document.getElementById("articleForm").hidden,
+                savedArticlesSection: !document.getElementById("savedArticlesSection").hidden,
+                outputSection: !document.getElementById("outputSection").hidden,
+                generatedNotes: document.getElementById("generatedNotes").value
+            }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        setStorageStatus("Progress saved automatically on this device.");
+        return true;
+    } catch (error) {
+        setStorageStatus("Automatic saving is unavailable in this browser. Download a copy of your research notes regularly.");
+        return false;
+    }
+}
+
+function restoreProgress() {
+    let state;
+    try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (!stored) return false;
+        state = JSON.parse(stored);
+    } catch (error) {
+        setStorageStatus("Saved progress could not be read. You can start a new organizer or use a downloaded backup.");
+        return false;
+    }
+
+    if (!state || !state.claimInputs || !state.currentArticle) return false;
+
+    document.getElementById("mainClaim").value = state.claimInputs.main || "";
+    document.getElementById("subclaimA").value = state.claimInputs.A || "";
+    document.getElementById("subclaimB").value = state.claimInputs.B || "";
+    document.getElementById("subclaimC").value = state.claimInputs.C || "";
+
+    claims.main = state.claims?.main || "";
+    claims.A = state.claims?.A || "";
+    claims.B = state.claims?.B || "";
+    claims.C = state.claims?.C || "";
+    savedArticles = Array.isArray(state.savedArticles) ? state.savedArticles : [];
+    const nextSavedNumber = savedArticles.length
+        ? Math.max(...savedArticles.map(article => Number(article.number) || 0)) + 1
+        : 1;
+    articleCount = Math.max(Number(state.articleCount) || 1, nextSavedNumber);
+    editingArticleNumber = state.editingArticleNumber ?? null;
+
+    document.getElementById("displayMainClaim").textContent = claims.main;
+    document.getElementById("displaySubclaimA").textContent = claims.A;
+    document.getElementById("displaySubclaimB").textContent = claims.B;
+    document.getElementById("displaySubclaimC").textContent = claims.C;
+
+    const current = state.currentArticle;
+    document.getElementById("citationAuthor").value = current.author || "";
+    document.getElementById("citationYear").value = current.year || "";
+    document.getElementById("multipleAuthors").value = current.multipleAuthors || "";
+    document.getElementById("threeOrMoreAuthors").value = current.threeOrMoreAuthors || "";
+    document.getElementById("secondAuthor").value = current.secondAuthor || "";
+    updateAuthorFields();
+
+    document.getElementById("evidenceContainer").innerHTML = "";
+    evidenceCount = 0;
+    const entries = Array.isArray(current.evidence) ? current.evidence : [];
+    if (entries.length) {
+        entries.forEach(function(entry) {
+            addEvidence();
+            const box = document.querySelector(".evidence-entry:last-child");
+            box.querySelector("select").value = entry.subclaim || "";
+            box.querySelector('textarea[id^="evidence"]').value = entry.quote || "";
+            box.querySelector('textarea[id^="premise"]').value = entry.premise || "";
+            box.querySelector('textarea[id^="explanation"]').value = entry.explanation || "";
+        });
+    } else {
+        addEvidence();
+    }
+
+    renderSavedArticles();
+    const view = state.view || {};
+    const claimsLocked = !!(claims.main && claims.A && claims.B && claims.C);
+    document.getElementById("claimsPage").hidden = claimsLocked;
+    document.getElementById("researchPage").hidden = !claimsLocked;
+    document.getElementById("articleForm").hidden = view.articleForm === false && savedArticles.length > 0;
+    document.getElementById("savedArticlesSection").hidden = !(savedArticles.length > 0 && view.savedArticlesSection);
+    document.getElementById("outputSection").hidden = !view.outputSection;
+    document.getElementById("generatedNotes").value = view.generatedNotes || "";
+    document.getElementById("articleFormHeading").textContent =
+        editingArticleNumber !== null ? "Edit Article " + editingArticleNumber : "Article " + articleCount;
+    updateArticleSaveButtonLabels();
+    updateSubclaimDropdowns();
+    setStorageStatus("Previous progress restored from this browser on this device.");
+    return true;
+}
+
+function getValue(id) {
+    return document.getElementById(id).value.trim();
+}
+
+// Save form changes as students type or make selections, including unfinished articles.
+document.querySelector(".article-tool").addEventListener("input", saveProgress);
+document.querySelector(".article-tool").addEventListener("change", saveProgress);
+
+function lockClaimsAndContinue() {
+    const main = getValue("mainClaim");
+    const a = getValue("subclaimA");
+    const b = getValue("subclaimB");
+    const c = getValue("subclaimC");
+
+    if (!main) {
+        alert("Please enter your main claim before continuing.");
+        document.getElementById("mainClaim").focus();
+        return;
+    }
+    if (!a || !b || !c) {
+        alert("Please enter all three subclaims before continuing.");
+        document.getElementById(!a ? "subclaimA" : (!b ? "subclaimB" : "subclaimC")).focus();
+        return;
+    }
+
+    claims.main = main;
+    claims.A = a;
+    claims.B = b;
+    claims.C = c;
+
+    document.getElementById("displayMainClaim").textContent = claims.main;
+    document.getElementById("displaySubclaimA").textContent = claims.A;
+    document.getElementById("displaySubclaimB").textContent = claims.B;
+    document.getElementById("displaySubclaimC").textContent = claims.C;
+
+    document.getElementById("claimsPage").hidden = true;
+    document.getElementById("researchPage").hidden = false;
+    // Populate the first evidence entry with the claims just locked in.
+    updateSubclaimDropdowns();
+    saveProgress();
+    document.getElementById("citationAuthor").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateAuthorFields() {
+    const multipleAuthors = getValue("multipleAuthors");
+    const additionalQuestions = document.getElementById("additionalAuthorQuestions");
+    const secondAuthorContainer = document.getElementById("secondAuthorContainer");
+    const threeOrMoreAuthors = getValue("threeOrMoreAuthors");
+
+    additionalQuestions.hidden = multipleAuthors !== "yes";
+    if (multipleAuthors !== "yes") {
+        document.getElementById("threeOrMoreAuthors").value = "";
+        document.getElementById("secondAuthor").value = "";
+    }
+
+    secondAuthorContainer.hidden = !(multipleAuthors === "yes" && threeOrMoreAuthors === "no");
+    if (multipleAuthors !== "yes" || threeOrMoreAuthors !== "no") {
+        document.getElementById("secondAuthor").value = "";
+    }
+}
+
+document.getElementById("multipleAuthors").addEventListener("change", updateAuthorFields);
+document.getElementById("threeOrMoreAuthors").addEventListener("change", updateAuthorFields);
+
+function updateSubclaimDropdowns() {
+    // These values come from Page 1 after the student selects
+    // "Lock In Claims and Continue."
+    const subclaims = [
+        { label: "Subclaim A", value: claims.A },
+        { label: "Subclaim B", value: claims.B },
+        { label: "Subclaim C", value: claims.C }
+    ];
+
+    document.querySelectorAll(".argument-dropdown").forEach(function(dropdown) {
+        const currentValue = dropdown.value;
+        dropdown.innerHTML = '<option value="">Select ONE subclaim</option>';
+
+        subclaims.forEach(function(subclaim) {
+            if (!subclaim.value) return;
+
+            const option = document.createElement("option");
+            option.value = subclaim.label;
+            option.textContent = subclaim.label + ": " + subclaim.value;
+            dropdown.appendChild(option);
+        });
+
+        if ([...dropdown.options].some(option => option.value === currentValue)) {
+            dropdown.value = currentValue;
+        }
+    });
+}
+
+function addEvidence() {
+    evidenceCount++;
+    const container = document.getElementById("evidenceContainer");
+    const evidenceBox = document.createElement("div");
+    evidenceBox.className = "evidence-box evidence-entry";
+    evidenceBox.id = "evidenceBox" + evidenceCount;
+
+    evidenceBox.innerHTML = `
+        <h3>Quote ${evidenceCount}</h3>
+        <label for="argumentPart${evidenceCount}">1. Which subclaim are you trying to support? <span class="required">*</span></label>
+        <select id="argumentPart${evidenceCount}" class="argument-dropdown">
+            <option value="">Select ONE subclaim</option>
+        </select>
+
+        <label for="evidence${evidenceCount}">2. Direct Quotation (Evidence) <span class="required">*</span></label>
+        <textarea id="evidence${evidenceCount}" placeholder="Copy a direct quotation from the article. Include a relevant fact, statistic, or expert statement."></textarea>
+
+        <label for="premise${evidenceCount}">3. Quotation in Your Own Words (Premise) <span class="required">*</span></label>
+        <textarea id="premise${evidenceCount}" placeholder="Explain the quotation in your own words. What information does it communicate?"></textarea>
+
+        <label for="explanation${evidenceCount}">4. Why Does This Evidence Support Your Subclaim? (Warrant) <span class="required">*</span></label>
+        <textarea id="explanation${evidenceCount}" placeholder="Explain how the information in this quotation supports the specific subclaim you selected."></textarea>
+
+        <button type="button" class="remove-evidence" onclick="removeEvidence(${evidenceCount})">Remove This Quote</button>
+    `;
+    container.appendChild(evidenceBox);
+    updateSubclaimDropdowns();
+    evidenceBox.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function removeEvidence(number) {
+    const evidenceBox = document.getElementById("evidenceBox" + number);
+    if (evidenceBox) evidenceBox.remove();
+}
+
+function updateArticleSaveButtonLabels() {
+    const saveButton = document.getElementById("saveArticleButton");
+    if (!saveButton) return;
+
+    saveButton.textContent = editingArticleNumber !== null
+        ? "Save Changes to Article"
+        : "Save Article";
+}
+
+function getCitation() {
+    const citationAuthor = getValue("citationAuthor");
+    const citationYear = getValue("citationYear");
+    const multipleAuthors = getValue("multipleAuthors");
+    const threeOrMoreAuthors = getValue("threeOrMoreAuthors");
+    const secondAuthor = getValue("secondAuthor");
+
+    if (!citationAuthor || !citationYear) {
+        alert("Please enter the first author's last name and the publication year.");
+        document.getElementById(!citationAuthor ? "citationAuthor" : "citationYear").focus();
+        return null;
+    }
+    if (!multipleAuthors) {
+        alert("Please indicate whether the article has more than one author.");
+        document.getElementById("multipleAuthors").focus();
+        return null;
+    }
+    if (multipleAuthors === "yes" && !threeOrMoreAuthors) {
+        alert("Please indicate whether the article has three or more authors.");
+        document.getElementById("threeOrMoreAuthors").focus();
+        return null;
+    }
+    if (multipleAuthors === "yes" && threeOrMoreAuthors === "no" && !secondAuthor) {
+        alert("Please enter the second author's last name.");
+        document.getElementById("secondAuthor").focus();
+        return null;
+    }
+
+    if (multipleAuthors === "no") return "(" + citationAuthor + ", " + citationYear + ")";
+    if (threeOrMoreAuthors === "no") return "(" + citationAuthor + " & " + secondAuthor + ", " + citationYear + ")";
+    return "(" + citationAuthor + " et al., " + citationYear + ")";
+}
+
+function saveArticleNotes() {
+    const citation = getCitation();
+    if (!citation) return;
+
+    updateSubclaimDropdowns();
+    const evidenceEntries = [...document.querySelectorAll(".evidence-entry")];
+    let evidence = [];
+    let incompleteEvidence = [];
+    let entryNumber = 0;
+
+    evidenceEntries.forEach(function(box) {
+        const quote = box.querySelector('textarea[id^="evidence"]').value.trim();
+        const premise = box.querySelector('textarea[id^="premise"]').value.trim();
+        const explanation = box.querySelector('textarea[id^="explanation"]').value.trim();
+        const argumentPart = box.querySelector("select").value;
+
+        if (quote || premise || explanation || argumentPart) {
+            entryNumber++;
+            if (!quote || !premise || !explanation || !argumentPart) {
+                incompleteEvidence.push("Quote " + entryNumber);
+            } else {
+                evidence.push({
+                    subclaim: argumentPart,
+                    quote: quote,
+                    premise: premise,
+                    explanation: explanation,
+                    citation: citation
+                });
+            }
+        }
+    });
+
+    if (evidence.length === 0) {
+        alert("Please complete at least one quote entry, including a subclaim selection, direct quotation, premise, and warrant.");
+        return;
+    }
+    if (incompleteEvidence.length > 0) {
+        alert("Please complete or remove the following partially completed entries: " +
+            incompleteEvidence.join(", ") +
+            ". Each quote must include a subclaim selection, direct quotation, premise, and warrant.");
+        return;
+    }
+
+    const articleData = {
+        number: editingArticleNumber !== null ? editingArticleNumber : articleCount,
+        author: getValue("citationAuthor"),
+        year: getValue("citationYear"),
+        multipleAuthors: getValue("multipleAuthors"),
+        threeOrMoreAuthors: getValue("threeOrMoreAuthors"),
+        secondAuthor: getValue("secondAuthor"),
+        citation: citation,
+        evidence: evidence
+    };
+
+    const wasEditing = editingArticleNumber !== null;
+
+    if (wasEditing) {
+        const existingIndex = savedArticles.findIndex(article => article.number === editingArticleNumber);
+        if (existingIndex >= 0) {
+            savedArticles[existingIndex] = articleData;
+        } else {
+            savedArticles.push(articleData);
+        }
+    } else {
+        savedArticles.push(articleData);
+    }
+
+    // Keep articleCount set to the next unused article number.
+    articleCount = Math.max(1, ...savedArticles.map(article => Number(article.number) + 1));
+
+    const savedNumber = articleData.number;
+    editingArticleNumber = null;
+    renderSavedArticles();
+    document.getElementById("savedArticlesSection").hidden = false;
+    document.getElementById("outputSection").hidden = true;
+    document.getElementById("savedStatus").textContent =
+        "Article " + savedNumber + (wasEditing ? " updated." : " saved.") +
+        " Your saved article collection is available above.";
+
+    // Saving always returns students to the saved-articles list.
+    // They can start a separate article using the Add Another Article button.
+    document.getElementById("articleForm").hidden = true;
+
+    updateArticleSaveButtonLabels();
+    saveProgress();
+    document.getElementById("savedArticlesSection")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function renderSavedArticles() {
+    const list = document.getElementById("savedArticlesList");
+    list.innerHTML = "";
+
+    savedArticles.forEach(function(article) {
+        const item = document.createElement("div");
+        item.className = "saved-article";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "Article " + article.number + " — " + (article.citation || "(" + article.author + ", " + article.year + ")");
+        const details = document.createElement("p");
+        details.textContent = article.evidence.length +
+            (article.evidence.length === 1 ? " quote saved" : " quotes saved");
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "secondary edit-article";
+        editButton.textContent = "Edit This Article";
+        editButton.addEventListener("click", function() {
+            editArticle(article.number);
+        });
+
+        item.appendChild(heading);
+        item.appendChild(details);
+        item.appendChild(editButton);
+        list.appendChild(item);
+    });
+}
+
+function currentArticleFormHasContent() {
+    const citationFields = [
+        "citationAuthor", "citationYear", "multipleAuthors",
+        "threeOrMoreAuthors", "secondAuthor"
+    ];
+    if (citationFields.some(id => document.getElementById(id).value.trim() !== "")) return true;
+
+    return collectCurrentEvidence().some(entry =>
+        entry.subclaim || entry.quote.trim() || entry.premise.trim() || entry.explanation.trim()
+    );
+}
+
+function editArticle(number) {
+    if (document.getElementById("articleForm").hidden === false &&
+        currentArticleFormHasContent() &&
+        editingArticleNumber !== number) {
+        const message = editingArticleNumber !== null
+            ? "Discard your unsaved changes to Article " + editingArticleNumber + " and edit Article " + number + "?"
+            : "Discard the unfinished article form and edit Article " + number + "?";
+        if (!confirm(message)) return;
+    }
+
+    const article = savedArticles.find(item => item.number === number);
+    if (!article) {
+        alert("That saved article could not be found.");
+        return;
+    }
+
+    editingArticleNumber = number;
+    document.getElementById("citationAuthor").value = article.author || "";
+    document.getElementById("citationYear").value = article.year || "";
+    document.getElementById("multipleAuthors").value = article.multipleAuthors ||
+        (article.citation && article.citation.includes(" et al.") ? "yes" :
+        (article.citation && article.citation.includes(" & ") ? "yes" : "no"));
+    document.getElementById("threeOrMoreAuthors").value = article.threeOrMoreAuthors ||
+        (article.citation && article.citation.includes(" et al.") ? "yes" :
+        (document.getElementById("multipleAuthors").value === "yes" ? "no" : ""));
+    document.getElementById("secondAuthor").value = article.secondAuthor || "";
+    updateAuthorFields();
+
+    document.getElementById("evidenceContainer").innerHTML = "";
+    evidenceCount = 0;
+
+    article.evidence.forEach(function(entry) {
+        addEvidence();
+        const box = document.querySelector(".evidence-entry:last-child");
+        box.querySelector("select").value = entry.subclaim || "";
+        box.querySelector('textarea[id^="evidence"]').value = entry.quote || "";
+        box.querySelector('textarea[id^="premise"]').value = entry.premise || "";
+        box.querySelector('textarea[id^="explanation"]').value = entry.explanation || "";
+    });
+
+    if (!article.evidence.length) addEvidence();
+
+    document.getElementById("articleFormHeading").textContent = "Edit Article " + number;
+    document.getElementById("articleForm").hidden = false;
+    document.getElementById("savedArticlesSection").hidden = false;
+    document.getElementById("outputSection").hidden = true;
+    document.getElementById("savedStatus").textContent =
+        "You are editing Article " + number + ". Save your changes to update the saved version.";
+    updateArticleSaveButtonLabels();
+    updateSubclaimDropdowns();
+    saveProgress();
+    document.getElementById("articleForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function startAnotherArticle() {
+    if (document.getElementById("articleForm").hidden === false && currentArticleFormHasContent()) {
+        const message = editingArticleNumber !== null
+            ? "Discard your unsaved changes to Article " + editingArticleNumber + " and start a new article?"
+            : "Clear the unfinished article form and start a new article?";
+        if (!confirm(message)) return;
+    }
+
+    editingArticleNumber = null;
+    clearCurrentArticleForm();
+    document.getElementById("articleFormHeading").textContent = "Article " + articleCount;
+    updateArticleSaveButtonLabels();
+    document.getElementById("savedArticlesSection").hidden = false;
+    document.getElementById("outputSection").hidden = true;
+    document.getElementById("articleForm").hidden = false;
+    document.getElementById("citationAuthor").focus();
+    saveProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearCurrentArticleForm() {
+    [
+        "citationAuthor", "citationYear", "multipleAuthors",
+        "threeOrMoreAuthors", "secondAuthor"
+    ].forEach(id => document.getElementById(id).value = "");
+
+    updateAuthorFields();
+    document.getElementById("evidenceContainer").innerHTML = "";
+    evidenceCount = 0;
+    addEvidence();
+    saveProgress();
+}
+
+function buildAllNotes() {
+    let output = "RESEARCH NOTES\n" +
+        "========================================\n\n" +
+        "1. CLAIMS\n\n" +
+        "Main Claim: " + claims.main + "\n\n" +
+        "Subclaim A: " + claims.A + "\n\n" +
+        "Subclaim B: " + claims.B + "\n\n" +
+        "Subclaim C: " + claims.C + "\n\n" +
+        "----------------------------------------\n\n" +
+        "2. EVIDENCE AND ARGUMENT CONNECTIONS\n\n";
+
+    savedArticles.forEach(function(article) {
+        output += "ARTICLE " + article.number + " — " + article.citation + "\n\n";
+
+        article.evidence.forEach(function(entry, index) {
+            output += "Quote " + (index + 1) + "\n" +
+                "Subclaim Supported: " + entry.subclaim + "\n" +
+                "Direct Quotation (Evidence): " + entry.quote + " " + entry.citation + "\n" +
+                "Quotation in Your Own Words (Premise): " + entry.premise + " " + entry.citation + "\n" +
+                "Why This Evidence Supports the Subclaim (Warrant): " + entry.explanation + "\n\n";
+        });
+        output += "----------------------------------------\n\n";
+    });
+
+    return output + "========================================";
+}
+
+function showAllNotes() {
+    document.getElementById("generatedNotes").value = buildAllNotes();
+    document.getElementById("outputSection").hidden = false;
+    document.getElementById("copyMessage").textContent = "";
+    saveProgress();
+    document.getElementById("outputSection").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function downloadNotes() {
+    const content = document.getElementById("generatedNotes").value || buildAllNotes();
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "ORLD5050_Research_Notes.txt";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function copyNotes() {
+    const output = document.getElementById("generatedNotes");
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+
+    function copied() {
+        document.getElementById("copyMessage").textContent =
+            "Research notes copied! Paste them into your document or research folder.";
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(output.value).then(copied).catch(function() {
+            document.execCommand("copy");
+            copied();
+        });
+    } else {
+        document.execCommand("copy");
+        copied();
+    }
+}
+
+function resetNotes() {
+    if (!confirm("Are you sure you want to clear your claims and all saved article notes? This cannot be undone.")) return;
+
+    claims.main = "";
+    claims.A = "";
+    claims.B = "";
+    claims.C = "";
+    savedArticles = [];
+    articleCount = 1;
+    evidenceCount = 0;
+    editingArticleNumber = null;
+    try { localStorage.removeItem(STORAGE_KEY); } catch (error) {}
+
+    ["mainClaim", "subclaimA", "subclaimB", "subclaimC"].forEach(id => {
+        document.getElementById(id).value = "";
+    });
+
+    clearCurrentArticleForm();
+    document.getElementById("articleFormHeading").textContent = "Article 1";
+    updateArticleSaveButtonLabels();
+    document.getElementById("savedArticlesList").innerHTML = "";
+    document.getElementById("savedStatus").textContent = "";
+    document.getElementById("generatedNotes").value = "";
+    document.getElementById("copyMessage").textContent = "";
+
+    document.getElementById("researchPage").hidden = true;
+    document.getElementById("claimsPage").hidden = false;
+    document.getElementById("articleForm").hidden = false;
+    document.getElementById("savedArticlesSection").hidden = true;
+    document.getElementById("outputSection").hidden = true;
+    setStorageStatus("Organizer cleared. New work will be saved automatically on this device.");
+    document.getElementById("mainClaim").focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// Restore prior work if it exists. Otherwise, begin with one blank evidence entry.
+if (!restoreProgress()) {
+    addEvidence();
+    updateArticleSaveButtonLabels();
+    saveProgress();
+}
+</script>
+</body>
+</html>
