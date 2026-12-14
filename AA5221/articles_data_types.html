@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Types of Data</title>
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:30px;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:30px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.definition{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0 35px 0;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    margin-left:25px;
+    padding-left:0;
+}
+
+ol{
+    margin-left:25px;
+    padding-left:0;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- =========================
+         PAGE TITLE
+    ========================= -->
+
+    <h1>Types of Data</h1>
+
+    <!-- =========================
+         OVERVIEW
+    ========================= -->
+
+    <div class="card">
+
+        <h2>Overview</h2>
+
+        <p>
+         Properly identifying types of data is one of the most important skills in statistics and analytics.
+         A variable's data type determines which statistical techniques, charts, and analyses are appropriate for your data.
+        </p>
+
+    </div>
+
+    <!-- =========================
+         LEVELS OF MEASUREMENT
+    ========================= -->
+
+<div class="card">
+
+<h2>Types of Data</h2>
+<p>
+Types of data are also known as levels of measurement. Below is a table summarizing the four data types.
+</p>
+
+<p>
+insert categorical and continuous definitions here
+</p>
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Level</th>
+                    <th>Definition</th>
+                    <th>Examples</th>
+                    <th>Data Type</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <strong>Nominal</strong>
+                    </td>
+
+                    <td>
+                        Categories with no rank order.
+                    </td>
+
+                    <td>
+                        Race, gender, nationality
+                    </td>
+
+                    <td>
+                        Categorical
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <strong>Ordinal</strong>
+                    </td>
+
+                    <td>
+                        Categories can be ranked, but the distance between
+                        categories is unknown.
+                    </td>
+
+                    <td>
+                        Single-item Likert scales
+                    </td>
+
+                    <td>
+                        Categorical
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <strong>Interval</strong>
+                    </td>
+
+                    <td>
+                        Equal spacing between values, but no true zero.
+                    </td>
+
+                    <td>
+                        Temperature (&deg;F, &deg;C), composite Likert scales
+                    </td>
+
+                    <td>
+                        Continuous
+                    </td>
+
+                </tr>
+
+
+                <tr>
+
+                    <td>
+                        <strong>Ratio</strong>
+                    </td>
+
+                    <td>
+                        Equal spacing between values and a meaningful zero point.
+                    </td>
+
+                    <td>
+                        Weight, height, age, income, distance
+                    </td>
+
+                    <td>
+                        Continuous
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- =========================
+         NOMINAL
+    ========================= -->
+
+<div class="card">
+
+<h2>Nominal</h2>
+<p>
+Categories with no rank order. Commonly used to collect demographic data.
+This data is easy to collect and analyze. Excellent for simple categorization. 
+However, this level of data is the simplest, which heavily limits mathematical operations (i.e., types of analyses/ level of information that can be extracted from the data).
+</p>
+
+<h3>Examples</h3>
+<p>
+<div class="nominal-item">
+
+    <div class="nominal-question">
+        <strong>Primary Work Setting</strong>
+        <p>Where do you primarily work?</p>
+    </div>
+
+    <ul class="nominal-options">
+        <li>Office</li>
+        <li>Remote</li>
+        <li>Hybrid</li>
+        <li>Other</li>
+    </ul>
+
+</div>
+
+<br>
+<br>
+   
+<div class="nominal-item">
+
+    <div class="nominal-question">
+        <strong>Preferred Operating System</strong>
+        <p>Which operating system do you primarily use?</p>
+    </div>
+
+    <ul class="nominal-options">
+        <li>Windows</li>
+        <li>macOS</li>
+        <li>Linux</li>
+        <li>ChromeOS</li>
+        <li>Other</li>
+    </ul>
+
+</div>
+
+<br>
+<br>
+
+<div class="nominal-item">
+
+    <div class="nominal-question">
+        <strong>Employment Type</strong>
+        <p>What is your current employment type?</p>
+    </div>
+
+    <ul class="nominal-options">
+        <li>Full-time</li>
+        <li>Part-time</li>
+        <li>Self-employed</li>
+        <li>Temporary</li>
+        <li>Other</li>
+    </ul>
+
+</div>
+
+<br>
+<br>
+
+<div class="nominal-item">
+
+    <div class="nominal-question">
+        <strong>Primary Field of Study</strong>
+        <p>What is your primary field of study?</p>
+    </div>
+
+    <ul class="nominal-options">
+        <li>Business</li>
+        <li>Computer Science</li>
+        <li>Education</li>
+        <li>Health Sciences</li>
+        <li>Social Sciences</li>
+        <li>Other</li>
+    </ul>
+
+</div>
+</p>
+
+</div>
+
+
+    <!-- =========================
+         ORDINAL
+    ========================= -->
+
+<div class="card">
+<h2>Ordinal</h2>
+<p>
+The most common ordinal-level measurement is a single-item Likert measure.
+A single-item measure asks one specific question. It is simple, efficient, quick to administer, and reduces survey fatigue.
+However, a single question may not fully capture a complex concept.
+</p>
+
+<h3>Examples</h3>
+<p>
+<style>
+.likert-scale{
+    display:flex;
+    flex-direction:row;
+    width:100%;
+    gap:8px;
+}
+
+.likert-option{
+    flex:1;
+    text-align:center;
+    background:#f4f9fd;
+    border:1px solid #c9ddeb;
+    border-radius:8px;
+    padding:12px 6px;
+    min-height:62px;
+    box-sizing:border-box;
+}
+
+.likert-option span{
+    display:block;
+    color:#0e68b3;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.likert-option small{
+    display:block;
+    color:#333333;
+    font-size:14px;
+    line-height:1.25;
+}
+</style>
+
+<div class="likert-item">
+    <div class="likert-question">
+        <strong>Satisfaction</strong>
+        <p>Overall, how satisfied are you with your experience?</p>
+    </div>
+    <div class="likert-scale">
+        <div class="likert-option">
+            <span>1</span>
+            <small>Very<br>dissatisfied</small>
+        </div>
+        <div class="likert-option">
+            <span>2</span>
+            <small>Dissatisfied</small>
+        </div>
+        <div class="likert-option">
+            <span>3</span>
+            <small>Neither</small>
+        </div>
+        <div class="likert-option">
+            <span>4</span>
+            <small>Satisfied</small>
+        </div>
+        <div class="likert-option">
+            <span>5</span>
+            <small>Very<br>satisfied</small>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<div class="likert-item">
+    <div class="likert-question">
+        <strong>Perceived Quality</strong>
+        <p>How would you rate the overall quality of this service?</p>
+    </div>
+    <div class="likert-scale">
+        <div class="likert-option">
+            <span>1</span>
+            <small>Very<br>poor</small>
+        </div>
+
+        <div class="likert-option">
+            <span>2</span>
+            <small>Poor</small>
+        </div>
+
+        <div class="likert-option">
+            <span>3</span>
+            <small>Fair</small>
+        </div>
+
+        <div class="likert-option">
+            <span>4</span>
+            <small>Good</small>
+        </div>
+
+        <div class="likert-option">
+            <span>5</span>
+            <small>Excellent</small>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<div class="likert-item">
+    <div class="likert-question">
+        <strong>Importance</strong>
+        <p>How important is this issue to you?</p>
+    </div>
+    <div class="likert-scale">
+        <div class="likert-option">
+            <span>1</span>
+            <small>Not at all<br>important</small>
+        </div>
+        <div class="likert-option">
+            <span>2</span>
+            <small>Slightly<br>important</small>
+        </div>
+        <div class="likert-option">
+            <span>3</span>
+            <small>Moderately<br>important</small>
+        </div>
+        <div class="likert-option">
+            <span>4</span>
+            <small>Very<br>important</small>
+        </div>
+        <div class="likert-option">
+            <span>5</span>
+            <small>Extremely<br>important</small>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<div class="likert-item">
+    <div class="likert-question">
+        <strong>Frequency</strong>
+        <p>How often do you use this service?</p>
+    </div>
+    <div class="likert-scale">
+        <div class="likert-option">
+            <span>1</span>
+            <small>Never</small>
+        </div>
+        <div class="likert-option">
+            <span>2</span>
+            <small>Rarely</small>
+        </div>
+        <div class="likert-option">
+            <span>3</span>
+            <small>Sometimes</small>
+        </div>
+        <div class="likert-option">
+            <span>4</span>
+            <small>Often</small>
+        </div>
+        <div class="likert-option">
+            <span>5</span>
+            <small>Always</small>
+        </div>
+    </div>
+</div>
+
+<br>
+<br>
+
+<div class="likert-item">
+    <div class="likert-question">
+        <strong>Perceived Difficulty</strong>
+        <p>How difficult was it to complete this task?</p>
+    </div>
+    <div class="likert-scale">
+        <div class="likert-option">
+            <span>1</span>
+            <small>Very<br>easy</small>
+        </div>
+        <div class="likert-option">
+            <span>2</span>
+            <small>Easy</small>
+        </div>
+        <div class="likert-option">
+            <span>3</span>
+            <small>Neither</small>
+        </div>
+        <div class="likert-option">
+            <span>4</span>
+            <small>Difficult</small>
+        </div>
+        <div class="likert-option">
+            <span>5</span>
+            <small>Very<br>difficult</small>
+        </div>
+    </div>
+</div>
+</div>
+
+    <!-- =========================
+         INTERVAL
+    ========================= -->
+
+<div class="card">
+<h2>Interval</h2>
+<p>
+One of the most common interval-level measure is a multiple-item rating scale. 
+A multiple-item measure uses several related questions or statements to assess a single variable or construct. 
+For example, instead of measuring job satisfaction with one question, a researcher might ask participants several questions about different aspects of their job satisfaction.
+The responses to the individual questions are then combined into one overall score for each participant. 
+Researchers typically calculate either a sum score, by adding the responses together, or an average score, by calculating the mean of the responses. 
+The resulting score represents the participant's overall level of the construct being measured.
+Using multiple questions to measure the same construct can provide several benefits:
+
+Greater reliability:** Multiple questions can provide a more consistent measure than relying on a single question.
+Improved measurement precision:** Multiple items allow researchers to capture different aspects of the same construct.
+Reduced random error:** Random error affecting one question is less likely to have a large effect on the overall score when multiple questions are combined.
+More stable results:** Combining several related items can produce scores that are less affected by an unusual response to any single question.
+Ability to evaluate measurement quality:** Researchers can examine whether the items work well together and whether the scale consistently measures the intended construct.
+
+However, multiple-item measures also have limitations. A major drawback is **survey fatigue**, which occurs when participants become tired, bored, or less motivated as they answer a long series of questions. 
+This can lead to incomplete responses, careless responses, or participants dropping out of the study.
+Another important consideration is **scale selection**. Researchers should ideally use a **pre-existing scale that has been validated through previous research** rather than creating a new scale without evidence that it works. 
+A validated scale has been developed and tested by researchers to determine whether it reliably and accurately measures the intended construct. Using an established scale can provide evidence that the measure has acceptable **reliability and validity**.
+For example, if a researcher wants to measure **perceived stress**, they could use an established stress scale rather than creating several new questions and assuming that the questions accurately measure stress. Using a validated measure does not guarantee that the scale will work perfectly in every study, but it provides researchers with evidence about the quality of the measurement.
+
+</p>
+   
+<h3>Examples</h3>
+<p>
+
+<a href="https://www.slu.edu/medicine/family-medicine/-pdf/perceived-stress-scale.pdf" target="_blank" rel="noopener noreferrer">
+Perceived Stress Scale (PSS)
+</a>
+<br>
+<br>
+<a href="https://www.jamescmccroskey.com/measures/introversion.htm">
+Introversion Scale
+</a>
+<br>
+<br>
+<a href="  https://ogg.osu.edu/media/documents/MB%20Stream/Brief%20Resilience%20Scale.pdf">
+Brief Resilience Scale
+</a>
+   
+</p>
+
+</div>
+
+
+    <!-- =========================
+         RATIO
+    ========================= -->
+
+<div class="card">
+<h2>Ratio</h2>
+<p>
+Ratio-level measures must have a true zero. This means you cannot score lower than a zero. A negative or minus sign for ratio data may indicate direction (gained or lost), but does not indicate it's own seperate value.
+Most ratio-level measures are anything that can be measured using the metric or imperial system. 
+For example, inches, feet, miles and centimeters, meters, and kilometers are all ratio-level measures.
+This level of measurement allows for the most advanced statistical analyses. These measures generally provide more information than nominal, ordinal, or interval measures.
+However, collecting exact numerical values may be more difficult than using categories or rating scales. It may require special instruments (such as physical scales, blood pressure cuffs, etc).
+If participants are reporting from memory, this may be more difficult for them to report than other levels of measurement because they may not know or accurately remember an exact numerical value.</p>
+   
+<h3>Examples</h3>
+<p>
+Age in years
+<br>
+Study time in hours
+<br>
+Income is USD
+<br>
+Weight in kilograms
+</p>
+
+</div>
+
+
+    <!-- =========================
+         INTERACTIVE TOOL
+    ========================= -->
+
+<div class="card">
+<h2>Interactive Study Tool</h2>
+<p>
+Practice identifying the level of measurement for different variables using the interactive tool below.
+</p>
+
+<p>
+            <a
+                class="button"
+                href="https://fsaffaf.github.io/AA5221/interactivetools/level_of_measurement_converter.html"
+                target="_blank"
+                rel="noopener noreferrer">
+                Level of Measurement Converter
+            </a>
+
+        </p>
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>
