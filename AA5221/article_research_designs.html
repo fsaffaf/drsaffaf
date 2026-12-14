@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Research Designs</title>
+
+<style>
+
+/* =========================
+   BASE
+========================= */
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+
+/* =========================
+   BLUE TEXT
+========================= */
+
+.blue-heading{
+    color:#0e68b3;
+}
+
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+
+/* =========================
+   CARD HEADINGS
+========================= */
+h2{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+    margin-top:30px;
+    margin-bottom:22px;
+    padding-bottom:6px;
+}
+
+
+/* =========================
+   SUBHEADINGS
+========================= */
+
+h3{
+    color:#0e68b3;
+    font-weight:500;
+    margin-top:30px;
+    margin-bottom:12px;
+}
+
+
+/* =========================
+   BODY TEXT
+========================= */
+
+p{
+    line-height:1.8;
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 10px 25px rgba(14,104,179,.15);
+}
+
+
+/* =========================
+   CALLOUTS
+========================= */
+
+.definition{
+    background:#ffffff;
+    border-left:3px solid #0e68b3;
+    padding:14px 18px;
+    border-radius:0;
+    margin:20px 0 35px 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.button{
+    display:inline-block;
+    background:linear-gradient(135deg,#0e68b3,#1c84d8);
+    color:#ffffff;
+    text-decoration:none;
+    font-weight:600;
+    padding:14px 32px;
+    border-radius:9999px;
+    box-shadow:0 8px 20px rgba(14,104,179,.20);
+    transition:all .25s ease;
+}
+
+.button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(14,104,179,.30);
+    background:linear-gradient(135deg,#095491,#0e68b3);
+}
+
+
+/* =========================
+   LISTS
+========================= */
+
+ul{
+    -left:25px;
+}
+
+ol{
+    -left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+
+/* =========================
+   TABLES
+========================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+
+/* =========================
+   SCATTERPLOTS
+========================= */
+
+.scatterplot{
+    text-align:center;
+    margin:25px 0;
+}
+
+.scatterplot img{
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin:0 auto;
+    border-radius:8px;
+}
+
+.scatterplot-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin:25px 0;
+}
+
+.scatterplot-grid .scatterplot{
+    margin:0;
+}
+
+
+/* =========================
+   OUTLIER EXAMPLES
+========================= */
+
+.outlier-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px;
+    margin:25px 0;
+}
+
+.outlier-example{
+    text-align:center;
+}
+
+.outlier-example h3{
+    margin-top:0;
+}
+
+.outlier-example img{
+    width:100%;
+    height:auto;
+    display:block;
+    margin:20px auto 0;
+    border-radius:8px;
+}
+
+
+/* =========================
+   HORIZONTAL RULE
+========================= */
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        :20px;
+    }
+
+    th,
+    td{
+        :10px;
+        font-size:.95rem;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Research Designs</h1>
+
+    <!-- =========================
+         INTRODUCTION
+    ========================= -->
+
+    <div class="card">
+        <h2>Overview</h2>
+
+        <p>
+            This lecture introduces the three primary research designs used in scientific research
+            and explains how researchers select the most appropriate design to answer a research question.
+            Before researchers can choose a research design, they must first identify the variables
+            they want to study. A research design is built around the relationship between variables
+            and determines how evidence will be collected to answer a research question.
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         PRIMARY VARIABLES
+    ========================= -->
+
+    <div class="card">
+        <h2>Variables</h2>
+          <p>
+            Most research studies examine the relationship between two primary variables:
+            an independent variable and a dependent variable.
+            The independent variable is the variable that predicts or influences the outcome.
+            The dependent variable is the outcome being measured.
+          </p>
+   <div class="definition">
+    <strong style="color:#0e68b3;">Independent Variable</strong>
+    <p>
+    The independent variable is the variable that is manipulated or used to predict changes in another variable.
+    In the hypothesis <em>"As cybersecurity training increases, employees' ability to identify phishing emails increases,"</em>
+    cybersecurity training is the independent variable.
+    </p>
+</div>
+
+<div class="definition">
+    <strong style="color:#0e68b3;">Dependent Variable</strong>
+    <p>
+    The dependent variable is the outcome that is measured to determine whether it changes.
+    In the hypothesis <em>"As cybersecurity training increases, employees' ability to identify phishing emails increases,"</em>
+    phishing identification accuracy is the dependent variable because it is the outcome being measured.
+    </p>
+</div>
+        <h2>Additional Variables</h2>
+
+        <p>
+            More advanced studies may include additional variables that help explain, strengthen,
+            or complicate relationships between the independent and dependent variables.
+        </p>
+       <br>
+<div class="definition">
+    <strong style="color:#0e68b3;">Mediator</strong>
+    <p>
+    A mediator explains how or why the independent variable affects the dependent variable.
+    For example, cybersecurity training may increase employees' knowledge of phishing warning signs, which then improves their ability to identify phishing emails.
+    </p>
+</div>
+
+<div class="definition">
+    <strong style="color:#0e68b3;">Moderator</strong>
+    <p>
+    A moderator changes the strength or direction of the relationship between the independent and dependent variable.
+    For example, the relationship between cybersecurity training and phishing identification may be stronger for employees who regularly use email for their jobs than for employees who rarely use email.
+    </p>
+</div>
+
+<div class="definition">
+    <strong style="color:#0e68b3;">Confounding Variable</strong>
+    <p>
+    A confounding variable is an unmeasured variable that provides an alternative explanation for the results.
+    For example, if researchers do not measure employees' previous cybersecurity experience, it may influence their ability to identify phishing emails independently of the training. Because previous experience is not measured, researchers will not know whether differences in phishing identification are related to the training or employees' existing cybersecurity knowledge.
+    </p>
+</div>
+
+
+    </div>
+
+
+    <!-- =========================
+         RESEARCH STUDY DESIGNS
+    ========================= -->
+
+    <div class="card">
+
+        <h2>Research Study Designs & Key Features</h2>
+
+        <p>
+            Now that we understand variables, we can begin selecting the appropriate research design.
+            Different research questions require different study designs, and each design provides
+            different types of evidence. A research study design is the structured plan researchers use to collect evidence,
+            measure variables, and answer a scientific research question.
+           </p>
+       <p>
+       There are three main research designs:true experiment, quasi-experiment, and correlational study.
+        <p>
+       The three research designs are primarily distinguished by three scientific features: manipulation, random assignment, and control.
+        </p>
+       
+<div class="definition">
+<strong style="color:#0e68b3;">Manipulation</strong>
+<p>
+Manipulation means that the researcher created different groups for the research.
+For example, the researcher created a group of employees that would receive a leadership communication workshop and a group that would not receive the workshop.
+</p>
+</div>      
+       
+
+<div class="definition">
+<strong style="color:#0e68b3;">Random Assignment</strong>
+<p>
+Random assignment means that a computer was used to randomly place participants into the different groups.
+For example, there were 100 employees and the computer randomly selected 50 to be in the leadership training group and the other 50 to be in the no-training group.
+</p>
+</div>      
+       
+
+<div class="definition">
+<strong style="color:#0e68b3;">Control</strong>
+<p>
+Control means that researchers keep other factors as similar as possible so that differences in the outcome can be attributed to the independent variable.
+For example, employees in both groups worked in the same organization, completed the same communication assessment, and were given the same amount of time to complete it so that differences in communication scores could be attributed to the leadership workshop.
+</p>
+</div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Study Design</th>
+                    <th>Manipulation</th>
+                    <th>Random Assignment</th>
+                    <th>Control</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><strong>True Experiment</strong></td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                    <td>Yes</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Quasi-Experiment</strong></td>
+                    <td>Yes</td>
+                    <td>No</td>
+                    <td>Yes</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Correlational Study</strong></td>
+                    <td>No</td>
+                    <td>No</td>
+                    <td>No</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- =========================
+         TRUE EXPERIMENT
+    ========================= -->
+
+<div class="card">
+
+   <h2>True Experiment</h2>
+   <div class="definition">
+   <strong style="color:#0e68b3;">True Experiment</strong>
+   <p>
+   A research design with three key features: manipulation, random assignment, and control.
+   Together, these features reduce alternative explanations and increase confidence that the independent variable caused the observed outcome.
+   This means researchers can conclude that changes in the independent variable caused changes in the dependent variable. 
+   The results can provide strong evidence for a cause-and-effect relationship. However, experiments may not always reflect what happens in real-world settings.
+   They also require significant time, resources, and planning. Finally, participants may behave differently because they know they are part of a study.
+   </p>
+   </div>
+
+            
+<h3>Example Research Scenario</h3>
+<table style="width:100%; border-collapse:collapse; font-size:16px; line-height:1.6;">
+
+    <tr>
+        <td style="width:180px; padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Research Question</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Does cybersecurity training improve employees' ability to identify phishing emails?
+        </td>
+    </tr>
+
+       <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Null Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no difference in phishing identification scores between employees who receive cybersecurity training and employees who do not receive the training.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Alternate Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is a difference in phishing identification scores between employees who receive cybersecurity training and employees who do not receive the training.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Independent Variable</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Cybersecurity training (training or no training)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Dependent Variable</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Phishing identification score (percentage of phishing emails correctly identified)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Manipulation</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            The researcher provides one group of employees with a cybersecurity training session and does not provide the other group with the training.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Random Assignment</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            A computer randomly assigns employees to either the training group or the no-training group.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Control</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            All employees receive the same phishing emails, testing instructions, testing environment, and amount of time to complete the test.
+        </td>
+    </tr>
+    </tr>
+
+</table>
+
+</div>
+
+    <!-- =========================
+         QUASI EXPERIMENT
+    ========================= -->
+
+    <div class="card">
+    <h2>Quasi-Experiment</h2>
+
+    <div class="definition">
+    <strong style="color:#0e68b3;">Quasi-Experiment</strong>
+    <p>
+    A quasi-experiment is a research design that includes manipulation of the independent variable but does not include random assignment.
+    The word <em>quasi</em> means "almost." A quasi-experiment is an "almost experiment" because it contains some, but not all, of the features
+    required for a true experiment. Researchers may manipulate an independent variable, but participants cannot always be randomly assigned to groups. 
+    Because the groups are not randomly created, researchers cannot completely rule out pre-existing differences between groups.
+    This is an excellent options when groups naturally exist and cannot be randomly assigned.
+    This is also a good option when it would be unethical to randomly assign groups to conditions.
+    Usually less expensive and less time-consuming than a true experiment.
+    However, the researcher cannot claim causality (that the independent variable truly caused the dependent variable.
+    </p>
+    </div>
+
+<h3>Example Research Scenario</h3>
+
+<table style="width:100%; border-collapse:collapse; font-size:16px; line-height:1.6;">
+
+    <tr>
+        <td style="width:180px; padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Research Question</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Does a communication workshop improve employees' workplace communication scores?
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Null Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no difference in workplace communication scores between employees who participate in the communication workshop and employees who do not participate in the workshop.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Alternate Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is a difference in workplace communication scores between employees who participate in the communication workshop and employees who do not participate in the workshop.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Independent Variable</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Communication workshop (workshop or no workshop)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Dependent Variable</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Workplace communication score (score on a communication assessment)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Manipulation</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            The organization provides one working group with a communication workshop while another working group does not receive the workshop. These working groups already exist, and were not created by the researcher.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Random Assignment</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Employees are not randomly assigned to the workshop or no-workshop group because the employees are already members of established working groups.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Control</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Both working groups complete the same communication assessment under the same testing conditions and receive the same amount of time to complete it.
+        </td>
+    </tr>
+
+</table>
+
+
+    </div>
+
+
+    <!-- =========================
+         CORRELATIONAL STUDY
+    ========================= -->
+
+    <div class="card">
+    <h2>Correlational Study</h2>
+
+
+    <div class="definition">
+    <strong style="color:#0e68b3;">Correlational Study</strong>
+    <p>
+    A correlational study is a research design used to measure the relationship between two or more variables without manipulating those variables.
+    Correlational studies can identify whether variables are related, but they do not allow researchers to determine cause and effect.
+    A correlational design is very useful for justifying future quasi-experiments or true experiments. It is also usually the cheapest and fastest research design.
+    However, correlational designs cannot claim causality because neither variable is manipulated.
+    A relationship between two variables does not tell us which variable causes the other, or whether a third variable explains the relationship.
+    </p>
+    </div>
+
+<h3>Example Research Scenario</h3>
+
+<table style="width:100%; border-collapse:collapse; font-size:16px; line-height:1.6;">
+
+    <tr>
+        <td style="width:180px; padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Research Question</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Is there a relationship between employees' weekly work hours and their job satisfaction?
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Null Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no relationship between employees' weekly work hours and their job satisfaction.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Alternate Hypothesis</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is a relationship between employees' weekly work hours and their job satisfaction.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Variable 1</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Weekly work hours (number of hours employees work each week)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Variable 2</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            Job satisfaction (score on a job satisfaction survey)
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Manipulation</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no manipulation. Researchers simply measure employees' existing work hours and job satisfaction.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Random Assignment</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no random assignment. Employees are not assigned to work a specific number of hours.
+        </td>
+    </tr>
+
+    <tr>
+        <td style="padding:10px 20px 10px 0; vertical-align:top;">
+            <strong>Control</strong>
+        </td>
+        <td style="padding:10px 0; vertical-align:top;">
+            There is no experimental control because the researcher does not assign employees to different conditions. The researcher measures the variables as they naturally occur.
+        </td>
+    </tr>
+
+</table>
+    </div>
+
+    <!-- =========================
+         EXPERIMENTAL DESIGNS
+    ========================= -->
+
+    <div class="card">
+        <h2>Types of Experimental Designs</h2>
+       <p>
+        Once researchers decide to conduct an experiment (a true experiment or quasi-experiment), they must determine how participants will experience the different conditions of the study.
+        Researchers must decide whether participants will experience only one condition (between-subjects design) or all conditions (within-subjects design).
+        </p>
+
+           <div class="definition">
+    <strong style="color:#0e68b3;">Between-Subjects Design</strong>
+        <p>
+            A between-subjects design uses separate groups of participants,
+            where each group experiences only one condition of the independent variable.
+        </p>
+        </div>
+
+
+    <div class="definition">
+    <strong style="color:#0e68b3;">Within-Subjects Design</strong>
+         <p>
+            A within-subjects design uses the same participants in every condition
+            of the independent variable.
+         </p>
+        </div>
+       
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Feature</th>
+                    <th>Between-Subjects</th>
+                    <th>Within-Subjects</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Number of Groups</td>
+                    <td>Multiple groups</td>
+                    <td>One group</td>
+                </tr>
+
+                <tr>
+                    <td>Participant Experience</td>
+                    <td>One condition</td>
+                    <td>All conditions</td>
+                </tr>
+
+                <tr>
+                    <td>Main Strength</td>
+                    <td>No carryover effects</td>
+                    <td>Controls individual differences</td>
+                </tr>
+
+                <tr>
+                    <td>Main Limitation</td>
+                    <td>Requires more participants</td>
+                    <td>Risk of carryover effects</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+    <div class="definition">
+    <strong style="color:#0e68b3;">Carry Over Effect</strong>
+         <p>
+          Carryover effects are when what happens in one condition of a study affects a participant’s performance in a later condition. 
+         For example, employees may perform better on the second phishing test simply because they learned from the first test, not necessarily because of the training.
+         </p>
+        </div>
+
+
+           <div class="definition">
+    <strong style="color:#0e68b3;">Individual Differences</strong>
+         <p>
+Individual differences are the ways people naturally differ from one another that can affect their behavior or performance in a study.
+For example, if a researcher wants to train employees to identify phishing emails, some employees may already have more cybersecurity experience.
+They can affect employees' phishing-test scores even when everyone receives the same training.         
+         </p>
+        </div>
+
+</div>
+
+    <!-- =========================
+         INTERACTIVE TOOLS
+    ========================= -->
+
+    <div class="card">
+
+        <h2>Interactive Study Tools</h2>
+<br>
+
+        <h3>Research Design Selector</h3>
+
+        <p>
+            This tool helps you determine whether a study is a
+            true experiment, quasi-experiment, or correlational study based on
+            manipulation, random assignment, and control.
+        </p>
+
+        <a href="https://fsaffaf.github.io/AA5221/interactivetools/research_design_selector.html" class="button">Research Design Selector</a>
+
+
+        <hr>
+
+
+        <h3>Hypothesis Writer</h3>
+
+        <p>
+            This tool helps you correctly format hypotheses based on
+            the type of research design being used.
+        </p>
+
+        <a href="https://fsaffaf.github.io/AA5221/interactivetools/hypothesis_writer.html" class="button">Hypothesis Writer</a>
+
+    </div>
+
+</div>
+</div>
+</body>
+
+</html>
+
+   
