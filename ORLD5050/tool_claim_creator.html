@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Main Claim Builder | Ethical, Evidence-Based Decision Making</title>
+<style>
+:root {
+  --blue: #0e68b3;
+  --blue-dark: #174a73;
+  --blue-pale: #f4f9fe;
+  --orange: #e67e22;
+  --ink: #243746;
+  --muted: #5b6b78;
+  --border: #d5e2ed;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 24px 16px; background: var(--white); color: var(--ink);
+  font-family: Lato, "Lato Extended", Aptos, Arial, sans-serif; font-size: 14px; line-height: 1.5;
+}
+.container { width: 100%; max-width: 850px; margin: 0 auto; }
+h1 { margin: 0 0 8px; color: var(--blue-dark); font-size: 24px; line-height: 1.3; }
+.intro { margin: 0 0 22px; color: var(--muted); }
+.step { margin: 0 0 20px; padding: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); }
+.step h2 { margin: 0 0 6px; color: var(--blue); font-size: 16px; }
+.help { margin: 0 0 12px; color: var(--muted); }
+label { display: block; margin: 12px 0 6px; font-weight: 700; }
+select, input[type="text"], textarea {
+  display: block; width: 100%; min-height: 42px; padding: 9px 10px;
+  border: 1px solid #aebfce; border-radius: 5px; background: var(--white); color: var(--ink); font: inherit;
+}
+textarea { min-height: 76px; resize: vertical; }
+select:focus, input:focus, textarea:focus, button:focus { outline: 3px solid #b9ddfa; outline-offset: 2px; }
+.custom-answer { display: none; margin-top: 10px; }
+.custom-answer.visible { display: block; }
+.reason-note { margin-top: 12px; color: var(--muted); font-size: 13px; }
+.output { margin-top: 24px; padding: 20px; border: 2px solid var(--blue); border-radius: 8px; background: var(--blue-pale); }
+.output h2 { margin: 0 0 10px; color: var(--blue-dark); font-size: 18px; }
+#claimResult { margin: 0; }
+.argument-map { display: grid; gap: 22px; }
+.main-claim-box, .subclaim-box {
+  min-width: 0; padding: 18px; border: 2px solid var(--blue);
+  border-radius: 8px; background: var(--white); overflow-wrap: anywhere;
+}
+.main-claim-box { text-align: center; background: #eaf4fc; }
+.map-label { margin: 0 0 8px; color: var(--blue-dark); font-size: 14px; font-weight: 700; }
+.map-statement { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.6; }
+.subclaim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.subclaim-box { border-color: #9bbbd5; }
+.subclaim-box .map-statement { font-size: 15px; }
+.map-placeholder { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+.status { min-height: 22px; margin: 10px 0 0; color: var(--blue-dark); font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+button { padding: 10px 16px; border: 1px solid var(--blue); border-radius: 5px; background: var(--blue); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+button.secondary { background: var(--white); color: var(--blue); }
+button.secondary:hover { background: var(--blue-pale); }
+.guidance { margin-top: 20px; padding-left: 18px; }
+.guidance li { margin: 6px 0; }
+@media (max-width: 650px) { .subclaim-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { body { padding: 16px 10px; } .step { padding: 14px; } h1 { font-size: 21px; } }
+</style>
+</head>
+<body>
+<main class="container">
+  <h1>Main Claim Builder</h1>
+  <p class="intro">Build a focused, debatable claim connected to your graduate program. Start with a broad area of interest, identify a specific organizational issue, take a position, and explain three reasons that support your position.</p>
+
+  <section class="step">
+    <h2>Step 1. Choose Your Degree</h2>
+    <p class="help">Select your graduate program. The examples in the next steps will be tailored to your selection.</p>
+    <label for="program">My degree is...</label>
+    <select id="program">
+      <option value="">-- Select your degree --</option>
+      <option value="ai">Applied AI and Decision Analytics, M.S.</option>
+      <option value="cyber">Cybersecurity, M.S.</option>
+      <option value="is">Information Systems and Emerging Technologies, M.S.</option>
+      <option value="leadership">Leadership and Organizational Development, M.A.</option>
+      <option value="project">Project Management, M.S.</option>
+      <option value="intelligence">Strategic Intelligence, M.S.</option>
+      <option value="technology">Technology Leadership, M.S.</option>
+    </select>
+  </section>
+
+  <section class="step">
+    <h2>Step 2. Choose an Area of Interest</h2>
+    <p class="help">Which part of your field interests you most? Choose a broad topic that you would like to learn more about.</p>
+    <label for="area">I am interested in...</label>
+    <select id="area" disabled><option value="">-- Select your degree first --</option></select>
+    <input class="custom-answer" id="areaOther" type="text" placeholder="Enter your area of interest">
+  </section>
+
+  <section class="step">
+    <h2>Step 3. Identify an Organizational Issue</h2>
+    <p class="help">What problem, challenge, or decision within this area should organizations address? Narrow your topic to an issue that could be examined using research and evidence.</p>
+    <label for="issue">A specific issue in this area is...</label>
+    <select id="issue" disabled><option value="">-- Select an area first --</option></select>
+    <input class="custom-answer" id="issueOther" type="text" placeholder="Describe the organizational issue">
+  </section>
+
+  <section class="step">
+    <h2>Step 4. Choose Your Position</h2>
+    <p class="help">What do you think organizations should do about this issue? Choose a position that someone could reasonably disagree with.</p>
+    <label for="position">Organizations should...</label>
+    <select id="position" disabled><option value="">-- Identify an issue first --</option></select>
+    <input class="custom-answer" id="positionOther" type="text" placeholder="Write the action or position you want to argue for">
+  </section>
+
+  <section class="step">
+    <h2>Step 5. Explain Three Reasons</h2>
+    <p class="help">Why should organizations take this position? Write three different reasons. Each reason should explain a potential benefit, outcome, or improvement that you could support with evidence.</p>
+    <label for="reason1">One reason this should happen is...</label>
+    <textarea id="reason1" placeholder="Enter your first reason"></textarea>
+    <label for="reason2">Another reason this should happen is...</label>
+    <textarea id="reason2" placeholder="Enter your second reason"></textarea>
+    <label for="reason3">A third reason this should happen is...</label>
+    <textarea id="reason3" placeholder="Enter your third reason"></textarea>
+    <p class="reason-note">Try to make each reason distinct. For example, do not list three different ways the same outcome could occur. Each reason could become a supporting point in your essay.</p>
+  </section>
+
+  <section class="output" aria-labelledby="outputHeading">
+    <h2 id="outputHeading">Your Argument Map</h2>
+    <div id="claimResult" class="argument-map" aria-live="polite">
+      <div class="main-claim-box">
+        <p class="map-label">Main Claim</p>
+        <p class="map-statement" id="mainClaimText">Your main claim will appear here as you complete the steps.</p>
+      </div>
+      <div class="subclaim-grid">
+        <div class="subclaim-box">
+          <p class="map-label">Subclaim 1</p>
+          <p class="map-statement" id="subclaimText1">Because...</p>
+        </div>
+        <div class="subclaim-box">
+          <p class="map-label">Subclaim 2</p>
+          <p class="map-statement" id="subclaimText2">Because...</p>
+        </div>
+        <div class="subclaim-box">
+          <p class="map-label">Subclaim 3</p>
+          <p class="map-statement" id="subclaimText3">Because...</p>
+        </div>
+      </div>
+    </div>
+    <div class="buttons">
+      <button type="button" id="copyButton">Copy Argument Map</button>
+      <button type="button" class="secondary" id="resetButton">Start Over</button>
+    </div>
+    <p class="status" id="statusMessage" role="status"></p>
+  </section>
+
+  <section class="step" style="margin-top: 20px;">
+    <h2>Before You Use Your Claim</h2>
+    <p class="help">The builder creates a starting point, not a finished argument. Review your sentence and make sure it expresses a position you can defend.</p>
+    <ul class="guidance">
+      <li><strong>Debatable:</strong> A reasonable person could disagree with your position.</li>
+      <li><strong>Focused:</strong> Your claim identifies a specific issue within a clear area of interest.</li>
+      <li><strong>Evidence-based:</strong> You can find credible evidence to support your position and reasons.</li>
+      <li><strong>Logical:</strong> Your three reasons genuinely explain why the organization should take this position.</li>
+    </ul>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const program = document.getElementById("program");
+  const area = document.getElementById("area");
+  const issue = document.getElementById("issue");
+  const position = document.getElementById("position");
+  const areaOther = document.getElementById("areaOther");
+  const issueOther = document.getElementById("issueOther");
+  const positionOther = document.getElementById("positionOther");
+  const reasonInputs = ["reason1", "reason2", "reason3"].map(id => document.getElementById(id));
+  const claimResult = document.getElementById("claimResult");
+  const mainClaimText = document.getElementById("mainClaimText");
+  const subclaimTexts = [1, 2, 3].map(number => document.getElementById("subclaimText" + number));
+  const statusMessage = document.getElementById("statusMessage");
+  const copyButton = document.getElementById("copyButton");
+  const resetButton = document.getElementById("resetButton");
+  const placeholderText = "Your main claim will appear here as you complete the steps.";
+  const OTHER = "__other__";
+
+  // Each degree is organized as broad areas, specific issues, and possible organizational actions.
+  const programs = {
+    ai: {
+      areas: {
+        "Data analytics and decision-making": {
+          "Organizations making decisions without reliable or complete data": ["Organizations should prioritize data quality before using data to make major business decisions.", "Organizations should require analysts to explain the limitations of the data used in important decisions."],
+          "Managers relying on intuition instead of available analytical evidence": ["Organizations should require managers to consider relevant analytical evidence before making major business decisions.", "Organizations should evaluate important business decisions using measurable outcomes rather than managerial intuition alone."]
+        },
+        "Artificial intelligence and automation": {
+          "Organizations using AI to make important decisions without human review": ["Organizations should require human review of high-impact decisions supported by AI.", "Organizations should limit AI systems to making recommendations rather than final high-impact decisions."],
+          "Employees spending time on repetitive tasks that could be automated": ["Organizations should use AI to automate routine administrative tasks.", "Organizations should redesign employee roles when AI automates repetitive work."]
+        },
+        "Data ethics and privacy": {
+          "Organizations collecting or using customer data beyond its original purpose": ["Organizations should prohibit the use of customer data beyond its original intended purpose.", "Organizations should obtain clear customer permission before using personal data for additional purposes."],
+          "AI or analytical systems producing unfair outcomes": ["Organizations should regularly audit analytical systems for unfair or biased outcomes.", "Organizations should disclose how automated systems influence decisions that affect customers or employees."]
+        }
+      }
+    },
+    cyber: {
+      areas: {
+        "Identity and access management": {
+          "Employees having more system access than their jobs require": ["Organizations should limit employee access to information based on job responsibilities.", "Organizations should review employee system access on a regular schedule."],
+          "Sensitive systems being accessed without strong identity verification": ["Organizations should require multifactor authentication for access to sensitive organizational systems.", "Organizations should require stronger identity verification for remote access to sensitive systems."]
+        },
+        "Cybersecurity awareness and prevention": {
+          "Employees not recognizing phishing attempts and other common threats": ["Organizations should require employees to complete regular cybersecurity training.", "Organizations should use simulated phishing exercises to improve employee threat awareness."],
+          "Organizations continuing to use outdated software with known vulnerabilities": ["Organizations should replace software that no longer receives security updates.", "Organizations should prioritize security updates over adding new software features."]
+        },
+        "Incident response and data protection": {
+          "Organizations being unprepared to respond to a significant security incident": ["Organizations should maintain and regularly test formal incident response plans.", "Organizations should conduct regular incident response exercises involving relevant departments."],
+          "Customers not being informed promptly when their personal information is exposed": ["Organizations should promptly notify affected individuals of significant data breaches.", "Organizations should establish clear timelines and procedures for communicating data breaches."]
+        }
+      }
+    },
+    is: {
+      areas: {
+        "Information systems and digital workflows": {
+          "Departments relying on disconnected systems that make information difficult to share": ["Organizations should replace disconnected systems with integrated digital platforms.", "Organizations should require departments to use compatible systems for shared business processes."],
+          "Employees struggling to use newly implemented information systems": ["Organizations should provide role-specific training before introducing new information systems.", "Organizations should involve employees in testing new systems before organization-wide implementation."]
+        },
+        "Data management and governance": {
+          "Employees having inconsistent or inappropriate access to organizational information": ["Organizations should establish role-based access rules for organizational information.", "Organizations should regularly review permissions for systems containing sensitive information."],
+          "Organizations storing information without clear retention or privacy practices": ["Organizations should establish clear policies for retaining and deleting organizational data.", "Organizations should limit the collection of personal information to what is necessary for business purposes."]
+        },
+        "AI and business process automation": {
+          "Automated systems making important decisions without sufficient human oversight": ["Organizations should require human approval for high-impact decisions made by automated systems.", "Organizations should regularly review automated decisions for accuracy and fairness."],
+          "Employees performing routine administrative tasks that could be automated": ["Organizations should automate routine administrative tasks when doing so improves service and workflow efficiency.", "Organizations should evaluate how automation changes employee responsibilities before implementing it."]
+        }
+      }
+    },
+    leadership: {
+      areas: {
+        "Employee well-being and workplace culture": {
+          "Employees experiencing burnout because of excessive workloads": ["Organizations should establish workload limits to reduce employee burnout.", "Organizations should train managers to identify and address signs of employee burnout."],
+          "Employees being expected to respond to work communications outside scheduled hours": ["Organizations should limit work communications outside employees' scheduled hours.", "Organizations should establish clear expectations about after-hours employee availability."]
+        },
+        "Leadership and employee participation": {
+          "Employees having little input into decisions that affect their work": ["Organizations should involve employees in decisions that directly affect their work.", "Organizations should create formal opportunities for employees to provide input before major workplace changes."],
+          "Managers not being held accountable for poor leadership practices": ["Organizations should evaluate managers using employee feedback as well as performance outcomes.", "Organizations should require leadership development for managers whose teams show persistent workplace problems."]
+        },
+        "Performance and professional development": {
+          "Employee performance evaluations being inconsistent across managers": ["Organizations should use standardized criteria when evaluating employee performance.", "Organizations should train managers to conduct fair and consistent performance evaluations."],
+          "Employees lacking opportunities to develop skills needed for advancement": ["Organizations should provide employees with structured professional development opportunities.", "Organizations should connect employee development plans to opportunities for career advancement."]
+        }
+      }
+    },
+    project: {
+      areas: {
+        "Project scope, schedule, and budget": {
+          "Projects experiencing frequent scope changes that delay completion": ["Project teams should require formal approval before making significant changes to project scope.", "Project managers should establish clear scope requirements before project work begins."],
+          "Projects exceeding budgets because costs are not monitored consistently": ["Project managers should review project costs at regular intervals.", "Organizations should require documented cost estimates before approving major projects."]
+        },
+        "Project teams and stakeholder communication": {
+          "Stakeholders receiving inconsistent or delayed project updates": ["Project managers should establish a consistent communication plan for project stakeholders.", "Project teams should provide regular written progress updates to key stakeholders."],
+          "Team members having unclear responsibilities for project tasks": ["Project managers should define individual roles and responsibilities before project work begins.", "Organizations should use shared task-tracking systems to clarify project responsibilities."]
+        },
+        "Project risk and quality management": {
+          "Project teams identifying risks only after problems occur": ["Project teams should conduct formal risk assessments throughout the project.", "Project managers should require teams to document and monitor potential project risks."],
+          "Projects being completed quickly at the expense of quality": ["Organizations should prioritize project quality over speed when the two goals conflict.", "Project teams should use defined quality checks before approving project deliverables."]
+        }
+      }
+    },
+    intelligence: {
+      areas: {
+        "Competitive and market intelligence": {
+          "Executives relying on assumptions instead of current market information": ["Organizations should prioritize current market research over executive intuition when making strategic decisions.", "Organizations should regularly review market intelligence before making major strategic decisions."],
+          "Departments failing to share relevant competitor information": ["Organizations should share relevant competitive intelligence across departments.", "Organizations should establish a consistent process for distributing verified competitor information."]
+        },
+        "Strategic risk and scenario planning": {
+          "Organizations being unprepared for unlikely but high-impact events": ["Organizations should use scenario planning to prepare for unlikely but high-impact events.", "Organizations should regularly update strategic plans using emerging risk information."],
+          "Leaders ignoring credible warnings about potential strategic threats": ["Organizations should require leaders to document how they respond to significant strategic warnings.", "Organizations should assign clear responsibility for monitoring and escalating strategic risks."]
+        },
+        "Intelligence quality and ethical use": {
+          "Strategic decisions being made using incomplete or unverified information": ["Organizations should verify important intelligence before using it to guide major decisions.", "Organizations should prioritize information accuracy over speed when gathering strategic intelligence."],
+          "Sensitive intelligence being shared with people who do not need access": ["Organizations should restrict access to sensitive strategic intelligence to authorized personnel.", "Organizations should establish clear rules for storing and sharing sensitive intelligence."]
+        }
+      }
+    },
+    technology: {
+      areas: {
+        "Technology adoption and organizational change": {
+          "Employees resisting new technology because they lack training": ["Organizations should provide employee training before introducing major new technology.", "Organizations should involve employees in pilot testing new technology before organization-wide adoption."],
+          "Organizations adopting technology without clear business goals": ["Organizations should adopt new technology only when it supports clear organizational goals.", "Organizations should evaluate technology investments based on measurable organizational outcomes."]
+        },
+        "AI governance and responsible technology use": {
+          "Employees using generative AI without clear organizational guidelines": ["Organizations should establish clear policies for employee use of generative AI.", "Organizations should require employees to use approved AI tools for work activities."],
+          "Important decisions being made by AI without adequate human oversight": ["Organizations should require human review of important decisions supported by AI.", "Organizations should limit the use of AI in high-impact employee and customer decisions."]
+        },
+        "Technology strategy and investment": {
+          "Organizations continuing to invest in technology that provides little value": ["Organizations should discontinue technology that no longer provides sufficient organizational value.", "Organizations should review technology investments using measurable business outcomes."],
+          "Organizations replacing systems without considering employee and customer needs": ["Organizations should involve employees in decisions about workplace technology.", "Organizations should evaluate how technology changes affect employees and customers before replacing major systems."]
+        }
+      }
+    }
+  };
+
+
+  // Additional examples expand Steps 2–4 while keeping each option connected
+  // to the selected degree, area of interest, and organizational issue.
+  Object.assign(programs.ai.areas, {
+    "Predictive analytics and forecasting": {
+      "Organizations making staffing or inventory decisions without anticipating future demand": [
+        "Organizations should use validated forecasts when planning staffing and inventory levels.",
+        "Organizations should compare predictive forecasts with actual outcomes before relying on them for major decisions."
+      ],
+      "Managers treating predictions as certain outcomes": [
+        "Organizations should require decision-makers to consider the uncertainty and limitations of predictive models.",
+        "Organizations should use predictive model results as one source of evidence rather than as automatic instructions."
+      ],
+      "Predictive models becoming less accurate as business conditions change": [
+        "Organizations should regularly test and update predictive models using current data.",
+        "Organizations should pause the use of predictive models when their accuracy falls below an established standard."
+      ]
+    },
+    "Algorithmic fairness and accountability": {
+      "Automated recommendations producing unequal outcomes for different groups": [
+        "Organizations should regularly test automated systems for patterns of unequal outcomes.",
+        "Organizations should require corrective action when an automated system produces unjustified disparities."
+      ],
+      "Employees and customers being unable to challenge automated decisions": [
+        "Organizations should provide a process for people to appeal important decisions made with algorithmic support.",
+        "Organizations should explain how people can request human review of high-impact automated decisions."
+      ],
+      "No one being clearly responsible for errors made by analytical systems": [
+        "Organizations should assign clear responsibility for reviewing and correcting errors in analytical systems.",
+        "Organizations should document who is accountable for decisions made with analytical tools."
+      ]
+    }
+  });
+  Object.assign(programs.ai.areas["Data analytics and decision-making"], {
+    "Organizations using metrics that do not reflect their actual goals": [
+      "Organizations should evaluate whether performance metrics measure outcomes that matter to the business.",
+      "Organizations should revise performance measures when they encourage behavior that conflicts with organizational goals."
+    ]
+  });
+  Object.assign(programs.ai.areas["Artificial intelligence and automation"], {
+    "Employees relying on AI-generated reports without checking their accuracy": [
+      "Organizations should require employees to verify important information in AI-generated reports.",
+      "Organizations should train employees to recognize limitations in AI-generated analysis."
+    ]
+  });
+  Object.assign(programs.ai.areas["Data ethics and privacy"], {
+    "Organizations keeping personal data longer than necessary": [
+      "Organizations should establish and enforce data-retention limits.",
+      "Organizations should delete personal information when it is no longer needed for a defined business purpose."
+    ]
+  });
+
+  Object.assign(programs.cyber.areas, {
+    "Cybersecurity awareness and employee behavior": {
+      "Employees falling for phishing messages or other social engineering attempts": [
+        "Organizations should provide recurring, role-specific training on phishing and social engineering.",
+        "Organizations should use practice simulations to help employees recognize common security threats."
+      ],
+      "Employees failing to report suspicious messages or system activity": [
+        "Organizations should establish a simple process for reporting suspected security incidents.",
+        "Organizations should train managers to respond promptly and constructively to employee security reports."
+      ],
+      "Employees reusing weak passwords across work accounts": [
+        "Organizations should require strong authentication practices for access to work accounts.",
+        "Organizations should provide password-management tools for employees who access organizational systems."
+      ]
+    },
+    "Third-party and supply chain security": {
+      "Vendors receiving access to sensitive systems without sufficient security review": [
+        "Organizations should assess vendor cybersecurity practices before granting access to sensitive systems.",
+        "Organizations should require vendors to meet defined security standards throughout the business relationship."
+      ],
+      "Organizations having limited visibility into risks created by third-party software": [
+        "Organizations should maintain an inventory of third-party software used in critical systems.",
+        "Organizations should review security risks associated with software suppliers before implementation."
+      ],
+      "Former vendors or contractors retaining access after work ends": [
+        "Organizations should promptly remove system access when a vendor or contractor no longer needs it.",
+        "Organizations should regularly review third-party accounts and permissions."
+      ]
+    }
+  });
+  Object.assign(programs.cyber.areas["Identity and access management"], {
+    "Employees retaining access to systems after changing roles or leaving the organization": [
+      "Organizations should review employee access whenever job responsibilities change.",
+      "Organizations should promptly disable accounts when employees leave the organization."
+    ]
+  });
+  Object.assign(programs.cyber.areas["Cybersecurity awareness and prevention"], {
+    "Organizations failing to identify vulnerabilities before systems are attacked": [
+      "Organizations should conduct regular vulnerability assessments of critical systems.",
+      "Organizations should prioritize remediation based on the severity and likelihood of identified vulnerabilities."
+    ]
+  });
+  Object.assign(programs.cyber.areas["Incident response and data protection"], {
+    "Important organizational data being lost because backups are not tested": [
+      "Organizations should regularly test backups of critical business information.",
+      "Organizations should maintain protected backup copies that can be restored after a security incident."
+    ]
+  });
+
+  Object.assign(programs.is.areas, {
+    "Enterprise systems and software selection": {
+      "Departments selecting software without considering organization-wide compatibility": [
+        "Organizations should evaluate how new software integrates with existing systems before purchasing it.",
+        "Organizations should include representatives from affected departments in major software selection decisions."
+      ],
+      "Organizations paying for software features that employees do not use": [
+        "Organizations should review software usage before renewing major technology contracts.",
+        "Organizations should discontinue software that does not provide sufficient organizational value."
+      ],
+      "Employees using separate tools to complete the same business process": [
+        "Organizations should standardize tools used for shared business processes when doing so improves coordination.",
+        "Organizations should map existing workflows before selecting systems intended to replace them."
+      ]
+    },
+    "IT service management and user support": {
+      "Employees waiting too long for help with technology problems": [
+        "Organizations should establish service standards for responding to employee technology requests.",
+        "Organizations should use a centralized system to track and prioritize IT support requests."
+      ],
+      "Technology problems recurring because their underlying causes are not addressed": [
+        "IT departments should investigate recurring technology problems rather than repeatedly applying temporary fixes.",
+        "Organizations should track recurring support issues to identify opportunities for system improvements."
+      ],
+      "Employees lacking clear instructions for reporting technology problems": [
+        "Organizations should provide employees with a consistent process for reporting technology issues.",
+        "Organizations should make technology support resources easy for employees to locate and use."
+      ]
+    }
+  });
+  Object.assign(programs.is.areas["Information systems and digital workflows"], {
+    "Manual processes creating delays or repeated data entry": [
+      "Organizations should automate repetitive data-entry tasks when accuracy and efficiency can be improved.",
+      "Organizations should redesign workflows before automating inefficient processes."
+    ]
+  });
+  Object.assign(programs.is.areas["Data management and governance"], {
+    "Different departments maintaining conflicting versions of important information": [
+      "Organizations should establish shared data standards across departments.",
+      "Organizations should identify authoritative sources for important organizational data."
+    ]
+  });
+  Object.assign(programs.is.areas["AI and business process automation"], {
+    "Automation changing job responsibilities without adequate employee preparation": [
+      "Organizations should assess how automation will affect employee responsibilities before implementation.",
+      "Organizations should provide retraining when automation substantially changes employees' work."
+    ]
+  });
+
+  Object.assign(programs.leadership.areas, {
+    "Employee motivation, engagement, and retention": {
+      "Employees feeling disconnected from organizational goals": [
+        "Organizations should help employees understand how their work contributes to organizational goals.",
+        "Managers should regularly discuss team goals and progress with employees."
+      ],
+      "High-performing employees leaving because they see limited opportunities for advancement": [
+        "Organizations should create transparent career-development pathways for employees.",
+        "Organizations should prioritize internal candidates when qualified employees apply for advancement opportunities."
+      ],
+      "Employees receiving little recognition for meaningful contributions": [
+        "Organizations should establish consistent ways to recognize employee contributions.",
+        "Managers should provide timely, specific recognition when employees make meaningful contributions."
+      ]
+    },
+    "Workplace communication and conflict": {
+      "Important information not being shared consistently across teams": [
+        "Organizations should establish clear communication practices for sharing important workplace information.",
+        "Managers should use regular team updates to communicate decisions that affect employees."
+      ],
+      "Workplace disagreements escalating because employees lack conflict-resolution support": [
+        "Organizations should provide managers with training in workplace conflict resolution.",
+        "Organizations should establish a fair process for addressing recurring workplace conflict."
+      ],
+      "Employees being discouraged from raising concerns or offering different viewpoints": [
+        "Organizations should create safe and clear channels for employees to raise workplace concerns.",
+        "Managers should actively invite employee feedback before making decisions that affect their teams."
+      ]
+    }
+  });
+  Object.assign(programs.leadership.areas["Employee well-being and workplace culture"], {
+    "Employees having limited flexibility to manage work and personal responsibilities": [
+      "Organizations should offer flexible work arrangements when job responsibilities allow.",
+      "Organizations should evaluate flexible work policies using employee well-being and work outcomes."
+    ]
+  });
+  Object.assign(programs.leadership.areas["Leadership and employee participation"], {
+    "Managers making major changes without explaining the reasons to employees": [
+      "Managers should explain the reasons for major workplace changes before implementation.",
+      "Organizations should establish communication expectations for leaders managing organizational change."
+    ]
+  });
+  Object.assign(programs.leadership.areas["Performance and professional development"], {
+    "Employees receiving feedback only during formal annual evaluations": [
+      "Managers should provide employees with regular performance feedback throughout the year.",
+      "Organizations should train managers to give specific and actionable performance feedback."
+    ]
+  });
+
+  Object.assign(programs.project.areas, {
+    "Project resource planning and team capacity": {
+      "Project assignments exceeding the available capacity of team members": [
+        "Project managers should assess team capacity before assigning project work.",
+        "Organizations should adjust project schedules when staffing levels cannot support planned workloads."
+      ],
+      "Critical project tasks depending on only one team member": [
+        "Project managers should identify backup coverage for critical project responsibilities.",
+        "Project teams should cross-train members on tasks that could delay delivery if one person is unavailable."
+      ],
+      "Resources being assigned to low-priority projects instead of higher-value work": [
+        "Organizations should prioritize resource allocation based on project value and strategic goals.",
+        "Project leaders should regularly review whether resource assignments reflect current project priorities."
+      ]
+    },
+    "Project leadership and change management": {
+      "Employees resisting project changes because they are not involved in planning": [
+        "Project managers should involve affected employees in planning significant project changes.",
+        "Organizations should assess stakeholder readiness before implementing major project changes."
+      ],
+      "Project teams receiving unclear direction when priorities change": [
+        "Project sponsors should communicate priority changes and their impact on project goals.",
+        "Project managers should document and communicate approved changes to project priorities."
+      ],
+      "Project benefits not being evaluated after implementation": [
+        "Organizations should evaluate whether completed projects achieve their intended business benefits.",
+        "Project teams should define measurable success outcomes before project work begins."
+      ]
+    }
+  });
+  Object.assign(programs.project.areas["Project scope, schedule, and budget"], {
+    "Project schedules being unrealistic because task estimates are rushed": [
+      "Project managers should use input from task owners when estimating project timelines.",
+      "Organizations should review schedule assumptions before approving project plans."
+    ]
+  });
+  Object.assign(programs.project.areas["Project teams and stakeholder communication"], {
+    "Stakeholder expectations differing from the project's approved goals": [
+      "Project managers should confirm stakeholder expectations before approving project requirements.",
+      "Project teams should document and communicate agreed-upon project goals."
+    ]
+  });
+  Object.assign(programs.project.areas["Project risk and quality management"], {
+    "Project teams failing to plan for risks that could delay delivery": [
+      "Project teams should identify and assess risks before major project milestones.",
+      "Project managers should assign owners and response plans to significant project risks."
+    ]
+  });
+
+  Object.assign(programs.intelligence.areas, {
+    "Customer and consumer intelligence": {
+      "Organizations making product or service decisions without understanding changing customer needs": [
+        "Organizations should use current customer research when making major product and service decisions.",
+        "Organizations should regularly review customer feedback to identify changes in customer needs."
+      ],
+      "Customer feedback being collected but not shared with decision-makers": [
+        "Organizations should establish a process for sharing relevant customer insights with decision-makers.",
+        "Organizations should assign responsibility for reviewing and acting on important customer feedback."
+      ],
+      "Organizations relying on outdated assumptions about customer preferences": [
+        "Organizations should validate assumptions about customer preferences with current evidence.",
+        "Organizations should update customer profiles when reliable information indicates that preferences have changed."
+      ]
+    },
+    "Environmental scanning and emerging trends": {
+      "Organizations noticing industry changes only after competitors respond": [
+        "Organizations should regularly monitor emerging trends that could affect their industry.",
+        "Organizations should assign responsibility for identifying and communicating significant industry changes."
+      ],
+      "Leaders overlooking developments outside their immediate industry": [
+        "Organizations should include cross-industry developments in strategic environmental scans.",
+        "Strategic teams should assess how changes in related industries could affect organizational plans."
+      ],
+      "Strategic plans failing to account for changes in regulation or public policy": [
+        "Organizations should monitor relevant regulatory developments when reviewing strategic plans.",
+        "Organizations should assess the potential business impact of significant policy changes."
+      ]
+    }
+  });
+  Object.assign(programs.intelligence.areas["Competitive and market intelligence"], {
+    "Organizations misinterpreting competitor activity without considering context": [
+      "Organizations should verify competitor information before using it to make strategic decisions.",
+      "Organizations should consider market context before changing strategy in response to competitor activity."
+    ]
+  });
+  Object.assign(programs.intelligence.areas["Strategic risk and scenario planning"], {
+    "Leaders focusing on likely risks while overlooking low-probability, high-impact threats": [
+      "Organizations should include low-probability, high-impact threats in strategic risk assessments.",
+      "Organizations should use scenario planning to evaluate how the organization would respond to extreme events."
+    ]
+  });
+  Object.assign(programs.intelligence.areas["Intelligence quality and ethical use"], {
+    "Decision-makers confusing unverified reports with confirmed information": [
+      "Organizations should clearly distinguish verified information from unconfirmed reporting.",
+      "Organizations should communicate confidence levels and information gaps in intelligence products."
+    ]
+  });
+
+  Object.assign(programs.technology.areas, {
+    "Digital transformation and process redesign": {
+      "Organizations introducing new technology without reviewing the workflows it is meant to improve": [
+        "Organizations should review and redesign workflows before implementing major digital systems.",
+        "Organizations should measure process outcomes before and after digital transformation projects."
+      ],
+      "Employees maintaining old manual processes after new systems are introduced": [
+        "Organizations should provide role-specific support to help employees transition to new digital workflows.",
+        "Managers should establish clear expectations for using newly implemented organizational systems."
+      ],
+      "Digital transformation projects being measured by installation rather than organizational outcomes": [
+        "Organizations should evaluate digital transformation using measurable business and employee outcomes.",
+        "Organizations should define success measures before beginning major digital transformation projects."
+      ]
+    },
+    "Technology risk, privacy, and compliance": {
+      "Employees sharing confidential information through unapproved digital tools": [
+        "Organizations should establish clear rules for sharing confidential information through digital tools.",
+        "Organizations should provide approved tools that allow employees to complete work while protecting sensitive information."
+      ],
+      "New technology being adopted without assessing privacy or security risks": [
+        "Organizations should complete privacy and security reviews before adopting high-impact technologies.",
+        "Organizations should include privacy and security requirements in technology purchasing decisions."
+      ],
+      "Technology policies becoming outdated as tools and workplace practices change": [
+        "Organizations should review technology policies on a regular schedule.",
+        "Organizations should update technology policies when new tools create significant organizational risks."
+      ]
+    }
+  });
+  Object.assign(programs.technology.areas["Technology adoption and organizational change"], {
+    "Employees receiving technology with little opportunity to practice before rollout": [
+      "Organizations should provide hands-on practice before requiring employees to use major new technology.",
+      "Organizations should use phased technology rollouts when employees need time to develop new skills."
+    ]
+  });
+  Object.assign(programs.technology.areas["AI governance and responsible technology use"], {
+    "Employees using AI-generated content without checking its accuracy": [
+      "Organizations should require employees to verify AI-generated content before using it in important work.",
+      "Organizations should train employees to recognize common limitations of generative AI tools."
+    ]
+  });
+  Object.assign(programs.technology.areas["Technology strategy and investment"], {
+    "Technology purchases being made without considering long-term maintenance costs": [
+      "Organizations should evaluate total ownership costs before approving major technology purchases.",
+      "Organizations should include long-term support and maintenance costs in technology investment decisions."
+    ]
+  });
+
+  function fillSelect(select, values, prompt) {
+    select.replaceChildren();
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = prompt;
+    select.appendChild(first);
+    values.forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      select.appendChild(option);
+    });
+    const other = document.createElement("option");
+    other.value = OTHER;
+    other.textContent = "Other / I have my own idea";
+    select.appendChild(other);
+    select.disabled = false;
+  }
+
+  function showCustom(select, input) {
+    const show = select.value === OTHER;
+    input.classList.toggle("visible", show);
+    if (!show) input.value = "";
+  }
+
+  function selectedText(select, input) {
+    return select.value === OTHER ? input.value.trim() : select.value;
+  }
+
+  function resetAfterArea() {
+    issue.value = ""; position.value = "";
+    issueOther.value = ""; positionOther.value = "";
+    issueOther.classList.remove("visible"); positionOther.classList.remove("visible");
+    fillSelect(issue, [], "-- Select an area first --");
+    issue.disabled = true; position.replaceChildren();
+    const option = document.createElement("option"); option.value = ""; option.textContent = "-- Identify an issue first --";
+    position.appendChild(option); position.disabled = true;
+  }
+
+  function updateAreas() {
+    const data = programs[program.value];
+    areaOther.value = ""; areaOther.classList.remove("visible");
+    resetAfterArea();
+    if (!data) {
+      area.replaceChildren();
+      const option = document.createElement("option"); option.value = ""; option.textContent = "-- Select your degree first --";
+      area.appendChild(option); area.disabled = true;
+    } else {
+      fillSelect(area, Object.keys(data.areas), "-- Select an area of interest --");
+    }
+    buildClaim();
+  }
+
+  function updateIssues() {
+    const data = programs[program.value];
+    const chosenArea = selectedText(area, areaOther);
+    issueOther.value = ""; issueOther.classList.remove("visible");
+    positionOther.value = ""; positionOther.classList.remove("visible");
+    position.replaceChildren();
+    const prompt = document.createElement("option"); prompt.value = ""; prompt.textContent = "-- Identify an issue first --";
+    position.appendChild(prompt); position.disabled = true;
+
+    if (data && chosenArea && chosenArea !== "Other / I have my own idea" && data.areas[chosenArea]) {
+      fillSelect(issue, Object.keys(data.areas[chosenArea]), "-- Select an organizational issue --");
+    } else {
+      issue.replaceChildren();
+      const option = document.createElement("option"); option.value = ""; option.textContent = "-- Select an area first --";
+      issue.appendChild(option); issue.disabled = true;
+      if (area.value === OTHER && areaOther.value.trim()) {
+        fillSelect(issue, [], "-- Add your issue below or choose Other --");
+      }
+    }
+    buildClaim();
+  }
+
+  function updatePositions() {
+    const data = programs[program.value];
+    const chosenArea = selectedText(area, areaOther);
+    const chosenIssue = selectedText(issue, issueOther);
+    positionOther.value = ""; positionOther.classList.remove("visible");
+    let actions = [];
+    if (data && data.areas[chosenArea] && data.areas[chosenArea][chosenIssue]) {
+      actions = data.areas[chosenArea][chosenIssue];
+    }
+    if (actions.length) {
+      fillSelect(position, actions, "-- Select an organizational action --");
+    } else {
+      position.replaceChildren();
+      const option = document.createElement("option"); option.value = ""; option.textContent = "-- Add your position below or choose Other --";
+      position.appendChild(option); position.disabled = false;
+      const other = document.createElement("option"); other.value = OTHER; other.textContent = "Other / I have my own idea";
+      position.appendChild(other);
+    }
+    buildClaim();
+  }
+
+  function cleanEnd(text) { return text.trim().replace(/[.!?]+$/, ""); }
+
+  function buildClaim() {
+    const chosenArea = selectedText(area, areaOther);
+    const chosenIssue = selectedText(issue, issueOther);
+    const chosenPosition = selectedText(position, positionOther);
+    const reasons = reasonInputs.map(input => input.value.trim());
+    const ready = program.value && chosenArea && chosenIssue && chosenPosition && reasons.every(Boolean);
+
+    if (!ready) {
+      mainClaimText.textContent = placeholderText;
+      subclaimTexts.forEach(element => { element.textContent = "Because..."; });
+      statusMessage.textContent = "Complete Steps 1–5 to generate your argument map.";
+      return;
+    }
+
+    const action = cleanEnd(chosenPosition).replace(/^organizations\s+should\s+/i, "");
+    mainClaimText.textContent = "Organizations should " + action + ".";
+    subclaimTexts.forEach((element, index) => {
+      element.textContent = "Because " + cleanEnd(reasons[index]).charAt(0).toLowerCase() +
+        cleanEnd(reasons[index]).slice(1) + ".";
+    });
+    statusMessage.textContent = "Argument map generated. Review the main claim and make sure each subclaim supports it.";
+  }
+
+  function getArgumentMapText() {
+    return [
+      "MAIN CLAIM: " + mainClaimText.textContent,
+      "SUBCLAIM 1: " + subclaimTexts[0].textContent,
+      "SUBCLAIM 2: " + subclaimTexts[1].textContent,
+      "SUBCLAIM 3: " + subclaimTexts[2].textContent
+    ].join("\\n");
+  }
+
+  program.addEventListener("change", updateAreas);
+  area.addEventListener("change", function () { showCustom(area, areaOther); updateIssues(); });
+  areaOther.addEventListener("input", function () { updateIssues(); });
+  issue.addEventListener("change", function () { showCustom(issue, issueOther); updatePositions(); });
+  issueOther.addEventListener("input", function () { updatePositions(); });
+  position.addEventListener("change", function () { showCustom(position, positionOther); buildClaim(); });
+  [areaOther, issueOther, positionOther].forEach(input => input.addEventListener("input", buildClaim));
+  reasonInputs.forEach(input => input.addEventListener("input", buildClaim));
+
+  copyButton.addEventListener("click", async function () {
+    const claim = getArgumentMapText();
+    if (!program.value || mainClaimText.textContent === placeholderText) {
+      statusMessage.textContent = "Complete all steps before copying your claim.";
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(claim);
+      statusMessage.textContent = "Main claim copied to your clipboard.";
+    } catch (error) {
+      const temporaryTextArea = document.createElement("textarea");
+      temporaryTextArea.value = claim; temporaryTextArea.setAttribute("readonly", "");
+      temporaryTextArea.style.position = "absolute"; temporaryTextArea.style.left = "-9999px";
+      document.body.appendChild(temporaryTextArea); temporaryTextArea.select();
+      const copied = document.execCommand("copy"); temporaryTextArea.remove();
+      statusMessage.textContent = copied ? "Main claim copied to your clipboard." : "Copy was unsuccessful. Select and copy the claim manually.";
+    }
+  });
+
+  resetButton.addEventListener("click", function () {
+    program.value = ""; area.value = ""; issue.value = ""; position.value = "";
+    [areaOther, issueOther, positionOther].forEach(input => { input.value = ""; input.classList.remove("visible"); });
+    reasonInputs.forEach(input => input.value = "");
+    updateAreas();
+    mainClaimText.textContent = placeholderText;
+    subclaimTexts.forEach(element => { element.textContent = "Because..."; });
+    statusMessage.textContent = "Selections cleared.";
+  });
+
+  updateAreas();
+})();
+</script>
+</body>
+</html>
