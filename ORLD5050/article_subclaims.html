@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subclaims</title>
+
+<style>
+/* BASE */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222222;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+/* PAGE TITLE */
+h1 {
+    text-align: left;
+    color: #666666;
+    font-size: 2.75rem;
+    font-weight: 200;
+    letter-spacing: .08em;
+    margin: 0 0 25px;
+}
+
+/* HEADINGS */
+h2 {
+    color: #0e68b3;
+    font-weight: 500;
+    margin: 0 0 22px;
+    padding-bottom: 6px;
+}
+
+h3 {
+    color: #0e68b3;
+    font-weight: 500;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+/* BODY TEXT */
+p {
+    line-height: 1.8;
+}
+
+/* CARDS */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #d9e2ec;
+    box-shadow: 0 3px 10px rgba(0,0,0,.05);
+    animation: fadeUp .6s ease forwards;
+    transition: box-shadow .25s ease;
+    min-width: 0;
+}
+
+.card:hover {
+    box-shadow: 0 10px 25px rgba(14,104,179,.15);
+}
+
+/* IMAGES */
+.card img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+}
+
+.image-container {
+    width: 100%;
+    max-width: 100%;
+    margin: 20px 0;
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* CALLOUTS */
+.definition {
+    background: #ffffff;
+    border-left: 3px solid #0e68b3;
+    padding: 14px 18px;
+    margin: 20px 0 35px;
+}
+
+.highlight {
+    background: #f4f9fe;
+    border-left: 4px solid #0e68b3;
+    padding: 16px 20px;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+/* BUTTONS */
+.button {
+    display: inline-block;
+    background: linear-gradient(135deg, #0e68b3, #1c84d8);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 9999px;
+    box-shadow: 0 8px 20px rgba(14,104,179,.20);
+    transition: all .25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(14,104,179,.30);
+    background: linear-gradient(135deg, #095491, #0e68b3);
+}
+
+/* LISTS */
+ul, ol {
+    margin-left: 25px;
+    padding-left: 0;
+}
+
+li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+/* TABLES */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #ffffff;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+th {
+    background: #0e68b3;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tr:hover {
+    background: #edf6ff;
+}
+
+/* SCATTERPLOTS */
+.scatterplot {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.scatterplot img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.scatterplot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.scatterplot-grid .scatterplot {
+    margin: 0;
+    min-width: 0;
+}
+
+/* OUTLIER EXAMPLES */
+.outlier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.outlier-example {
+    text-align: center;
+    min-width: 0;
+}
+
+.outlier-example h3 {
+    margin-top: 0;
+}
+
+.outlier-example img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto 0;
+    border-radius: 8px;
+}
+
+/* HORIZONTAL RULE */
+hr {
+    border: none;
+    height: 1px;
+    background: #d6e4f0;
+    margin: 30px 0;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        padding: 30px 14px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid {
+        grid-template-columns: 1fr;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: .95rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <h1>Subclaims</h1>
+
+    <section class="card">
+
+        <h2>Understanding Subclaims</h2>
+
+        <p>
+            A <strong>main claim</strong> is the overall position you want your audience to accept.
+            <strong>Subclaims</strong> are the individual reasons that explain why someone should accept
+            that main claim.
+        </p>
+
+        <p>
+            A strong argument often includes three subclaims. Each subclaim should provide a different
+            reason for accepting the main claim rather than repeating the same idea in different words.
+        </p>
+    </div>
+        
+<div class="card">
+    <div class="argument-map">
+        <img
+            src="../map/fullmap.jpg"
+            alt="Argument Map showing a main claim, subclaims, premises, evidence, counterarguments, and rebuttals"
+            style="display:block; width:100%; max-width:100%; height:auto; margin:20px auto;"
+        >
+    </div>
+</div>
+        <div class="card">
+        <p>Visualized, the structure looks like this:</p>
+
+        <div class="image-container">
+            <img
+                src="../map/subclaims.jpg"
+                alt="Diagram showing the structure of a main claim and its supporting subclaims"
+                loading="lazy"
+            >
+        </div>
+
+        <p>
+            Together, the three subclaims support the overall position from three distinct angles.
+        </p>
+
+        <div class="image-container">
+            <img
+                src="../map/subclaims2.jpg"
+                alt="Diagram illustrating three distinct subclaims supporting a main claim"
+                loading="lazy"
+            >
+        </div>
+
+    </section>
+
+    <section class="card">
+
+        <h2>Apply This to Your Own Main Claim</h2>
+
+        <p>When developing your argument, ask yourself:</p>
+
+        <div class="highlight">
+            <strong>Why should someone accept my main claim?</strong>
+        </div>
+
+        <p>
+            Identify three distinct answers. Each answer should become a subclaim that supports your
+            overall position.
+        </p>
+
+        <p>Before moving forward, check your work:</p>
+
+        <ul>
+            <li>Does each subclaim support the main claim?</li>
+            <li>Does each subclaim provide a different reason?</li>
+            <li>Are the subclaims specific enough to investigate through research?</li>
+            <li>Do the three subclaims work together to support the overall position?</li>
+        </ul>
+
+        <p>
+            In Ethical, Evidence-Based Decision Making (EEBDM), this structure helps you organize a
+            complex position into three clear, distinct reasons. Your subclaims establish the major
+            points your overall argument needs to address.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>
