@@ -1,0 +1,817 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article Quality Checker</title>
+
+<style>
+.article-tool {
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: Arial, sans-serif;
+    color: #333;
+    line-height: 1.5;
+}
+
+.article-tool h2 {
+    color: #174a73;
+    font-size: 22px;
+}
+
+.article-tool h3 {
+    color: #0e68b3;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.article-tool h4 {
+    color: #174a73;
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.article-tool p {
+    margin: 5px 0 12px;
+}
+
+.article-tool .intro {
+    background: #f4f9fe;
+    border-left: 4px solid #0e68b3;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+.article-tool .section {
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: white;
+}
+
+.article-tool .part-intro {
+    color: #555;
+    margin: 0 0 14px;
+}
+
+.article-tool .info-row {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    align-items: center;
+    gap: 15px;
+    margin: 12px 0;
+}
+
+.article-tool .info-row > label {
+    margin: 0;
+}
+
+.article-tool label {
+    display: block;
+    font-weight: bold;
+    color: #174a73;
+    margin: 12px 0 5px;
+}
+
+.article-tool input,
+.article-tool textarea,
+.article-tool select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #bdcbd8;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.article-tool select {
+    cursor: pointer;
+}
+
+.article-tool select option {
+    color: #333333;
+    background-color: #ffffff;
+}
+
+.article-tool input::placeholder,
+.article-tool textarea::placeholder {
+    color: #777777;
+    opacity: 1;
+}
+
+.article-tool textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.article-tool input:focus,
+.article-tool textarea:focus,
+.article-tool select:focus {
+    outline: 2px solid #0e68b3;
+    border-color: #0e68b3;
+}
+
+.article-tool .hint {
+    font-size: 13px;
+    color: #555;
+    margin-top: 4px;
+}
+
+.article-tool .required {
+    color: #c45b18;
+}
+
+.article-tool .output {
+    background: #f4f9fe;
+    border: 1px solid #b9d3e8;
+    border-radius: 7px;
+    padding: 18px;
+    margin-top: 25px;
+}
+
+.article-tool .output textarea {
+    min-height: 450px;
+    background: white;
+    line-height: 1.6;
+}
+
+.article-tool button {
+    border: none;
+    border-radius: 5px;
+    padding: 11px 17px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px 5px 5px 0;
+}
+
+.article-tool .primary {
+    background: #0e68b3;
+    color: white;
+}
+
+.article-tool .secondary {
+    background: #e67e22;
+    color: white;
+}
+
+.article-tool .reset {
+    background: #e9edf2;
+    color: #333;
+}
+
+.article-tool button:hover {
+    opacity: .88;
+}
+
+.article-tool .small-note {
+    font-size: 13px;
+    color: #555;
+}
+
+.article-tool .hidden {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .article-tool .section {
+        padding: 12px;
+    }
+
+    .article-tool .info-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .article-tool .info-row > label {
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="article-tool">
+
+<h2>Article Quality Checker</h2>
+
+<!-- STEP 1: SOURCE TYPE SELECTION -->
+
+<div class="section">
+    <h3>1. Select Source Type</h3>
+
+    <p>
+        Select the type of source you are evaluating.
+        The tool will create a research form with questions
+        specific to your source.
+    </p>
+
+    <label for="sourceType">
+        What type of source are you evaluating?
+        <span class="required">*</span>
+    </label>
+
+    <select id="sourceType">
+        <option value="">Select the type of source</option>
+        <option>Peer-reviewed scientific research</option>
+        <option>Academic book or book chapter</option>
+        <option>Government report or public-sector data</option>
+        <option>Internal company or organizational data</option>
+        <option>Industry or market research report</option>
+        <option>Professional association or standards publication</option>
+        <option>Company or organizational report / white paper</option>
+        <option>News article or media report</option>
+        <option>Expert interview or personal communication</option>
+        <option>Other / Not sure</option>
+    </select>
+</div>
+
+<!-- STEP 2: INDIVIDUALIZED FORM -->
+
+<div id="individualizedForm" class="hidden">
+
+    <!-- SOURCE IDENTIFICATION -->
+
+    <div class="section">
+
+        <h3>2. Source Identification</h3>
+
+        <div class="info-row">
+            <label for="articleTitle">
+                Article Title <span class="required">*</span>
+            </label>
+            <input id="articleTitle" placeholder="Enter the full article title">
+        </div>
+
+        <div class="info-row">
+            <label for="authors">Author(s)</label>
+            <input id="authors" placeholder="Enter the author name(s) as listed in the source">
+        </div>
+
+        <div class="info-row">
+            <label for="year">Publication Year</label>
+            <input id="year" placeholder="e.g., 2024">
+        </div>
+
+        <div class="info-row">
+            <label for="publication">Journal or Publication</label>
+            <input id="publication" placeholder="e.g., Journal of Applied Psychology, Harvard Business Review, Forbes">
+        </div>
+
+    </div>
+
+    <!-- SOURCE LOCATION -->
+
+    <div class="section">
+
+        <h3>3. Source Location</h3>
+
+        <div class="info-row">
+            <label for="url">Article Link</label>
+            <input id="url" placeholder="Paste a URL or document link">
+        </div>
+
+    </div>
+
+    <!-- UNDERSTANDING THE SOURCE -->
+
+    <div class="section">
+
+        <h3>4. Understanding the Source</h3>
+
+        <div class="info-row">
+            <label for="purposeType">What is the purpose of this source?</label>
+            <select id="purposeType">
+                <option value="">Select the purpose that best describes the source</option>
+                <option>Investigates a research question or hypothesis</option>
+                <option>Examines a problem or issue</option>
+                <option>Evaluates a program, policy, or intervention</option>
+                <option>Explores relationships between variables</option>
+                <option>Reviews and summarizes existing research</option>
+                <option>Develops an argument or position</option>
+                <option>Provides professional recommendations or guidance</option>
+                <option>Reports news or recent events</option>
+                <option>Presents data or statistics</option>
+                <option>Other / Not sure</option>
+            </select>
+        </div>
+
+        <div class="info-row" style="align-items:start;">
+            <label for="findings">Main Findings, Ideas, or Conclusions</label>
+            <div>
+                <textarea
+                    id="findings"
+                    style="min-height:110px;"
+                    placeholder="Summarize the most important findings, ideas, recommendations, or conclusions in 1–3 sentences. Focus on information that may help support or counter your main claim."
+                ></textarea>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOURCE-SPECIFIC EVALUATION -->
+
+    <div class="section" id="limitationsSection">
+
+        <h3>5. Limitations and Considerations</h3>
+
+        <p class="part-intro">
+            Answer the questions below to evaluate the quality,
+            usefulness, and limitations of your source.
+        </p>
+
+        <div id="limitationsQuestions"></div>
+
+    </div>
+
+    <!-- GENERATE NOTES -->
+
+    <div class="button-row">
+
+        <button type="button" class="primary" onclick="generateNotes()">
+            Generate Research Notes
+        </button>
+
+        <button type="button" class="reset" onclick="resetNotes()">
+            Start Over
+        </button>
+
+    </div>
+
+    <!-- OUTPUT -->
+
+    <div class="output" id="outputSection" style="display:none;">
+
+        <h3>Your Article Research Notes</h3>
+
+        <p class="small-note">
+            Review your notes below. You can edit the text directly
+            before copying it into your research document.
+        </p>
+
+        <textarea id="generatedNotes"></textarea>
+
+        <button type="button" class="secondary" onclick="copyNotes()">
+            Copy Research Notes
+        </button>
+
+        <p id="copyMessage" class="small-note" aria-live="polite"></p>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+// Return the trimmed value of a form field.
+function getValue(id) {
+    const field = document.getElementById(id);
+    return field ? field.value.trim() : "";
+}
+
+
+// SOURCE-SPECIFIC QUESTIONS
+
+const limitationQuestions = {
+
+    "Peer-reviewed scientific research": [
+        {
+            label: "Study Sample Size",
+            options: ["Large", "Moderate", "Small", "Not reported / Not sure", "Not applicable"]
+        },
+        {
+            label: "Sample Representativeness",
+            options: ["Appears representative", "Somewhat representative", "May not be representative", "Not enough information", "Not applicable"]
+        },
+        {
+            label: "Research Design",
+            options: ["Experimental", "Quasi-experimental", "Correlational / observational", "Qualitative", "Mixed methods", "Review / meta-analysis", "Not sure"]
+        },
+        {
+            label: "Data Collection and Measurement",
+            options: ["No obvious concerns", "Self-reported measures", "Measures may not fully capture the concept", "Limited or incomplete data", "Other concern", "Not enough information", "Not applicable"]
+        },
+        {
+            label: "Acknowledged Study Limitations",
+            options: ["Yes", "No", "Not sure"]
+        }
+    ],
+
+    "Academic book or book chapter": [
+        {
+            label: "Basis for Information",
+            options: ["Research evidence and cited sources", "Professional expertise or theory", "A combination of research and expertise", "Personal perspective or interpretation", "Not clear"]
+        },
+        {
+            label: "Currency of Information",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Consideration of Alternative Perspectives",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Support for Claims",
+            options: ["Consistently", "Somewhat", "Rarely", "Not sure"]
+        }
+    ],
+
+    "Government report or public-sector data": [
+        {
+            label: "Data Collection Method",
+            options: ["Clearly explained", "Partly explained", "Not explained", "Not sure"]
+        },
+        {
+            label: "Population, Location, or Time Period Covered",
+            options: ["Clearly defined and relevant", "Defined but limited", "Not clearly defined", "Not sure"]
+        },
+        {
+            label: "Currency of Data",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Definitions, Measures, and Reporting Procedures",
+            options: ["Clearly", "Partly", "No", "Not sure"]
+        },
+        {
+            label: "Acknowledged Data Limitations",
+            options: ["Yes", "No", "Not sure"]
+        }
+    ],
+
+    "Internal company or organizational data": [
+        {
+            label: "Time Period Covered",
+            options: ["Clearly identified and relevant", "Identified but limited", "Not identified", "Not sure"]
+        },
+        {
+            label: "Employees, Departments, Locations, or Operations Included",
+            options: ["Coverage is clearly described", "Some groups or areas are excluded", "Coverage is unclear", "Not sure"]
+        },
+        {
+            label: "Data Collection and Measurement Procedures",
+            options: ["Clearly", "Partly", "No", "Not sure"]
+        },
+        {
+            label: "Missing, Incomplete, or Selectively Reported Records",
+            options: ["Unlikely", "Possibly", "Likely", "Not enough information"]
+        },
+        {
+            label: "Organizational Influence on Data Reporting",
+            options: ["Unlikely", "Possibly", "Likely", "Not enough information"]
+        }
+    ],
+
+    "Industry or market research report": [
+        {
+            label: "Information Collection Methods",
+            options: ["Clearly", "Partly", "No", "Not sure"]
+        },
+        {
+            label: "Sample or Data Source Suitability",
+            options: ["Appears appropriate", "Somewhat", "May not be appropriate", "Not enough information"]
+        },
+        {
+            label: "Report Funding or Sponsorship",
+            options: ["Independent research organization", "Industry organization", "Company with a business interest", "Not disclosed / Not sure"]
+        },
+        {
+            label: "Currency of Report",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Transparency of Methods and Limitations",
+            options: ["Yes", "Partly", "No", "Not sure"]
+        }
+    ],
+
+    "Professional association or standards publication": [
+        {
+            label: "Issuing Organization",
+            options: ["Recognized professional or standards organization", "Industry membership organization", "Other organization", "Not sure"]
+        },
+        {
+            label: "Basis for Guidance or Standards",
+            options: ["Research evidence", "Professional consensus or expert practice", "Regulatory or technical requirements", "Combination of these", "Not explained"]
+        },
+        {
+            label: "Currency of Guidance",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Relevance to Industry or Situation",
+            options: ["Directly applies", "Partly applies", "Does not clearly apply", "Not sure"]
+        }
+    ],
+
+    "Company or organizational report / white paper": [
+        {
+            label: "Report Producer or Sponsor",
+            options: ["Organization discussing its own work", "Company selling a product or service", "Independent organization", "Not clear"]
+        },
+        {
+            label: "Transparency of Information Collection",
+            options: ["Clearly", "Partly", "No", "Not sure"]
+        },
+        {
+            label: "Availability of Data, Sources, and References",
+            options: ["Yes, in detail", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Organizational Interest in Report Conclusions",
+            options: ["Unlikely", "Possibly", "Clearly", "Not enough information"]
+        },
+        {
+            label: "Currency and Relevance of Report",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        }
+    ],
+
+    "News article or media report": [
+        {
+            label: "Identification of Sources",
+            options: ["Yes, named sources and documents", "Some sources are identified", "Sources are vague or anonymous", "Not sure"]
+        },
+        {
+            label: "Separation of Verified Facts and Opinions",
+            options: ["Clearly", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Verification of Main Claims by Other Sources",
+            options: ["Yes", "Somewhat", "No / Not found", "Not checked"]
+        },
+        {
+            label: "Currency of Article",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Context Provided",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        }
+    ],
+
+    "Expert interview or personal communication": [
+        {
+            label: "Relevance of Expertise",
+            options: ["Direct professional or research experience", "Related experience", "Limited connection to the topic", "Not clear"]
+        },
+        {
+            label: "Basis of Information",
+            options: ["Firsthand experience", "Professional judgment", "Personal opinion", "A combination", "Not clear"]
+        },
+        {
+            label: "Influence of Role, Organization, or Personal Interests",
+            options: ["Unlikely", "Possibly", "Likely", "Not enough information"]
+        },
+        {
+            label: "Verification of Interview Information",
+            options: ["Yes", "Somewhat", "No", "Not checked"]
+        },
+        {
+            label: "Range of Perspectives Represented",
+            options: ["Yes, multiple perspectives are included", "Only one perspective is included", "Not intended to represent a wider group", "Not sure"]
+        }
+    ],
+
+    "Other / Not sure": [
+        {
+            label: "Author or Producing Organization Credibility",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Transparency of Information Sources",
+            options: ["Clearly", "Partly", "No", "Not sure"]
+        },
+        {
+            label: "Currency and Relevance of Information",
+            options: ["Yes", "Somewhat", "No", "Not sure"]
+        },
+        {
+            label: "Verification of Main Claims",
+            options: ["Yes", "Somewhat", "No", "Not checked"]
+        }
+    ]
+};
+
+// DISPLAY THE INDIVIDUALIZED QUESTIONS
+
+function renderSourceLimitations() {
+
+    const sourceType = getValue("sourceType");
+    const container = document.getElementById("limitationsQuestions");
+
+    container.innerHTML = "";
+
+    if (!sourceType) {
+        return;
+    }
+
+    const questions =
+        limitationQuestions[sourceType] ||
+        limitationQuestions["Other / Not sure"];
+
+    questions.forEach(function(question, index) {
+
+        const label = document.createElement("label");
+        const selectId = "sourceLimitation" + index;
+
+        label.htmlFor = selectId;
+        label.textContent = question.label;
+
+        const select = document.createElement("select");
+        select.className = "source-limitation";
+        select.dataset.question = question.label;
+        select.id = selectId;
+
+        const blank = document.createElement("option");
+        blank.value = "";
+        blank.textContent = "Select an option";
+        select.appendChild(blank);
+
+        question.options.forEach(function(value) {
+
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+
+        });
+
+        container.appendChild(label);
+        container.appendChild(select);
+
+    });
+}
+
+
+// SHOW OR HIDE THE INDIVIDUALIZED FORM
+
+function handleSourceTypeChange() {
+
+    const sourceType = getValue("sourceType");
+    const form = document.getElementById("individualizedForm");
+
+    if (!sourceType) {
+        form.classList.add("hidden");
+        return;
+    }
+
+    form.classList.remove("hidden");
+
+    // Generate questions specific to the selected source type.
+    renderSourceLimitations();
+
+    // Hide previous output when source type changes.
+    document.getElementById("outputSection").style.display = "none";
+    document.getElementById("copyMessage").textContent = "";
+}
+
+
+// generate notes
+    function generateNotes() {
+
+    if (!getValue("articleTitle")) {
+        alert("Please enter the article title first.");
+        document.getElementById("articleTitle").focus();
+        return;
+    }
+
+    const notes = [];
+
+    // ARTICLE TITLE
+    notes.push(getValue("articleTitle").trim());
+
+    // SOURCE IDENTIFICATION
+    [
+        getValue("authors"),
+        getValue("year"),
+        getValue("publication")
+    ].forEach(function(item) {
+        if (item && item.trim()) {
+            notes.push("- " + item.trim());
+        }
+    });
+
+    // SOURCE LOCATION
+    const url = getValue("url");
+    if (url && url.trim()) {
+        notes.push("- " + url.trim());
+    }
+
+    // ARTICLE PURPOSE
+    const purpose = getValue("purposeType");
+    if (purpose && purpose.trim()) {
+        notes.push("- Article Purpose: " + purpose.trim());
+    }
+
+    // MAIN FINDINGS, IDEAS, OR CONCLUSIONS
+    const findings = getValue("findings");
+    if (findings && findings.trim()) {
+        notes.push("- " + findings.trim());
+    }
+
+    // SOURCE EVALUATION
+    document.querySelectorAll(".source-limitation").forEach(function(field) {
+        if (field.value && field.value.trim()) {
+            notes.push(
+                "- " + field.dataset.question + ": " + field.value.trim()
+            );
+        }
+    });
+
+    // FINAL OUTPUT
+    const output = notes.join("\n\n");
+
+    document.getElementById("generatedNotes").value = output;
+    document.getElementById("outputSection").style.display = "block";
+    document.getElementById("copyMessage").textContent = "";
+
+    document.getElementById("outputSection").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+// COPY GENERATED NOTES
+
+function copyNotes() {
+
+    const output = document.getElementById("generatedNotes");
+
+    output.select();
+    output.setSelectionRange(0, output.value.length);
+
+    function copied() {
+        document.getElementById("copyMessage").textContent =
+            "Research notes copied! Paste them into your document or research folder.";
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+
+        navigator.clipboard.writeText(output.value)
+            .then(copied)
+            .catch(function() {
+                output.focus();
+                document.execCommand("copy");
+                copied();
+            });
+
+    } else {
+
+        document.execCommand("copy");
+        copied();
+
+    }
+}
+
+
+// RESET THE TOOL
+
+function resetNotes() {
+
+    if (!confirm("Are you sure you want to clear all your entries?")) {
+        return;
+    }
+
+    document.querySelectorAll(
+        ".article-tool input, .article-tool textarea, .article-tool select"
+    ).forEach(function(field) {
+        field.value = "";
+    });
+
+    // Hide the form until a source type is selected again.
+    document.getElementById("individualizedForm").classList.add("hidden");
+
+    // Clear the individualized questions.
+    document.getElementById("limitationsQuestions").innerHTML = "";
+
+    // Hide generated notes.
+    document.getElementById("outputSection").style.display = "none";
+    document.getElementById("copyMessage").textContent = "";
+
+    // Return focus to source type selection.
+    document.getElementById("sourceType").focus();
+
+}
+
+
+// CONNECT SOURCE TYPE DROPDOWN
+
+document.getElementById("sourceType")
+    .addEventListener("change", handleSourceTypeChange);
+
+</script>
+
+</body>
+</html>
