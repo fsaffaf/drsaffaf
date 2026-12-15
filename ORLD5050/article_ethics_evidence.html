@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ethics and Evidence</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    background:#f4f6f9;
+    color:#222222;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+h1{
+    text-align:left;
+    color:#666666;
+    font-size:2.75rem;
+    font-weight:200;
+    letter-spacing:.08em;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#6b7280;
+    text-transform:uppercase;
+    letter-spacing:.15em;
+    margin-bottom:40px;
+    font-size:.95rem;
+}
+
+h2,
+h3{
+    color:#0e68b3;
+    position:relative;
+    font-weight:500;
+    display:inline-block;
+}
+
+h2::after,
+h3::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0;
+    height:2px;
+    background:#0e68b3;
+    transition:.3s;
+}
+
+.card:hover h2::after,
+.card:hover h3::after{
+    width:100%;
+}
+
+p{
+    line-height:1.8;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:30px;
+    margin-bottom:25px;
+    border:1px solid #d9e2ec;
+
+    box-shadow:
+      0 3px 10px rgba(0,0,0,.05);
+
+    animation:fadeUp .6s ease forwards;
+    transition:all .25s ease;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+    box-shadow:
+      0 10px 25px rgba(14,104,179,.15);
+}
+
+.highlight{
+    background:#eef6fc;
+    border-left:5px solid #0e68b3;
+    padding:15px;
+    border-radius:8px;
+    margin:20px 0;
+}
+
+ul{
+    padding-left:25px;
+}
+
+ol{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    background:white;
+    overflow:hidden;
+    border-radius:10px;
+}
+
+th{
+    background:#0e68b3;
+    color:white;
+    text-align:left;
+    padding:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #e5e7eb;
+    vertical-align:top;
+}
+
+tr:nth-child(even){
+    background:#f8fafc;
+}
+
+tr:hover{
+    background:#edf6ff;
+}
+
+hr{
+    border:none;
+    height:1px;
+    background:#d6e4f0;
+    margin:30px 0;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media (max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    th,
+    td{
+        padding:10px;
+        font-size:.95rem;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Ethics & Evidence</h1>
+
+
+    <div class="card">
+
+        <h2>Overview</h2>
+
+        <p>
+            When making complex decisions, you are often pulled between different priorities.
+            Decision-making environments are not neutral. They actively influence what you notice,
+            what seems possible, and how you think about right and wrong.
+        </p>
+
+        <p>
+            Decision-making is influenced by more than just the information we have. Different situational
+            factors affect what options are available and how we approach making a choice. These factors
+            shape what we notice, how we interpret it, and which mental shortcuts or strategies we use.
+        </p>
+
+        <p>
+            Even when people have good intentions, their decisions can still go off track if these pressures
+            are not recognized. Below are some common situational influences.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Situational Limits</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Factor</th>
+                    <th>How It Limits Decision Making</th>
+                    <th>Potential Solutions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><strong>Time Pressure</strong></td>
+
+                    <td>
+                        When there is not enough time to fully understand the situation or compare options,
+                        this can lead to rushed choices and missed important details.
+                    </td>
+
+                    <td>
+                        Separate real urgency from perceived urgency. Slow down when possible, use simple
+                        rules or checklists to avoid missing steps, and prepare decisions in advance so you
+                        are not rushing under pressure.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Resource Availability</strong></td>
+
+                    <td>
+                        When resources like money, time, staff, or technology are limited, it becomes harder
+                        to gather information, consult others, or explore all possible options. This can
+                        force people to settle for “good enough” choices instead of the best possible ones.
+                        On the other hand, having too many resources can also slow decisions down because
+                        people overanalyze or overcomplicate the process.
+                    </td>
+
+                    <td>
+                        Match effort to the importance of the decision, decide ahead of time what counts as
+                        an acceptable option, and use structured decision tools to keep analysis focused
+                        instead of expanding endlessly.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Predictive Uncertainty</strong></td>
+
+                    <td>
+                        The future cannot be predicted with reliable accuracy in complex or changing situations.
+                        When people assume they can predict outcomes precisely, they become overconfident and
+                        make decisions based on false certainty. This often leads to poor planning when
+                        conditions change.
+                    </td>
+
+                    <td>
+                        Recognize when predictions are unreliable, avoid treating uncertain situations like
+                        predictable ones, and build flexible plans that can change as new information becomes
+                        available.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Potential for Loss</strong></td>
+
+                    <td>
+                        Thinking about possible losses can make people overly cautious. They may focus too much
+                        on what could go wrong and avoid taking action even when the benefits are greater than
+                        the risks. This can block useful opportunities and slow progress.
+                    </td>
+
+                    <td>
+                        Balance attention between risks and benefits, explicitly compare what could be gained
+                        versus what could be lost, and set clear limits for acceptable risk so fear does not
+                        dominate the decision.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Cost-Benefit Constraints</strong></td>
+
+                    <td>
+                        Decision making is limited by how much time and effort it takes to get information.
+                        Sometimes people either gather too little information and make weak decisions, or
+                        they spend too much time collecting unnecessary details and delay action. Both extremes
+                        reduce decision quality.
+                    </td>
+
+                    <td>
+                        Adjust effort based on how important the decision is, set clear stopping points for
+                        analysis, and use satisficing by choosing an option that meets key requirements
+                        instead of searching endlessly for the perfect one.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Ethical and Legal Constraints</strong></td>
+
+                    <td>
+                        These limits restrict what information can be used or what actions are allowed.
+                        This can make it harder to fully evaluate a situation or may prevent the “most
+                        efficient” option from being used. It can also create tension between what seems
+                        effective and what is fair or allowed.
+                    </td>
+
+                    <td>
+                        Use approved or anonymized data when needed, build ethical rules into decision making
+                        from the beginning, and evaluate choices using both outcomes and values rather than
+                        efficiency alone.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Expectation Pressures</strong></td>
+
+                    <td>
+                        The desire to meet the expectations of others can shift focus away from careful thinking.
+                        People may prioritize meeting expectations over making the best or most ethical choice.
+                        This can lead to shortcuts, biased judgment, or ignoring important evidence.
+                    </td>
+
+                    <td>
+                        Make decision criteria explicit, slow down when pressure is artificial rather than real,
+                        invite independent review or second opinions, and separate performance goals from ethical
+                        considerations.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Situations with Strong Emotions</strong></td>
+
+                    <td>
+                        Strong emotions like fear, anger, or excitement can narrow attention and change how
+                        information is interpreted. People may focus only on emotionally relevant details and
+                        ignore other important evidence. This can lead to impulsive decisions that feel right
+                        in the moment but are later regretted.
+                    </td>
+
+                    <td>
+                        Pause before acting, recognize and label the emotion, seek outside input, and delay
+                        decisions when possible so emotions do not fully control the outcome.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Authority Power</strong></td>
+
+                    <td>
+                        People in authority or with influence can discourage disagreement, limit independent
+                        thinking, and make people accept conclusions without fully questioning them. It can
+                        also bias decisions toward the interests of those in power.
+                    </td>
+
+                    <td>
+                        Encourage open disagreement, collect input from multiple sources, reduce hierarchy
+                        effects when possible (for example, through anonymous feedback), and make reasoning
+                        transparent so decisions can be questioned safely.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Common Conflicts in Decision-Making</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Situation</th>
+                    <th>How It Limits Decision Making</th>
+                    <th>How to Respond / Improve Decisions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><strong>Evidence vs. Situational Limits</strong></td>
+
+                    <td>
+                        In emergencies or fast-moving situations, there is not enough time to gather or fully
+                        understand all the information. This means decisions are made with missing or incomplete
+                        evidence, which can increase mistakes or oversimplified thinking.
+                    </td>
+
+                    <td>
+                        Accept that you cannot always have perfect information. Use training, experience, and
+                        simple rules that are designed for fast decisions. Also, prepare ahead of time so you
+                        are not figuring things out under pressure.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Conflicting Evidence</strong></td>
+
+                    <td>
+                        Different sources of information can point in opposite directions. One report may
+                        suggest something will work well, while another suggests it will fail. This makes it
+                        hard to know which information to trust.
+                    </td>
+
+                    <td>
+                        Do not immediately pick the one you like most. Instead, compare where each piece of
+                        evidence comes from, what assumptions it is based on, and how reliable it is. When
+                        possible, talk to others to understand why the evidence differs.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Ethics vs. Evidence</strong></td>
+
+                    <td>
+                        Sometimes the data suggests one choice is the most efficient or profitable, but that
+                        choice may feel unfair or harmful. This creates tension between what “works best on
+                        paper” and what feels morally right. People may feel forced to choose one or the other.
+                    </td>
+
+                    <td>
+                        Try not to treat this as a strict either-or choice. Instead, look for ways to adjust
+                        the decision so it respects both. For example, you might change how something is done,
+                        set ethical rules for how partners are chosen, or find alternatives that are both
+                        effective and fair.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Stakeholder Disagreement</strong></td>
+
+                    <td>
+                        Different groups affected by a decision often want different things. One group may care
+                        about cost, another about fairness, and another about the environment. This creates
+                        conflict about what the “best” outcome is.
+                    </td>
+
+                    <td>
+                        Make sure all perspectives are heard instead of focusing only on the loudest or most
+                        powerful group. Use open discussion to understand what each group values. Focus on fair
+                        processes, even if everyone does not fully agree on the outcome.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Evidence vs. Emotions</strong></td>
+
+                    <td>
+                        Strong emotions like fear, anger, or excitement can change how people interpret
+                        information. People may ignore useful evidence because it does not match how they feel
+                        in the moment.
+                    </td>
+
+                    <td>
+                        Do not ignore emotions, but do not let them fully control the decision either. Take time
+                        to recognize what you are feeling, slow down if needed, and check your reasoning with
+                        trusted information or outside input.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Evidence vs. Powerful Interests</strong></td>
+
+                    <td>
+                        People with influence or authority may resist evidence if it threatens their goals,
+                        image, or position. This can lead to pressure to ignore or downplay certain findings.
+                    </td>
+
+                    <td>
+                        Be prepared for resistance and focus on clear, respectful communication. Explain not
+                        just the data but also the reasoning behind it. When needed, adjust how you present
+                        the recommendation without changing the facts or ignoring evidence.
+                    </td>
+                </tr>
+
+
+                <tr>
+                    <td><strong>Ethical vs. Ethical (Dilemmas)</strong></td>
+
+                    <td>
+                        Sometimes you have to choose between two important values, and you cannot fully satisfy
+                        both. For example, being completely honest might conflict with being kind or protecting
+                        someone's feelings. There is no perfect answer.
+                    </td>
+
+                    <td>
+                        Instead of looking for a perfect solution, focus on making a choice you can justify.
+                        Be clear about which values are being prioritized and why. Use structured thinking to
+                        weigh trade-offs and stay consistent with core principles like fairness and respect.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Key Takeaways</h2>
+
+        <ul>
+            <li>Decision-making environments can shape what people notice, consider, and ultimately choose.</li>
+            <li>Situational limits can affect decisions even when people have good intentions.</li>
+            <li>Time pressure, limited resources, uncertainty, emotions, expectations, and authority can all influence decision making.</li>
+            <li>Good decision makers recognize these pressures rather than assuming that evidence alone determines a decision.</li>
+            <li>When conflicts arise, structured reasoning can help balance evidence, ethics, competing interests, and practical constraints.</li>
+        </ul>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ethics</title>
+
+<style>
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222222;
+}
+
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: left;
+    color: #666666;
+    font-size: 2.4rem;
+    font-weight: 300;
+    letter-spacing: .04em;
+    margin: 0 0 25px;
+}
+
+h2,
+h3 {
+    color: #0e68b3;
+    font-weight: 500;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+/* Consistent card dimensions and alignment */
+
+.card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .05);
+    overflow: hidden;
+}
+
+.card > :last-child {
+    margin-bottom: 0;
+}
+
+/* Keep card contents within the card */
+
+.card img,
+.card table {
+    max-width: 100%;
+}
+
+.card ul,
+.card ol {
+    padding-left: 25px;
+    margin-bottom: 0;
+}
+
+.card li {
+    margin-bottom: 8px;
+}
+
+.card li:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    background: #eef6fc;
+    border-left: 5px solid #0e68b3;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+/* Table styling */
+
+.table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 16px 0 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table-wrapper table {
+    min-width: 560px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+th {
+    background: #0e68b3;
+    color: #ffffff;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+/* Article buttons */
+
+.button {
+    display: inline-block;
+    background: #0e68b3;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.button:hover {
+    background: #084c87;
+    color: #ffffff;
+}
+
+.button:focus-visible {
+    outline: 3px solid #e67e22;
+    outline-offset: 3px;
+}
+
+/* Argument map image */
+
+.argument-map {
+    width: 100%;
+    margin: 0 0 24px;
+    padding: 0;
+}
+
+.argument-map img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 14px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: .9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <article class="lecture-content">
+
+    <h1>Ethics in Arguments</h1>
+
+<!-- INTRODUCTION CARD -->
+<div class="card">
+
+<h2>Overview</h2>
+
+<p>Organizations make ethical decisions every day. <strong>Ethics</strong> is both a way of thinking and a process of decision-making.</p>
+
+<p>As an idea, ethics is a framework or perspective for understanding what is right and wrong. As an action, ethics involves thinking about what is right, wrong, fair, and responsible when making decisions.</p>
+
+<p>Ethics and morals are closely related, but they are not exactly the same. <strong>Morals</strong> are an individual's beliefs about what is right and wrong. <strong>Ethics</strong> involves examining those beliefs, using principles or frameworks to evaluate decisions, and considering how actions affect others.</p>
+
+<p>For example, someone may personally believe that employees should always work in the office because they value teamwork. However, ethical reasoning requires considering other factors, such as employee well-being, fairness, productivity, accessibility, and the organization's responsibilities before deciding whether an in-office policy is appropriate.</p>
+
+<p>Ethical decisions in organizations involve considering how workplace policies, leadership choices, and business practices affect employees, customers, communities, and the organization itself.</p>
+
+<p><strong>Examples of ethical decisions include:</strong></p>
+
+<ul>
+    <li>Should an organization monitor employees' computer activity?</li>
+    <li>Should employees be required to return to the office?</li>
+    <li>Should a company use artificial intelligence to make hiring decisions?</li>
+    <li>Should an organization prioritize employee satisfaction or cost reduction?</li>
+    <li>Should managers share information with employees when a major organizational change is being considered?</li>
+</ul>
+
+<p>The answers to these questions are not always clear or obvious. Think about a time when a policy changed at your company or university. Did everyone agree with the change? Usually, people have different opinions, and it is rare for everyone to agree on what should be done.</p>
+
+<p>A decision might benefit an organization financially but negatively affect employees. A policy might improve productivity but raise concerns about privacy or fairness. These situations can make it difficult to determine what the most ethical decision is.</p>
+
+<p>Importantly, <strong>ethics is different from personal opinion</strong>. Personal opinions and morals reflect what an individual believes or considers right and wrong. Ethical perspectives provide ways to examine those beliefs, evaluate decisions, and explain why an action may be right, wrong, fair, or responsible.</p>
+
+<p>The three ethical perspectives introduced in this course can be used to evaluate the same organizational decision. However, each perspective focuses on a different part of the ethical question, helping us understand why people may reach different conclusions about what should be done.</p>
+
+</div>
+
+<!-- THREE MAIN ETHICAL PERSPECTIVES CARD -->
+<div class="card">
+
+    <h2>Three Main Ethical Perspectives</h2>
+
+    <p>Ethical frameworks are ways of thinking about what is right, wrong, fair, or responsible. They come from philosophical ideas and debates developed over centuries about how people should behave, what they owe one another, and what makes a decision morally right. These ideas continue to influence how individuals, organizations, and societies evaluate decisions.</p>
+
+    <p>Ethical frameworks are different from an organization's ethical code. An <strong>ethical framework</strong> is a tool used to evaluate a decision and explain why it may be right or wrong. An <strong>organizational ethical code</strong> is a set of values, standards, and expectations established by an organization to guide behavior. It tells employees how they are expected to act within that organization.</p>
+
+    <p>For example, a company may have an ethical code that requires employees to respect others, protect confidential information, act honestly, and follow company policies. These expectations guide employees' behavior, but they do not necessarily answer whether every company policy or leadership decision is ethical.</p>
+
+    <p>Ethical frameworks allow us to examine those decisions more closely. We can use them to evaluate an organization's policies, question decisions, and explain whether an action is ethically appropriate, even when the organization permits or requires it.</p>
+
+    <h3>Example: Returning to the Office</h3>
+
+    <p>Imagine a company requires all employees to return to the office five days per week. Leadership believes working in the office will improve collaboration and productivity. However, some employees believe the policy negatively affects work-life balance, increases commuting costs, and reduces flexibility.</p>
+
+    <p>The company may have an ethical code that emphasizes respect, fairness, integrity, and responsibility. However, having those values does not automatically mean the return-to-office policy is ethical. The decision must still be evaluated.</p>
+
+    <p><strong>An organizational ethical code might tell employees:</strong></p>
+
+    <ul>
+        <li>Follow workplace policies and expectations.</li>
+        <li>Treat coworkers respectfully.</li>
+        <li>Act honestly and responsibly.</li>
+        <li>Support the organization's goals.</li>
+    </ul>
+
+    <p><strong>Ethical frameworks help us ask different questions about the company's decision:</strong></p>
+
+    <ul>
+        <li><strong>Consequences:</strong> Will requiring employees to return to the office produce more benefits than harm?</li>
+        <li><strong>Justice:</strong> Does the policy respect employees' rights and treat them fairly?</li>
+        <li><strong>Character:</strong> Does the decision demonstrate good character, such as honesty, empathy, fairness, and responsible leadership?</li>
+    </ul>
+
+    <p>The company may expect employees to follow the policy, but employees and leaders can still use ethical frameworks to evaluate whether the decision is appropriate.</p>
+
+    <h3>Three Main Ethical Perspectives</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Official Name</th>
+                <th>Main Focus</th>
+                <th>Central Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Consequences</strong></td>
+                <td>Consequentialism</td>
+                <td>Outcomes and effects</td>
+                <td>Does the outcome of this decision ultimately result in more benefits than harm?</td>
+            </tr>
+            <tr>
+                <td><strong>Justice</strong></td>
+                <td>Deontology</td>
+                <td>Rights, duties, responsibilities, and fair treatment</td>
+                <td>Does this decision respect people's rights, responsibilities, and what is fair?</td>
+            </tr>
+            <tr>
+                <td><strong>Character</strong></td>
+                <td>Virtue Ethics</td>
+                <td>Values, character, and ethical leadership</td>
+                <td>Does this decision demonstrate good character, such as honesty, integrity, and trustworthiness?</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <p>Sometimes these perspectives lead to the same decision, and sometimes they do not. Each perspective focuses on a different part of the ethical question. Using all three can help individuals evaluate a situation more completely, recognize competing concerns, and explain why a decision is ethically appropriate.</p>
+
+    <p><strong>Remember:</strong> An organization can follow its own policies and ethical code and still make a decision that raises ethical concerns. Following organizational rules and making an ethical decision are not necessarily the same thing.</p>
+
+</div>
+
+<!-- PERSPECTIVE 1 CARD -->
+<div class="card">
+
+    <h2>Consequences</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Official Name</th>
+                <th>Main Focus</th>
+                <th>Central Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Consequences</strong></td>
+                <td>Consequentialism</td>
+                <td>Outcomes and effects</td>
+                <td>Does the outcome of this decision ultimately result in more benefits than harm?</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>The consequences perspective focuses on the results of a decision. It asks whether a decision produces more benefits than harm for the people and groups affected.</p>
+
+    <p>When using this perspective, consider both the immediate and long-term outcomes. A decision might solve an immediate organizational problem but create additional problems over time.</p>
+
+    <p><strong>Questions you should ask yourself:</strong></p>
+
+    <ul>
+        <li>Who benefits from this decision?</li>
+        <li>Who might be negatively affected?</li>
+        <li>Will the decision improve or harm employee well-being?</li>
+        <li>Will it improve organizational performance?</li>
+        <li>What are the possible short-term and long-term effects?</li>
+        <li>Do the overall benefits outweigh the potential harm?</li>
+    </ul>
+
+    <h3>Example: Employee Monitoring</h3>
+
+    <p>Imagine an organization is considering monitoring employees' computer activity to improve productivity.</p>
+
+    <p>From a consequences perspective, you would consider the potential benefits and disadvantages. The ethical question is whether the expected benefits justify the potential negative effects.</p>
+
+    <p><strong>Potential benefits:</strong></p>
+
+    <ul>
+        <li>Identifying inefficient work processes.</li>
+        <li>Improving information security.</li>
+        <li>Identifying employees who need additional support.</li>
+        <li>Increasing accountability.</li>
+    </ul>
+
+    <p><strong>Potential disadvantages:</strong></p>
+
+    <ul>
+        <li>Reducing employee trust.</li>
+        <li>Increasing workplace stress.</li>
+        <li>Making employees feel that they are constantly being watched.</li>
+        <li>Encouraging employees to focus on appearing busy rather than doing meaningful work.</li>
+    </ul>
+
+    <h3>How to Use This Perspective in an Argument</h3>
+
+    <p>You might argue that an organization should limit employee monitoring because excessive monitoring can reduce employee trust and increase workplace stress. Research about employee satisfaction, workplace trust, and productivity could provide evidence to support this position.</p>
+
+    <p>Your reasoning would explain why an organization should consider the overall effects of its policies rather than focusing only on productivity.</p>
+
+</div>
+
+<!-- PERSPECTIVE 2 CARD -->
+<div class="card">
+
+    <h2>Justice</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Official Name</th>
+                <th>Main Focus</th>
+                <th>Central Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Justice</strong></td>
+                <td>Deontology</td>
+                <td>Rights, duties, responsibilities, and fair treatment</td>
+                <td>Does this decision respect people's rights, responsibilities, and what is fair?</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>The justice perspective focuses on whether decisions respect individuals and treat people fairly. It considers the responsibilities organizations have toward employees, customers, and other stakeholders.</p>
+
+    <p>People have legitimate interests and rights that organizations should consider when making decisions. These may include privacy, safety, equal treatment, respectful communication, and fair opportunities.</p>
+
+    <p>Fairness also means considering whether policies are applied consistently and whether individuals are treated appropriately. Treating everyone exactly the same is not always fair if people have different needs, circumstances, or barriers.</p>
+
+    <p>A decision is not necessarily ethical simply because it benefits the majority or improves organizational performance. Organizations must also consider whether the decision respects the people affected by it.</p>
+
+    <p><strong>Questions to consider:</strong></p>
+
+    <ul>
+        <li>Does this decision respect people's rights?</li>
+        <li>Are people being treated fairly?</li>
+        <li>Are policies applied consistently?</li>
+        <li>Are employees given fair opportunities?</li>
+        <li>Are people being treated with dignity and respect?</li>
+        <li>Are individuals being excluded, disadvantaged, or treated unfairly?</li>
+        <li>Does the organization have a responsibility to protect the people affected by this decision?</li>
+    </ul>
+
+    <h3>Example: Artificial Intelligence in Hiring</h3>
+
+    <p>Imagine an organization wants to use artificial intelligence to screen job applicants.</p>
+
+    <p>From a justice perspective, you would consider whether the technology treats applicants fairly.</p>
+
+    <p><strong>For example:</strong></p>
+
+    <ul>
+        <li>Does the system evaluate applicants using job-related qualifications?</li>
+        <li>Could the system unfairly disadvantage certain applicants?</li>
+        <li>Are applicants informed about how their information is being used?</li>
+        <li>Can applicants question or challenge an unfair decision?</li>
+        <li>Does the organization provide a fair opportunity for qualified individuals?</li>
+    </ul>
+
+    <p>Even if artificial intelligence saves time and reduces hiring costs, the organization must consider whether the process respects applicants and provides fair opportunities.</p>
+
+    <h3>How to Use This Perspective in an Argument</h3>
+
+    <p>You might argue that organizations should regularly evaluate artificial intelligence hiring systems to identify unfair outcomes.</p>
+
+    <p>Your evidence could include research about algorithmic bias, hiring practices, or employment discrimination. Your reasoning would explain why organizations have a responsibility to use hiring practices that respect applicants and provide fair opportunities.</p>
+
+</div>
+
+<!-- PERSPECTIVE 3 CARD -->
+<div class="card">
+
+    <h2>Character</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Official Name</th>
+                <th>Main Focus</th>
+                <th>Central Question</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Character</strong></td>
+                <td>Virtue Ethics</td>
+                <td>Values, character, and ethical leadership</td>
+                <td>Does this decision demonstrate good character, such as honesty, integrity, and trustworthiness?</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>The character perspective focuses on the values and qualities demonstrated through a person's or organization's decisions.</p>
+
+    <p>It asks what an ethical person, manager, or organization would do. Rather than focusing only on outcomes or rules, this perspective considers the character behind a decision.</p>
+
+    <p><strong>Important ethical qualities include:</strong></p>
+
+    <ul>
+        <li><strong>Honesty:</strong> Communicating truthfully and avoiding deception.</li>
+        <li><strong>Integrity:</strong> Doing what is right, even when it is difficult or inconvenient.</li>
+        <li><strong>Responsibility:</strong> Accepting accountability for decisions and their effects.</li>
+        <li><strong>Respect:</strong> Treating others with dignity and consideration.</li>
+        <li><strong>Transparency:</strong> Being open about decisions, policies, and relevant information.</li>
+        <li><strong>Trustworthiness:</strong> Acting in ways that others can depend on.</li>
+    </ul>
+
+    <p>In organizations, ethical character is demonstrated through leadership decisions, communication, workplace policies, and everyday interactions.</p>
+
+    <p><strong>Questions to consider:</strong></p>
+
+    <ul>
+        <li>Is the decision honest and transparent?</li>
+        <li>Does it demonstrate integrity?</li>
+        <li>Is the organization accepting responsibility for its actions?</li>
+        <li>Would an ethical leader make this decision?</li>
+        <li>Does the decision demonstrate respect for employees and customers?</li>
+        <li>Does the organization follow its stated values?</li>
+        <li>Would the organization be comfortable explaining this decision publicly?</li>
+    </ul>
+
+    <h3>Organizational Example: Communicating Organizational Changes</h3>
+
+    <p>Imagine an organization plans to eliminate several positions because of financial difficulties. Leadership knows that employees will be affected but delays communicating the decision to avoid uncomfortable conversations.</p>
+
+    <p>From a character perspective, you would consider whether leadership is demonstrating honesty, integrity, and responsibility.</p>
+
+    <p>An ethical approach would involve communicating relevant information honestly, treating affected employees respectfully, and accepting responsibility for the organization's decisions.</p>
+
+    <p>Even when a decision is financially necessary, the way leadership communicates and handles the situation matters.</p>
+
+    <h3>How to Use This Perspective in an Argument</h3>
+
+    <p>You might argue that organizations should communicate major workplace changes transparently, even when the information is difficult to share.</p>
+
+    <p>Your evidence could include research about organizational trust, employee communication, and leadership. Your reasoning would explain why honesty and responsibility are important qualities of ethical leadership.</p>
+
+</div>
+
+<!-- ARGUMENT APPLICATION CARD -->
+<div class="card">
+
+    <h2>How Ethical Perspectives Can Shape an Argument</h2>
+
+    <p>
+        Ethical perspectives can influence how an organizational decision is evaluated and how an argument is developed. The same ethical perspective can be used to support a main claim or challenge it, depending on how the decision is evaluated. The examples below use the same main claim to demonstrate how different ethical perspectives can lead to different arguments.
+    </p>
+
+    <h3>Example Main Claim</h3>
+
+    <p>
+        <strong>Organizations should allow employees to work remotely when their jobs can be performed effectively outside the office.</strong>
+    </p>
+
+    <h3>Using Ethical Perspectives to Support a Subclaim</h3>
+
+    <p>
+        A subclaim identifies a specific reason supporting the main claim. Each ethical perspective provides a different reason why an organization should allow remote work.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Example Subclaim</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Consequences</strong></td>
+                <td>Organizations should allow remote work because it can improve employee well-being, reduce commuting stress, and increase job satisfaction.</td>
+            </tr>
+            <tr>
+                <td><strong>Justice</strong></td>
+                <td>Organizations should allow remote work when possible because employees should have fair opportunities to work under conditions that support their needs, as long as job responsibilities are fulfilled.</td>
+            </tr>
+            <tr>
+                <td><strong>Character</strong></td>
+                <td>Organizations should allow remote work because trusting employees to manage their responsibilities demonstrates respect, integrity, and responsible leadership.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <h3>Using Ethical Perspectives to Develop a Counterargument</h3>
+
+    <p>
+        A counterargument presents a reasonable opposing position. Each ethical perspective can also be used to explain why someone might disagree with the main claim and support requiring employees to work in the office.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ethical Perspective</th>
+                <th>Example Counterargument</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Consequences</strong></td>
+                <td>Organizations should require employees to work in the office when necessary because in-person collaboration may improve communication, teamwork, and overall organizational performance.</td>
+            </tr>
+            <tr>
+                <td><strong>Justice</strong></td>
+                <td>Organizations should be able to establish consistent workplace expectations for employees because employers have responsibilities to manage operations, coordinate work, and ensure employees meet their job requirements.</td>
+            </tr>
+            <tr>
+                <td><strong>Character</strong></td>
+                <td>Organizations should encourage employees to work in the office because being physically present can demonstrate commitment to coworkers, teamwork, and shared organizational goals.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <p>
+        These examples demonstrate how ethical perspectives can be used to support different positions on the same organizational decision. The perspective does not automatically determine whether an argument supports or opposes the main claim. Instead, the writer uses ethical reasoning to develop a position, explain why it is important, and support it with evidence.
+    </p>
+
+</div>
+
+    </article>
+
+</div>
+
+</body>
+</html>
