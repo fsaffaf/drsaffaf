@@ -3,339 +3,582 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Argument Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argument Architect</title>
 
 <style>
 :root {
-  --navy: #123451;
-  --blue: #1769aa;
-  --cyan: #54a9ce;
-  --green: #329878;
-  --red: #d65b60;
-  --ink: #243b50;
-  --muted: #8293a3;
-  --paper: #f5f8fb;
-  --line: #dce5ed;
+  --navy:#123451;
+  --blue:#1769aa;
+  --cyan:#54a9ce;
+  --green:#329878;
+  --red:#d65b60;
+  --ink:#243b50;
+  --muted:#8293a3;
+  --paper:#f5f8fb;
+  --line:#dce5ed;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
-  color: var(--ink);
-  background: var(--paper);
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
 }
 
-/* PAGE HEADER */
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+/* HEADER */
 
 .header {
-  padding: 42px 5% 25px;
-  background: linear-gradient(115deg, #102f49, #174d73);
-  color: white;
-  position: relative;
-  overflow: hidden;
+  background:linear-gradient(115deg,#102f49,#174d73);
+  color:white;
+  padding:27px 4%;
+  position:relative;
+  overflow:hidden;
 }
 
-.header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .13;
+.header:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.12;
   background-image:
-    linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
-  background-size: 36px 36px;
-  pointer-events: none;
+    linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
+  background-size:36px 36px;
+  pointer-events:none;
 }
 
-.header-content {
-  position: relative;
-  z-index: 1;
-  max-width: 1500px;
-  margin: auto;
+.header-inner {
+  max-width:1700px;
+  margin:auto;
+  position:relative;
+  z-index:1;
 }
 
-.eyebrow {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  color: #83c9e7;
-  font-weight: 700;
-  margin-bottom: 12px;
+.brand {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  color:#91cce7;
+  margin-bottom:12px;
 }
 
 .header h1 {
-  font-size: clamp(27px, 4vw, 42px);
-  font-weight: 600;
-  letter-spacing: -1.5px;
-  margin: 0;
+  margin:0;
+  font-size:clamp(27px,4vw,39px);
+  letter-spacing:-1.3px;
+  font-weight:600;
 }
 
 .header p {
-  font-size: 13px;
-  color: #c5d8e5;
-  margin: 12px 0 0;
-  letter-spacing: .3px;
+  color:#c5d8e5;
+  font-size:12px;
+  margin:10px 0 0;
+}
+
+/* WORKSPACE */
+
+.workspace {
+  max-width:1700px;
+  margin:auto;
+  padding:18px 3%;
+}
+
+.project-bar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  padding:10px 0 19px;
+}
+
+.project-name {
+  font-size:13px;
+  font-weight:650;
+}
+
+.project-subtitle {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.stats {
+  display:flex;
+  gap:23px;
+  flex-wrap:wrap;
+}
+
+.stat {
+  font-size:10px;
+  color:#73889a;
+  letter-spacing:.5px;
+}
+
+.stat strong {
+  color:var(--navy);
+  font-size:15px;
+  display:block;
+  margin-bottom:3px;
 }
 
 /* TOOLBAR */
 
 .toolbar {
-  max-width: 1500px;
-  margin: auto;
-  padding: 20px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:13px 15px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:7px 7px 0 0;
 }
 
+.tool-group {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+}
+
+.tool-button {
+  border:1px solid #d9e3eb;
+  background:white;
+  color:#38556c;
+  padding:9px 12px;
+  border-radius:5px;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.tool-button:hover {
+  background:#edf5fa;
+  border-color:#8bb7d2;
+}
+
+.tool-button.primary {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.tool-button.primary:hover {
+  background:#205779;
+}
+
+.tool-button.active {
+  background:#e4f1f8;
+  border-color:#438fbd;
+  color:#174d73;
+}
+
+/* LEGEND */
+
 .legend {
-  display: flex;
-  gap: 22px;
-  flex-wrap: wrap;
+  display:flex;
+  gap:18px;
+  padding:13px 15px;
+  background:#fbfdfe;
+  border:1px solid var(--line);
+  border-top:0;
+  flex-wrap:wrap;
 }
 
 .legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: #586d7f;
-  font-weight: 600;
-  letter-spacing: .3px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:10px;
+  color:#64798b;
 }
 
-.legend-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+.dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
 }
 
-.toolbar button {
-  background: white;
-  color: #34536c;
-  border: 1px solid #d6e1e9;
-  border-radius: 5px;
-  padding: 9px 15px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: .2s;
+/* MAP AND DETAILS */
+
+.map-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 295px;
+  gap:13px;
+  align-items:stretch;
+  margin-top:13px;
 }
 
-.toolbar button:hover {
-  background: #eaf3f9;
-  border-color: #8ab5d1;
+.map-shell {
+  background:white;
+  border:1px solid #dfe7ee;
+  border-radius:8px;
+  box-shadow:0 10px 30px rgba(25,57,82,.06);
+  overflow:hidden;
+  min-width:0;
+  position:relative;
 }
 
-/* DIAGRAM CANVAS */
-
-.diagram-section {
-  padding: 10px 0 45px;
-}
-
-.diagram-shell {
-  margin: 0 auto;
-  width: 94%;
-  max-width: 1700px;
-  background: #ffffff;
-  border: 1px solid #e0e8ef;
-  border-radius: 10px;
-  box-shadow:
-    0 12px 35px rgba(25, 57, 82, .07),
-    0 2px 6px rgba(25, 57, 82, .03);
-  overflow: auto;
-}
-
-.diagram-inner {
-  min-width: 1200px;
+.map-viewport {
+  width:100%;
+  height:720px;
+  overflow:hidden;
+  cursor:grab;
+  touch-action:none;
+  background-color:white;
   background-image:
-    linear-gradient(rgba(32, 83, 120, .035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(32, 83, 120, .035) 1px, transparent 1px);
-  background-size: 25px 25px;
+    linear-gradient(rgba(32,83,120,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(32,83,120,.035) 1px,transparent 1px);
+  background-size:25px 25px;
+}
+
+.map-viewport.dragging {
+  cursor:grabbing;
 }
 
 svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+  display:block;
+  width:100%;
+  height:100%;
 }
 
-/* CONNECTOR LINES */
+#diagram {
+  transform-origin:0 0;
+}
+
+/* CONNECTORS */
 
 .connector {
-  fill: none;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  opacity: .7;
-  transition: opacity .25s, stroke-width .25s;
+  fill:none;
+  stroke-width:2.2;
+  stroke-linecap:round;
+  opacity:.7;
+  transition:opacity .2s,stroke-width .2s;
 }
 
-.connector.support {
-  stroke: var(--green);
-}
-
-.connector.opposition {
-  stroke: var(--red);
-}
-
-.connector.neutral {
-  stroke: #9aabba;
-}
-
-.connector.dimmed {
-  opacity: .09;
-}
+.connector.support { stroke:var(--green); }
+.connector.opposition { stroke:var(--red); }
 
 .connector.active {
-  opacity: 1;
-  stroke-width: 4;
+  opacity:1;
+  stroke-width:4;
 }
+
+.connector.dimmed { opacity:.07; }
 
 /* NODES */
 
 .node {
-  cursor: pointer;
-  transition: opacity .25s;
+  cursor:pointer;
+  transition:opacity .2s;
 }
 
 .node rect.card-bg {
-  fill: white;
-  stroke: #d9e3eb;
-  stroke-width: 1.3;
-  rx: 8;
-  filter: url(#shadow);
-  transition: fill .2s, stroke .2s, stroke-width .2s;
+  fill:white;
+  stroke:#d9e3eb;
+  stroke-width:1.3;
+  rx:8;
+  filter:url(#shadow);
+  transition:.2s;
 }
 
 .node:hover rect.card-bg,
 .node.selected rect.card-bg {
-  fill: #eef7fc;
-  stroke: #438fbd;
-  stroke-width: 2;
+  fill:#eef7fc;
+  stroke:#438fbd;
+  stroke-width:2;
 }
 
 .node text.label {
-  fill: #27445c;
-  font-size: 12px;
-  font-weight: 650;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  pointer-events: none;
+  fill:#27445c;
+  font-size:12px;
+  font-weight:650;
+  text-anchor:middle;
+  dominant-baseline:middle;
+  pointer-events:none;
 }
 
 .node text.number {
-  fill: #6b9dbb;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .4px;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  pointer-events: none;
+  fill:#6b9dbb;
+  font-size:9px;
+  font-weight:700;
+  text-anchor:middle;
+  dominant-baseline:middle;
+  pointer-events:none;
 }
 
 .node .number-bg {
-  fill: #e9f3f9;
-  stroke: #d0e4f0;
-  stroke-width: .7;
+  fill:#e9f3f9;
+  stroke:#d0e4f0;
+  stroke-width:.7;
 }
 
 .node.main rect.card-bg {
-  fill: #143b59;
-  stroke: #143b59;
+  fill:#143b59;
+  stroke:#143b59;
 }
 
-.node.main text.label {
-  fill: white;
-  font-size: 15px;
-}
-
-.node.main text.number {
-  fill: #a6d9ee;
-}
-
-.node.main .number-bg {
-  fill: #285775;
-  stroke: #4e829f;
-}
+.node.main text.label { fill:white; font-size:15px; }
+.node.main text.number { fill:#a6d9ee; }
+.node.main .number-bg { fill:#285775; stroke:#4e829f; }
 
 .node.subclaim rect.card-bg {
-  fill: #eaf4fa;
-  stroke: #8cb8d2;
+  fill:#eaf4fa;
+  stroke:#8cb8d2;
 }
 
-.node.subclaim text.label {
-  fill: #174d73;
-}
+.node.subclaim text.label { fill:#174d73; }
 
-.node.premise rect.card-bg {
-  fill: #ffffff;
-  stroke: #a7bdcd;
-}
-
-.node.evidence rect.card-bg {
-  fill: #f3f7fa;
-  stroke: #c5d4df;
-}
-
-.node.warrant rect.card-bg {
-  fill: #eaf3f8;
-  stroke: #8db2c8;
-}
-
-.node.counterargument rect.card-bg {
-  fill: #fff5f3;
-  stroke: #e2a19c;
+.node.counterargument rect.card-bg,
+.node.rebuttal rect.card-bg {
+  fill:#fff3f1;
+  stroke:#dfa09a;
 }
 
 .node.counterargument text.label,
-.node.rebuttal text.label {
-  fill: #a94448;
+.node.rebuttal text.label { fill:#a94448; }
+
+.node.evidence rect.card-bg {
+  fill:#f3f7fa;
+  stroke:#c5d4df;
 }
 
-.node.rebuttal rect.card-bg {
-  fill: #fff0ef;
-  stroke: #d98782;
+.node.warrant rect.card-bg {
+  fill:#eaf3f8;
+  stroke:#8db2c8;
 }
 
-.node.dimmed {
-  opacity: .23;
+.node.dimmed { opacity:.19; }
+.node.active { opacity:1; }
+
+/* DETAIL PANEL */
+
+.detail-panel {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:8px;
+  box-shadow:0 8px 25px rgba(25,57,82,.04);
+  padding:19px;
+  min-height:350px;
 }
 
-.node.active {
-  opacity: 1;
+.panel-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #e6edf2;
+  padding-bottom:14px;
+}
+
+.panel-eyebrow {
+  font-size:9px;
+  color:#7992a5;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+.panel-close {
+  border:0;
+  background:none;
+  color:#8293a3;
+  font-size:20px;
+}
+
+.panel-id {
+  color:#4385ac;
+  font-size:12px;
+  font-weight:700;
+  margin-top:20px;
+}
+
+.panel-title {
+  font-size:21px;
+  color:var(--navy);
+  font-weight:650;
+  margin:7px 0 10px;
+}
+
+.panel-type {
+  display:inline-block;
+  padding:5px 9px;
+  background:#edf4f8;
+  color:#49718d;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.panel-section {
+  margin-top:22px;
+}
+
+.panel-section h4 {
+  color:#7890a1;
+  font-size:9px;
+  letter-spacing:1.4px;
+  text-transform:uppercase;
+  margin:0 0 9px;
+}
+
+.panel-section p {
+  font-size:12px;
+  line-height:1.7;
+  color:#536b7e;
+  margin:0;
+}
+
+.panel-text {
+  width:100%;
+  border:1px solid #dce5ed;
+  border-radius:5px;
+  padding:10px;
+  font:12px/1.6 inherit;
+  font-family:inherit;
+  color:#344e62;
+  resize:vertical;
+  min-height:85px;
+}
+
+.panel-text:focus {
+  outline:1px solid #438fbd;
+  border-color:#438fbd;
+}
+
+.related-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+.related-item {
+  background:#f1f6f9;
+  border:1px solid #e0e9ef;
+  color:#47728e;
+  padding:6px 9px;
+  border-radius:4px;
+  font-size:10px;
+  cursor:pointer;
+}
+
+.related-item:hover { background:#dfedf5; }
+
+.empty-panel {
+  text-align:center;
+  padding:60px 12px;
+  color:#8293a3;
+}
+
+.empty-panel .symbol {
+  font-size:30px;
+  color:#a9c6d8;
+  margin-bottom:15px;
+}
+
+.empty-panel h3 {
+  font-size:14px;
+  color:#49677e;
+  font-weight:600;
+}
+
+.empty-panel p {
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* PRESENTATION MODE */
+
+.presentation-bar {
+  display:none;
+  padding:15px;
+  background:#eaf3f9;
+  border:1px solid #c9deeb;
+  border-radius:6px;
+  margin-bottom:12px;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.presentation-bar.visible { display:flex; }
+
+.presentation-info strong {
+  color:#174d73;
+  font-size:12px;
+}
+
+.presentation-info span {
+  display:block;
+  color:#6d879a;
+  font-size:10px;
+  margin-top:4px;
+}
+
+body.presentation .detail-panel { display:none; }
+
+body.presentation .map-layout { grid-template-columns:1fr; }
+
+body.presentation .map-viewport { height:780px; }
+
+.presentation-progress {
+  height:3px;
+  background:#d6e5ee;
+  margin-top:9px;
+  border-radius:4px;
+  overflow:hidden;
+}
+
+.presentation-progress div {
+  height:100%;
+  width:0;
+  background:#267cae;
+  transition:width .3s;
 }
 
 /* FOOTER */
 
 .footer {
-  text-align: center;
-  padding: 10px 20px 35px;
-  color: #8293a3;
-  font-size: 10px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  text-align:center;
+  color:#8293a3;
+  font-size:9px;
+  letter-spacing:1.3px;
+  padding:30px;
+  text-transform:uppercase;
 }
 
-@media (max-width: 700px) {
-  .header {
-    padding: 30px 6%;
-  }
+@media(max-width:1050px) {
+  .map-layout { grid-template-columns:1fr; }
+  .detail-panel { min-height:300px; }
+}
 
-  .toolbar {
-    padding: 17px 5%;
-  }
+@media(max-width:650px) {
+  .map-viewport { height:560px; }
+  .stats { gap:12px; }
+  .toolbar { align-items:flex-start; }
+}
 
-  .diagram-shell {
-    width: 96%;
-  }
+/* PRINT */
+
+@media print {
+  body { background:white; }
+  .header { background:#123451 !important; print-color-adjust:exact; }
+  .toolbar,.detail-panel,.presentation-bar,.footer { display:none !important; }
+  .map-layout { display:block; }
+  .map-shell { border:0; box-shadow:none; }
+  .map-viewport { height:auto; overflow:visible; }
+  svg { width:100%; height:auto; }
+  .legend { border:0; }
 }
 </style>
 </head>
@@ -343,99 +586,134 @@ svg {
 <body>
 
 <header class="header">
-  <div class="header-content">
-    <div class="eyebrow">Applied Reasoning / Argument Structure</div>
-    <h1>Argument Map</h1>
-    <p>A visual representation of claims, supporting reasoning, evidence, and counterarguments.</p>
+  <div class="header-inner">
+    <div class="brand">REASONING / EVIDENCE / ANALYSIS</div>
+    <h1>Argument Architect</h1>
+    <p>An interactive environment for constructing and evaluating arguments.</p>
   </div>
 </header>
 
-<div class="toolbar">
+<main class="workspace">
 
-  <div class="legend">
-    <div class="legend-item">
-      <span class="legend-dot" style="background:#329878"></span>
-      Supporting argument
+  <div class="project-bar">
+    <div>
+      <div class="project-name">Argument Structure</div>
+      <div class="project-subtitle">VISUAL REASONING WORKSPACE / PROJECT 01</div>
     </div>
 
-    <div class="legend-item">
-      <span class="legend-dot" style="background:#d65b60"></span>
-      Counterargument / Rebuttal
-    </div>
-
-    <div class="legend-item">
-      <span class="legend-dot" style="background:#8cb8d2"></span>
-      Evidence / Reasoning
+    <div class="stats">
+      <div class="stat"><strong id="claimCount">0</strong>CLAIMS</div>
+      <div class="stat"><strong id="premiseCount">0</strong>PREMISES</div>
+      <div class="stat"><strong id="evidenceCount">0</strong>EVIDENCE</div>
+      <div class="stat"><strong id="counterCount">0</strong>OPPOSITION / REBUTTALS</div>
     </div>
   </div>
 
-  <button onclick="resetHighlight()">Reset highlighting</button>
+  <div class="toolbar">
 
-</div>
+    <div class="tool-group">
+      <button class="tool-button" onclick="zoom(-0.15)">−</button>
+      <button class="tool-button" onclick="zoom(0.15)">+</button>
+      <button class="tool-button" onclick="fitMap()">Fit map</button>
+      <button class="tool-button" onclick="resetView()">Reset view</button>
+    </div>
 
-<section class="diagram-section">
-<div class="diagram-shell">
-<div class="diagram-inner">
+    <div class="tool-group">
+      <button class="tool-button" onclick="exportPNG()">↓ PNG</button>
+      <button class="tool-button" onclick="window.print()">↓ PDF / Print</button>
+      <button class="tool-button primary" id="presentButton" onclick="startPresentation()">Presentation mode →</button>
+    </div>
 
-<svg id="argumentMap"
-     viewBox="0 0 1600 810"
-     xmlns="http://www.w3.org/2000/svg"
-     role="img"
-     aria-label="Interactive argument map">
+  </div>
 
-<defs>
-  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
-    <feDropShadow dx="0" dy="3" stdDeviation="3"
-                  flood-color="#183b55" flood-opacity=".12"/>
-  </filter>
-</defs>
+  <div class="legend">
+    <div class="legend-item"><span class="dot" style="background:#329878"></span>Supporting argument</div>
+    <div class="legend-item"><span class="dot" style="background:#d65b60"></span>Counterargument / Rebuttal</div>
+    <div class="legend-item"><span class="dot" style="background:#8cb8d2"></span>Evidence / Reasoning</div>
+  </div>
 
-<g id="connectors"></g>
-<g id="nodes"></g>
+  <div class="presentation-bar" id="presentationBar">
+    <div class="presentation-info">
+      <strong id="presentationTitle">Main Claim</strong>
+      <span id="presentationDescription">Explore the argument structure.</span>
+      <div class="presentation-progress">
+        <div id="progressFill"></div>
+      </div>
+    </div>
+    <div class="tool-group">
+      <button class="tool-button" onclick="previousStep()">← Back</button>
+      <button class="tool-button primary" onclick="nextStep()">Next →</button>
+      <button class="tool-button" onclick="stopPresentation()">Exit</button>
+    </div>
+  </div>
 
-</svg>
+  <div class="map-layout">
 
-</div>
-</div>
-</section>
+    <div class="map-shell">
+      <div class="map-viewport" id="viewport">
+
+        <svg id="argumentMap"
+             viewBox="0 0 1600 810"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Interactive argument map">
+
+          <defs>
+            <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3"
+                flood-color="#183b55" flood-opacity=".12"/>
+            </filter>
+          </defs>
+
+          <g id="diagram">
+            <g id="connectors"></g>
+            <g id="nodes"></g>
+          </g>
+
+        </svg>
+      </div>
+    </div>
+
+    <aside class="detail-panel" id="detailPanel">
+
+      <div class="empty-panel">
+        <div class="symbol">⌖</div>
+        <h3>Explore the argument</h3>
+        <p>Select any node in the diagram to inspect its role, connections, and supporting information.</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+</main>
 
 <div class="footer">
-  Argument Structure · Evidence · Reasoning · Evaluation
+  ARGUMENT ARCHITECT · STRUCTURE / REASONING / EVIDENCE
 </div>
 
 <script>
 
-/* ---------------------------------
-   ARGUMENT MAP STRUCTURE
----------------------------------- */
+/* =================================
+   1. ARGUMENT DATA
+================================= */
 
 const positions = [
-  90, 232, 374, 516, 658, 800,
-  942, 1084, 1226, 1368, 1510
+  90,232,374,516,658,800,
+  942,1084,1226,1368,1510
 ];
 
 const nodes = [
 
-  // LEVEL 1: MAIN CLAIM
-  {id:"1.1", label:"Main Claim", type:"main",
-   x:800, y:115},
+  {id:"1.1",label:"Main Claim",type:"main",x:800,y:115},
 
-  // LEVEL 2: SUBCLAIMS AND MAIN COUNTERARGUMENT
-  {id:"2.1", label:"Subclaim", type:"subclaim",
-   x:250, y:260},
-
-  {id:"2.2", label:"Subclaim", type:"subclaim",
-   x:690, y:260},
-
-  {id:"2.3", label:"Subclaim", type:"subclaim",
-   x:1130, y:260},
-
-  {id:"2.4", label:"Counterargument", type:"counterargument",
-   x:1490, y:260},
+  {id:"2.1",label:"Subclaim",type:"subclaim",x:250,y:260},
+  {id:"2.2",label:"Subclaim",type:"subclaim",x:690,y:260},
+  {id:"2.3",label:"Subclaim",type:"subclaim",x:1130,y:260},
+  {id:"2.4",label:"Counterargument",type:"counterargument",x:1490,y:260}
 
 ];
 
-// LEVEL 3
 const level3 = [
   ["3.1","Premise","premise"],
   ["3.2","Premise","premise"],
@@ -450,17 +728,10 @@ const level3 = [
   ["3.11","Rebuttal","rebuttal"]
 ];
 
-level3.forEach((item,i) => {
-  nodes.push({
-    id:item[0],
-    label:item[1],
-    type:item[2],
-    x:positions[i],
-    y:405
-  });
-});
+level3.forEach((n,i) => nodes.push({
+  id:n[0],label:n[1],type:n[2],x:positions[i],y:405
+}));
 
-// LEVEL 4
 const level4 = [
   ["4.1","Evidence","evidence"],
   ["4.2","Evidence","evidence"],
@@ -475,17 +746,10 @@ const level4 = [
   ["4.11","Evidence","evidence"]
 ];
 
-level4.forEach((item,i) => {
-  nodes.push({
-    id:item[0],
-    label:item[1],
-    type:item[2],
-    x:positions[i],
-    y:545
-  });
-});
+level4.forEach((n,i) => nodes.push({
+  id:n[0],label:n[1],type:n[2],x:positions[i],y:545
+}));
 
-// LEVEL 5
 const level5 = [
   ["5.1","Warrant","warrant"],
   ["5.2","Warrant","warrant"],
@@ -500,268 +764,619 @@ const level5 = [
 ];
 
 const level5positions = [
-  positions[0], positions[1], positions[2],
-  positions[4], positions[5], positions[6],
-  positions[7], positions[8], positions[9],
+  positions[0],positions[1],positions[2],
+  positions[4],positions[5],positions[6],
+  positions[7],positions[8],positions[9],
   positions[10]
 ];
 
-level5.forEach((item,i) => {
-  nodes.push({
-    id:item[0],
-    label:item[1],
-    type:item[2],
-    x:level5positions[i],
-    y:690
-  });
-});
+level5.forEach((n,i) => nodes.push({
+  id:n[0],label:n[1],type:n[2],
+  x:level5positions[i],y:690
+}));
 
-
-/* ---------------------------------
-   CONNECTIONS
----------------------------------- */
+/* =================================
+   2. CONNECTIONS
+================================= */
 
 const edges = [
 
-  // Main claim to level 2
-  ["1.1","2.1","support"],
-  ["1.1","2.2","support"],
-  ["1.1","2.3","support"],
-  ["1.1","2.4","opposition"],
+  ["1.1","2.1","support","Supports"],
+  ["1.1","2.2","support","Supports"],
+  ["1.1","2.3","support","Supports"],
+  ["1.1","2.4","opposition","Challenges"],
 
-  // Subclaim 2.1
-  ["2.1","3.1","support"],
-  ["2.1","3.2","support"],
-  ["2.1","3.3","support"],
-  ["2.1","3.4","opposition"],
+  ["2.1","3.1","support","Supported by"],
+  ["2.1","3.2","support","Supported by"],
+  ["2.1","3.3","support","Supported by"],
+  ["2.1","3.4","opposition","Challenges"],
 
-  // Subclaim 2.2
-  ["2.2","3.5","support"],
-  ["2.2","3.6","support"],
-  ["2.2","3.7","support"],
+  ["2.2","3.5","support","Supported by"],
+  ["2.2","3.6","support","Supported by"],
+  ["2.2","3.7","support","Supported by"],
 
-  // Subclaim 2.3
-  ["2.3","3.8","support"],
-  ["2.3","3.9","support"],
-  ["2.3","3.10","support"],
+  ["2.3","3.8","support","Supported by"],
+  ["2.3","3.9","support","Supported by"],
+  ["2.3","3.10","support","Supported by"],
 
-  // Main counterargument
-  ["2.4","3.11","opposition"],
+  ["2.4","3.11","opposition","Rebutted by"],
 
-  // Premises to evidence
-  ["3.1","4.1","support"],
-  ["3.2","4.2","support"],
-  ["3.3","4.3","support"],
-  ["3.4","4.4","opposition"],
-  ["3.5","4.5","support"],
-  ["3.6","4.6","support"],
-  ["3.7","4.7","support"],
-  ["3.7","4.8","opposition"],
-  ["3.8","4.9","support"],
-  ["3.9","4.10","support"],
-  ["3.10","4.11","support"],
+  ["3.1","4.1","support","Evidence for"],
+  ["3.2","4.2","support","Evidence for"],
+  ["3.3","4.3","support","Evidence for"],
+  ["3.4","4.4","opposition","Rebuttal"],
 
-  // Evidence to warrants / rebuttals
-  ["4.1","5.1","support"],
-  ["4.2","5.2","support"],
-  ["4.3","5.3","support"],
-  ["4.5","5.4","support"],
-  ["4.6","5.5","support"],
-  ["4.7","5.6","support"],
-  ["4.8","5.7","opposition"],
-  ["4.9","5.8","support"],
-  ["4.10","5.9","support"],
-  ["4.11","5.10","support"]
+  ["3.5","4.5","support","Evidence for"],
+  ["3.6","4.6","support","Evidence for"],
+  ["3.7","4.7","support","Evidence for"],
+  ["3.7","4.8","opposition","Challenges"],
+
+  ["3.8","4.9","support","Evidence for"],
+  ["3.9","4.10","support","Evidence for"],
+  ["3.10","4.11","support","Evidence for"],
+
+  ["4.1","5.1","support","Connected by warrant"],
+  ["4.2","5.2","support","Connected by warrant"],
+  ["4.3","5.3","support","Connected by warrant"],
+  ["4.5","5.4","support","Connected by warrant"],
+  ["4.6","5.5","support","Connected by warrant"],
+  ["4.7","5.6","support","Connected by warrant"],
+  ["4.8","5.7","opposition","Rebuttal"],
+  ["4.9","5.8","support","Connected by warrant"],
+  ["4.10","5.9","support","Connected by warrant"],
+  ["4.11","5.10","support","Connected by warrant"]
+
 ];
 
-
-/* ---------------------------------
-   DRAW CONNECTORS
----------------------------------- */
+/* =================================
+   3. BUILD MAP
+================================= */
 
 const svg = document.getElementById("argumentMap");
+const diagram = document.getElementById("diagram");
 const connectorLayer = document.getElementById("connectors");
 const nodeLayer = document.getElementById("nodes");
 
-const nodeWidth = 116;
-const nodeHeight = 58;
+const W = 116;
+const H = 58;
 
 const nodeMap = {};
-
-nodes.forEach(node => {
-  nodeMap[node.id] = node;
-});
-
 const adjacency = {};
 
-nodes.forEach(node => {
-  adjacency[node.id] = new Set();
+nodes.forEach(n => {
+  nodeMap[n.id] = n;
+  adjacency[n.id] = new Set();
 });
 
-edges.forEach(edge => {
+function svgElement(tag,attrs={}) {
+  const el = document.createElementNS(
+    "http://www.w3.org/2000/svg",tag
+  );
+  Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+  return el;
+}
 
-  const [from,to,type] = edge;
+edges.forEach(([from,to,type,relationship]) => {
 
-  const parent = nodeMap[from];
-  const child = nodeMap[to];
-
-  if (!parent || !child) return;
+  const a = nodeMap[from];
+  const b = nodeMap[to];
 
   adjacency[from].add(to);
   adjacency[to].add(from);
 
-  const startY = parent.y + nodeHeight/2;
-  const endY = child.y - nodeHeight/2;
+  const startY = a.y + H/2;
+  const endY = b.y - H/2;
+  const middleY = (startY+endY)/2;
 
-  const middleY = (startY + endY) / 2;
+  const path = svgElement("path",{
+    d:`M ${a.x} ${startY}
+       C ${a.x} ${middleY},
+         ${b.x} ${middleY},
+         ${b.x} ${endY}`,
+    class:`connector ${type}`,
+    "data-from":from,
+    "data-to":to
+  });
 
-  const path = document.createElementNS(
-    "http://www.w3.org/2000/svg","path"
-  );
-
-  path.setAttribute(
-    "d",
-    `M ${parent.x} ${startY}
-     C ${parent.x} ${middleY},
-       ${child.x} ${middleY},
-       ${child.x} ${endY}`
-  );
-
-  path.setAttribute("class","connector " + type);
-  path.dataset.from = from;
-  path.dataset.to = to;
+  const title = svgElement("title");
+  title.textContent = `${relationship}: ${from} → ${to}`;
+  path.appendChild(title);
 
   connectorLayer.appendChild(path);
 });
 
+nodes.forEach(n => {
 
-/* ---------------------------------
-   DRAW NODES
----------------------------------- */
-
-nodes.forEach(node => {
-
-  const group = document.createElementNS(
-    "http://www.w3.org/2000/svg","g"
-  );
-
-  group.setAttribute("class","node " + node.type);
-  group.setAttribute("data-id",node.id);
-
-  const x = node.x - nodeWidth/2;
-  const y = node.y - nodeHeight/2;
-
-  // Main card
-  const rect = document.createElementNS(
-    "http://www.w3.org/2000/svg","rect"
-  );
-
-  rect.setAttribute("class","card-bg");
-  rect.setAttribute("x",x);
-  rect.setAttribute("y",y);
-  rect.setAttribute("width",nodeWidth);
-  rect.setAttribute("height",nodeHeight);
-
-  // Number badge
-  const badge = document.createElementNS(
-    "http://www.w3.org/2000/svg","rect"
-  );
-
-  badge.setAttribute("class","number-bg");
-  badge.setAttribute("x",node.x-21);
-  badge.setAttribute("y",y-13);
-  badge.setAttribute("width",42);
-  badge.setAttribute("height",18);
-  badge.setAttribute("rx",8);
-
-  // Number
-  const number = document.createElementNS(
-    "http://www.w3.org/2000/svg","text"
-  );
-
-  number.setAttribute("class","number");
-  number.setAttribute("x",node.x);
-  number.setAttribute("y",y-4);
-  number.textContent = node.id;
-
-  // Label
-  const label = document.createElementNS(
-    "http://www.w3.org/2000/svg","text"
-  );
-
-  label.setAttribute("class","label");
-  label.setAttribute("x",node.x);
-  label.setAttribute("y",node.y+3);
-
-  label.textContent = node.label;
-
-  group.appendChild(rect);
-  group.appendChild(badge);
-  group.appendChild(number);
-  group.appendChild(label);
-
-  group.addEventListener("mouseenter", () => {
-    highlightNode(node.id);
+  const g = svgElement("g",{
+    class:`node ${n.type}`,
+    "data-id":n.id
   });
 
-  group.addEventListener("mouseleave", () => {
-    resetHighlight();
-  });
+  const x=n.x-W/2;
+  const y=n.y-H/2;
 
-  group.addEventListener("click", () => {
-    highlightNode(node.id);
-  });
+  g.appendChild(svgElement("rect",{
+    class:"card-bg",
+    x,y,width:W,height:H
+  }));
 
-  nodeLayer.appendChild(group);
+  g.appendChild(svgElement("rect",{
+    class:"number-bg",
+    x:n.x-21,y:y-13,width:42,height:18,rx:8
+  }));
+
+  const number=svgElement("text",{
+    class:"number",
+    x:n.x,y:y-4
+  });
+  number.textContent=n.id;
+  g.appendChild(number);
+
+  const label=svgElement("text",{
+    class:"label",
+    x:n.x,y:n.y+3
+  });
+  label.textContent=n.label;
+  g.appendChild(label);
+
+  g.addEventListener("mouseenter",()=>highlightNode(n.id));
+  g.addEventListener("mouseleave",resetHighlight);
+  g.addEventListener("click",()=>selectNode(n.id));
+
+  nodeLayer.appendChild(g);
 });
 
 
-/* ---------------------------------
-   INTERACTIVE HIGHLIGHTING
----------------------------------- */
+/* =================================
+   4. DYNAMIC STATISTICS
+================================= */
+
+document.getElementById("claimCount").textContent =
+  nodes.filter(n=>["main","subclaim"].includes(n.type)).length;
+
+document.getElementById("premiseCount").textContent =
+  nodes.filter(n=>n.type==="premise").length;
+
+document.getElementById("evidenceCount").textContent =
+  nodes.filter(n=>n.type==="evidence").length;
+
+document.getElementById("counterCount").textContent =
+  nodes.filter(n=>["counterargument","rebuttal"].includes(n.type)).length;
+
+
+/* =================================
+   5. HIGHLIGHTING
+================================= */
 
 function highlightNode(id) {
 
-  const connected = new Set([id]);
+  const connected=new Set([id]);
 
-  adjacency[id].forEach(other => {
-    connected.add(other);
+  adjacency[id].forEach(x=>connected.add(x));
+
+  document.querySelectorAll(".node").forEach(el=>{
+    const active=connected.has(el.dataset.id);
+    el.classList.toggle("active",active);
+    el.classList.toggle("dimmed",!active);
   });
 
-  document.querySelectorAll(".node").forEach(el => {
-
-    const active = connected.has(el.dataset.id);
+  document.querySelectorAll(".connector").forEach(el=>{
+    const active=
+      el.dataset.from===id || el.dataset.to===id;
 
     el.classList.toggle("active",active);
     el.classList.toggle("dimmed",!active);
-    el.classList.toggle("selected",el.dataset.id === id);
-
   });
-
-  document.querySelectorAll(".connector").forEach(el => {
-
-    const active =
-      el.dataset.from === id ||
-      el.dataset.to === id;
-
-    el.classList.toggle("active",active);
-    el.classList.toggle("dimmed",!active);
-
-  });
-
 }
 
 function resetHighlight() {
 
-  document.querySelectorAll(".node").forEach(el => {
-    el.classList.remove("active","dimmed","selected");
-  });
-
-  document.querySelectorAll(".connector").forEach(el => {
+  document.querySelectorAll(".node,.connector").forEach(el=>{
     el.classList.remove("active","dimmed");
   });
 
 }
+
+
+/* =================================
+   6. DETAIL PANEL
+================================= */
+
+let selectedId=null;
+
+function typeName(type) {
+  const names={
+    main:"Main Claim",
+    subclaim:"Subclaim",
+    premise:"Premise",
+    evidence:"Evidence",
+    warrant:"Warrant",
+    counterargument:"Counterargument",
+    rebuttal:"Rebuttal"
+  };
+  return names[type] || type;
+}
+
+function selectNode(id) {
+
+  selectedId=id;
+
+  const n=nodeMap[id];
+
+  document.querySelectorAll(".node").forEach(el=>{
+    el.classList.toggle("selected",el.dataset.id===id);
+  });
+
+  highlightNode(id);
+
+  const related=[...adjacency[id]];
+
+  const incoming=edges.filter(e=>e[1]===id);
+  const outgoing=edges.filter(e=>e[0]===id);
+
+  const panel=document.getElementById("detailPanel");
+
+  panel.innerHTML=`
+    <div class="panel-top">
+      <span class="panel-eyebrow">NODE DETAILS</span>
+      <button class="panel-close" onclick="closePanel()">×</button>
+    </div>
+
+    <div class="panel-id">COMPONENT ${n.id}</div>
+
+    <div class="panel-title">${typeName(n.type)}</div>
+
+    <span class="panel-type">${n.type}</span>
+
+    <div class="panel-section">
+      <h4>Argument text</h4>
+      <textarea class="panel-text"
+        id="argumentText"
+        placeholder="Enter the argument or claim here..."></textarea>
+    </div>
+
+    <div class="panel-section">
+      <h4>Supporting information / source</h4>
+      <textarea class="panel-text"
+        id="sourceText"
+        placeholder="Enter supporting evidence, citations, or explanatory notes..."></textarea>
+    </div>
+
+    <div class="panel-section">
+      <h4>Connected components</h4>
+      <div class="related-list">
+        ${related.map(r=>`
+          <button class="related-item"
+            onclick="selectNode('${r}')">
+            ${r} · ${typeName(nodeMap[r].type)}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h4>Relationships</h4>
+      <p>
+        ${incoming.length} incoming connection(s)<br>
+        ${outgoing.length} outgoing connection(s)
+      </p>
+    </div>
+  `;
+}
+
+function closePanel() {
+
+  selectedId=null;
+  resetHighlight();
+
+  document.querySelectorAll(".node").forEach(el=>{
+    el.classList.remove("selected");
+  });
+
+  document.getElementById("detailPanel").innerHTML=`
+    <div class="empty-panel">
+      <div class="symbol">⌖</div>
+      <h3>Explore the argument</h3>
+      <p>Select any node to inspect its role and connections.</p>
+    </div>
+  `;
+}
+
+
+/* =================================
+   7. ZOOM AND PAN
+================================= */
+
+let scale=1;
+let panX=0;
+let panY=0;
+
+const viewport=document.getElementById("viewport");
+
+function updateTransform() {
+  diagram.setAttribute(
+    "transform",
+    `translate(${panX},${panY}) scale(${scale})`
+  );
+}
+
+function zoom(amount) {
+  scale=Math.max(.4,Math.min(2.5,scale+amount));
+  updateTransform();
+}
+
+function fitMap() {
+
+  const rect=viewport.getBoundingClientRect();
+
+  const sx=rect.width/1600;
+  const sy=rect.height/810;
+
+  scale=Math.min(sx,sy)*.94;
+
+  panX=(rect.width-1600*scale)/2;
+  panY=(rect.height-810*scale)/2;
+
+  updateTransform();
+}
+
+function resetView() {
+  scale=1;
+  panX=0;
+  panY=0;
+  updateTransform();
+}
+
+let dragging=false;
+let startX=0;
+let startY=0;
+let originalX=0;
+let originalY=0;
+
+viewport.addEventListener("pointerdown",e=>{
+  if(e.target.closest(".node")) return;
+
+  dragging=true;
+  startX=e.clientX;
+  startY=e.clientY;
+  originalX=panX;
+  originalY=panY;
+
+  viewport.classList.add("dragging");
+  viewport.setPointerCapture(e.pointerId);
+});
+
+viewport.addEventListener("pointermove",e=>{
+  if(!dragging) return;
+
+  const rect=viewport.getBoundingClientRect();
+
+  panX=originalX+(e.clientX-startX)*1600/rect.width;
+  panY=originalY+(e.clientY-startY)*810/rect.height;
+
+  updateTransform();
+});
+
+viewport.addEventListener("pointerup",()=>{
+  dragging=false;
+  viewport.classList.remove("dragging");
+});
+
+viewport.addEventListener("pointercancel",()=>{
+  dragging=false;
+  viewport.classList.remove("dragging");
+});
+
+
+/* =================================
+   8. PRESENTATION MODE
+================================= */
+
+const presentationSteps=[
+  {
+    title:"01 / Main Claim",
+    description:"Begin with the central position.",
+    ids:["1.1"]
+  },
+  {
+    title:"02 / Supporting Subclaims",
+    description:"Explore the three primary supporting claims.",
+    ids:["1.1","2.1","2.2","2.3"]
+  },
+  {
+    title:"03 / Premises",
+    description:"Examine the reasoning behind each subclaim.",
+    ids:nodes.filter(n=>["main","subclaim","premise"].includes(n.type)).map(n=>n.id)
+  },
+  {
+    title:"04 / Evidence",
+    description:"Examine the evidence used to support the premises.",
+    ids:nodes.filter(n=>["main","subclaim","premise","evidence"].includes(n.type)).map(n=>n.id)
+  },
+  {
+    title:"05 / Warrants",
+    description:"Explore how evidence connects to the reasoning.",
+    ids:nodes.filter(n=>["main","subclaim","premise","evidence","warrant"].includes(n.type)).map(n=>n.id)
+  },
+  {
+    title:"06 / Counterarguments and Rebuttals",
+    description:"Evaluate opposing arguments and responses.",
+    ids:nodes.filter(n=>["counterargument","rebuttal"].includes(n.type)).map(n=>n.id)
+  },
+  {
+    title:"07 / Complete Argument",
+    description:"Review the complete argument structure.",
+    ids:nodes.map(n=>n.id)
+  }
+];
+
+let step=0;
+
+function startPresentation() {
+
+  document.body.classList.add("presentation");
+
+  document.getElementById("presentationBar")
+    .classList.add("visible");
+
+  document.getElementById("presentButton")
+    .classList.add("active");
+
+  step=0;
+  showStep();
+}
+
+function showStep() {
+
+  const current=presentationSteps[step];
+
+  const visible=new Set(current.ids);
+
+  document.querySelectorAll(".node").forEach(el=>{
+    const active=visible.has(el.dataset.id);
+    el.classList.toggle("dimmed",!active);
+    el.classList.toggle("active",active);
+  });
+
+  document.querySelectorAll(".connector").forEach(el=>{
+    const active=
+      visible.has(el.dataset.from) &&
+      visible.has(el.dataset.to);
+
+    el.classList.toggle("dimmed",!active);
+    el.classList.toggle("active",active);
+  });
+
+  document.getElementById("presentationTitle")
+    .textContent=current.title;
+
+  document.getElementById("presentationDescription")
+    .textContent=current.description;
+
+  document.getElementById("progressFill").style.width=
+    ((step+1)/presentationSteps.length*100)+"%";
+}
+
+function nextStep() {
+  if(step<presentationSteps.length-1) {
+    step++;
+    showStep();
+  }
+}
+
+function previousStep() {
+  if(step>0) {
+    step--;
+    showStep();
+  }
+}
+
+function stopPresentation() {
+
+  document.body.classList.remove("presentation");
+
+  document.getElementById("presentationBar")
+    .classList.remove("visible");
+
+  document.getElementById("presentButton")
+    .classList.remove("active");
+
+  resetHighlight();
+}
+
+
+/* =================================
+   9. PNG EXPORT
+================================= */
+
+function exportPNG() {
+
+  const clone=svg.cloneNode(true);
+
+  clone.setAttribute("width","3200");
+  clone.setAttribute("height","1620");
+  clone.setAttribute("viewBox","0 0 1600 810");
+
+  const clonedDiagram=clone.querySelector("#diagram");
+
+  clonedDiagram.removeAttribute("transform");
+
+  clone.querySelectorAll(".node,.connector").forEach(el=>{
+    el.classList.remove("active","dimmed","selected");
+  });
+
+  const serialized=new XMLSerializer().serializeToString(clone);
+
+  const blob=new Blob(
+    [serialized],
+    {type:"image/svg+xml;charset=utf-8"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const img=new Image();
+
+  img.onload=()=>{
+
+    const canvas=document.createElement("canvas");
+    canvas.width=3200;
+    canvas.height=1620;
+
+    const ctx=canvas.getContext("2d");
+
+    ctx.fillStyle="#ffffff";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.drawImage(img,0,0,3200,1620);
+
+    const png=canvas.toDataURL("image/png");
+
+    const link=document.createElement("a");
+    link.href=png;
+    link.download="argument-map.png";
+    link.click();
+
+    URL.revokeObjectURL(url);
+  };
+
+  img.onerror=()=>{
+    alert("PNG export failed. Please try again.");
+    URL.revokeObjectURL(url);
+  };
+
+  img.src=url;
+}
+
+
+/* =================================
+   10. KEYBOARD SHORTCUTS
+================================= */
+
+document.addEventListener("keydown",e=>{
+
+  if(e.target.matches("input,textarea")) return;
+
+  if(e.key==="Escape") {
+    if(document.body.classList.contains("presentation")) {
+      stopPresentation();
+    } else {
+      closePanel();
+    }
+  }
+
+  if(e.key==="+" || e.key==="=") zoom(.1);
+  if(e.key==="-") zoom(-.1);
+
+  if(document.body.classList.contains("presentation")) {
+    if(e.key==="ArrowRight") nextStep();
+    if(e.key==="ArrowLeft") previousStep();
+  }
+});
+
+
+/* INITIALIZE */
+
+window.addEventListener("load",()=>{
+  fitMap();
+});
 
 </script>
 
