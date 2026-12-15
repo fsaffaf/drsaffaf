@@ -3,1381 +3,1153 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Argument Architect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Argument Maps</title>
 
 <style>
 :root {
-  --navy:#123451;
-  --blue:#1769aa;
-  --cyan:#54a9ce;
-  --green:#329878;
-  --red:#d65b60;
-  --ink:#243b50;
-  --muted:#8293a3;
-  --paper:#f5f8fb;
-  --line:#dce5ed;
+  --navy: #173b5e;
+  --blue: #2876ad;
+  --blue-light: #eaf3fa;
+  --green: #369875;
+  --green-light: #e8f5ef;
+  --red: #d94b4b;
+  --red-light: #fff0ef;
+  --purple: #8064a8;
+  --purple-light: #f1ecf8;
+  --ink: #263747;
+  --muted: #718096;
+  --line: #dce5ed;
+  --paper: #f5f8fb;
 }
 
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
-  background:var(--paper);
-  color:var(--ink);
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  padding: 25px 38px 20px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  margin: 0;
+  color: var(--navy);
+}
+
+.subtitle {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.header-right {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
 button {
-  font-family:inherit;
-  cursor:pointer;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--navy);
+  padding: 9px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: .18s ease;
 }
 
-/* HEADER */
-
-.header {
-  background:linear-gradient(115deg,#102f49,#174d73);
-  color:white;
-  padding:27px 4%;
-  position:relative;
-  overflow:hidden;
+button:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-1px);
 }
 
-.header:after {
-  content:"";
-  position:absolute;
-  inset:0;
-  opacity:.12;
-  background-image:
-    linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px);
-  background-size:36px 36px;
-  pointer-events:none;
+button.primary {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: white;
 }
 
-.header-inner {
-  max-width:1700px;
-  margin:auto;
-  position:relative;
-  z-index:1;
+button.primary:hover {
+  background: var(--blue);
 }
 
-.brand {
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:3px;
-  color:#91cce7;
-  margin-bottom:12px;
+main {
+  padding: 25px 30px 40px;
+  max-width: 1800px;
+  margin: auto;
 }
 
-.header h1 {
-  margin:0;
-  font-size:clamp(27px,4vw,39px);
-  letter-spacing:-1.3px;
-  font-weight:600;
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 17px;
 }
 
-.header p {
-  color:#c5d8e5;
-  font-size:12px;
-  margin:10px 0 0;
+.intro h2 {
+  color: var(--navy);
+  font-size: 17px;
+  margin: 0 0 5px;
 }
 
-/* WORKSPACE */
-
-.workspace {
-  max-width:1700px;
-  margin:auto;
-  padding:18px 3%;
+.intro p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.5;
 }
-
-.project-bar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  padding:10px 0 19px;
-}
-
-.project-name {
-  font-size:13px;
-  font-weight:650;
-}
-
-.project-subtitle {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
-.stats {
-  display:flex;
-  gap:23px;
-  flex-wrap:wrap;
-}
-
-.stat {
-  font-size:10px;
-  color:#73889a;
-  letter-spacing:.5px;
-}
-
-.stat strong {
-  color:var(--navy);
-  font-size:15px;
-  display:block;
-  margin-bottom:3px;
-}
-
-/* TOOLBAR */
-
-.toolbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px;
-  padding:13px 15px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:7px 7px 0 0;
-}
-
-.tool-group {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:7px;
-}
-
-.tool-button {
-  border:1px solid #d9e3eb;
-  background:white;
-  color:#38556c;
-  padding:9px 12px;
-  border-radius:5px;
-  font-size:11px;
-  font-weight:600;
-  transition:.2s;
-}
-
-.tool-button:hover {
-  background:#edf5fa;
-  border-color:#8bb7d2;
-}
-
-.tool-button.primary {
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-
-.tool-button.primary:hover {
-  background:#205779;
-}
-
-.tool-button.active {
-  background:#e4f1f8;
-  border-color:#438fbd;
-  color:#174d73;
-}
-
-/* LEGEND */
 
 .legend {
-  display:flex;
-  gap:18px;
-  padding:13px 15px;
-  background:#fbfdfe;
-  border:1px solid var(--line);
-  border-top:0;
-  flex-wrap:wrap;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #586879;
 }
 
-.legend-item {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:10px;
-  color:#64798b;
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
+.legend i {
+  display: inline-block;
+  width: 19px;
+  height: 3px;
+  border-radius: 3px;
 }
-
-/* MAP AND DETAILS */
 
 .map-layout {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 295px;
-  gap:13px;
-  align-items:stretch;
-  margin-top:13px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+  gap: 16px;
+  align-items: stretch;
 }
 
-.map-shell {
-  background:white;
-  border:1px solid #dfe7ee;
-  border-radius:8px;
-  box-shadow:0 10px 30px rgba(25,57,82,.06);
-  overflow:hidden;
-  min-width:0;
-  position:relative;
+.map-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  min-width: 0;
+  box-shadow: 0 5px 22px rgba(27, 55, 82, .045);
 }
 
-.map-viewport {
-  width:100%;
-  height:720px;
-  overflow:hidden;
-  cursor:grab;
-  touch-action:none;
-  background-color:white;
+.map-toolbar {
+  min-height: 48px;
+  padding: 9px 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+
+.map-toolbar .hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.map-toolbar .controls {
+  display: flex;
+  gap: 5px;
+}
+
+.map-toolbar button {
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.map-scroll {
+  overflow: auto;
+  background-color: #fbfcfe;
   background-image:
-    linear-gradient(rgba(32,83,120,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(32,83,120,.035) 1px,transparent 1px);
-  background-size:25px 25px;
-}
-
-.map-viewport.dragging {
-  cursor:grabbing;
+    linear-gradient(rgba(38, 74, 105, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 74, 105, .035) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 620px;
 }
 
 svg {
-  display:block;
-  width:100%;
-  height:100%;
+  display: block;
+  width: 100%;
+  min-width: 1050px;
+  height: auto;
+  touch-action: none;
 }
-
-#diagram {
-  transform-origin:0 0;
-}
-
-/* CONNECTORS */
-
-.connector {
-  fill:none;
-  stroke-width:2.2;
-  stroke-linecap:round;
-  opacity:.7;
-  transition:opacity .2s,stroke-width .2s;
-}
-
-.connector.support { stroke:var(--green); }
-.connector.opposition { stroke:var(--red); }
-
-.connector.active {
-  opacity:1;
-  stroke-width:4;
-}
-
-.connector.dimmed { opacity:.07; }
-
-/* NODES */
 
 .node {
-  cursor:pointer;
-  transition:opacity .2s;
+  cursor: pointer;
+  transition: opacity .2s ease;
 }
 
-.node rect.card-bg {
-  fill:white;
-  stroke:#d9e3eb;
-  stroke-width:1.3;
-  rx:8;
-  filter:url(#shadow);
-  transition:.2s;
+.node rect {
+  stroke-width: 1.5;
+  filter: drop-shadow(0 3px 3px rgba(25, 47, 69, .09));
+  transition: stroke-width .15s, filter .15s;
 }
 
-.node:hover rect.card-bg,
-.node.selected rect.card-bg {
-  fill:#eef7fc;
-  stroke:#438fbd;
-  stroke-width:2;
+.node:hover rect,
+.node.selected rect {
+  stroke-width: 3;
+  filter: drop-shadow(0 4px 7px rgba(25, 47, 69, .18));
 }
 
-.node text.label {
-  fill:#27445c;
-  font-size:12px;
-  font-weight:650;
-  text-anchor:middle;
-  dominant-baseline:middle;
-  pointer-events:none;
+.node text {
+  pointer-events: none;
+  text-anchor: middle;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
-.node text.number {
-  fill:#6b9dbb;
-  font-size:9px;
-  font-weight:700;
-  text-anchor:middle;
-  dominant-baseline:middle;
-  pointer-events:none;
+.node .number {
+  font-size: 10px;
+  font-weight: 750;
+  fill: #718096;
 }
 
-.node .number-bg {
-  fill:#e9f3f9;
-  stroke:#d0e4f0;
-  stroke-width:.7;
+.node .name {
+  font-size: 12px;
+  font-weight: 750;
+  fill: var(--ink);
 }
 
-.node.main rect.card-bg {
-  fill:#143b59;
-  stroke:#143b59;
+.node.main rect {
+  fill: var(--navy);
+  stroke: var(--navy);
+}
+.node.main .name { fill: white; }
+.node.main .number { fill: #c6d9e9; }
+
+.node.subclaim rect {
+  fill: #e6f1fa;
+  stroke: #78a9cf;
+}
+.node.premise rect {
+  fill: #f0f6fb;
+  stroke: #a9c5dc;
+}
+.node.evidence rect {
+  fill: var(--green-light);
+  stroke: #78b99e;
+}
+.node.warrant rect {
+  fill: var(--purple-light);
+  stroke: #b6a1d1;
+}
+.node.counter rect {
+  fill: var(--red-light);
+  stroke: #e18b87;
+}
+.node.rebuttal rect {
+  fill: #fff6f3;
+  stroke: #d98b79;
 }
 
-.node.main text.label { fill:white; font-size:15px; }
-.node.main text.number { fill:#a6d9ee; }
-.node.main .number-bg { fill:#285775; stroke:#4e829f; }
-
-.node.subclaim rect.card-bg {
-  fill:#eaf4fa;
-  stroke:#8cb8d2;
+.connector {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: .88;
 }
 
-.node.subclaim text.label { fill:#174d73; }
+.connector.support { stroke: var(--green); }
+.connector.opposition { stroke: var(--red); }
 
-.node.counterargument rect.card-bg,
-.node.rebuttal rect.card-bg {
-  fill:#fff3f1;
-  stroke:#dfa09a;
+.connector-label {
+  font-size: 10px;
+  fill: #718096;
+  font-weight: 700;
+  letter-spacing: .3px;
 }
 
-.node.counterargument text.label,
-.node.rebuttal text.label { fill:#a94448; }
-
-.node.evidence rect.card-bg {
-  fill:#f3f7fa;
-  stroke:#c5d4df;
+.node.dimmed,
+.connector.dimmed {
+  opacity: .13;
 }
 
-.node.warrant rect.card-bg {
-  fill:#eaf3f8;
-  stroke:#8db2c8;
+.node.highlighted {
+  opacity: 1;
 }
 
-.node.dimmed { opacity:.19; }
-.node.active { opacity:1; }
+.node.highlighted rect {
+  stroke-width: 3;
+}
 
-/* DETAIL PANEL */
-
-.detail-panel {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:8px;
-  box-shadow:0 8px 25px rgba(25,57,82,.04);
-  padding:19px;
-  min-height:350px;
+.side-panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 21px;
+  min-height: 620px;
+  box-shadow: 0 5px 22px rgba(27, 55, 82, .045);
+  display: flex;
+  flex-direction: column;
 }
 
 .panel-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:1px solid #e6edf2;
-  padding-bottom:14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
-.panel-eyebrow {
-  font-size:9px;
-  color:#7992a5;
-  font-weight:700;
-  letter-spacing:1.5px;
+.panel-label {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
 }
 
-.panel-close {
-  border:0;
-  background:none;
-  color:#8293a3;
-  font-size:20px;
-}
-
-.panel-id {
-  color:#4385ac;
-  font-size:12px;
-  font-weight:700;
-  margin-top:20px;
+.panel-number {
+  font-size: 11px;
+  color: var(--muted);
+  background: #f0f4f8;
+  border-radius: 5px;
+  padding: 5px 8px;
 }
 
 .panel-title {
-  font-size:21px;
-  color:var(--navy);
-  font-weight:650;
-  margin:7px 0 10px;
+  font-size: 21px;
+  color: var(--navy);
+  margin: 0 0 10px;
+  line-height: 1.2;
 }
 
-.panel-type {
-  display:inline-block;
-  padding:5px 9px;
-  background:#edf4f8;
-  color:#49718d;
-  font-size:9px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  border-radius:4px;
-  font-weight:700;
+.panel-description {
+  color: #596b7d;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0 0 22px;
 }
 
-.panel-section {
-  margin-top:22px;
+.info-section {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
 }
 
-.panel-section h4 {
-  color:#7890a1;
-  font-size:9px;
-  letter-spacing:1.4px;
-  text-transform:uppercase;
-  margin:0 0 9px;
+.info-section h3 {
+  font-size: 10px;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin: 0 0 8px;
 }
 
-.panel-section p {
-  font-size:12px;
-  line-height:1.7;
-  color:#536b7e;
-  margin:0;
+.info-section p {
+  font-size: 12px;
+  color: #586879;
+  line-height: 1.6;
+  margin: 0;
 }
 
-.panel-text {
-  width:100%;
-  border:1px solid #dce5ed;
-  border-radius:5px;
-  padding:10px;
-  font:12px/1.6 inherit;
-  font-family:inherit;
-  color:#344e62;
-  resize:vertical;
-  min-height:85px;
+.relationship {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: #f2f6fa;
 }
 
-.panel-text:focus {
-  outline:1px solid #438fbd;
-  border-color:#438fbd;
+.relationship strong {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--navy);
+  margin-bottom: 6px;
 }
 
-.related-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
+.relationship p {
+  font-size: 11px;
+  line-height: 1.55;
+  color: #637487;
+  margin: 0;
 }
 
-.related-item {
-  background:#f1f6f9;
-  border:1px solid #e0e9ef;
-  color:#47728e;
-  padding:6px 9px;
-  border-radius:4px;
-  font-size:10px;
-  cursor:pointer;
+.walkthrough {
+  display: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 17px 20px;
+  margin-top: 15px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.related-item:hover { background:#dfedf5; }
+.walkthrough.active { display: flex; }
 
-.empty-panel {
-  text-align:center;
-  padding:60px 12px;
-  color:#8293a3;
+.walkthrough-copy {
+  flex: 1;
 }
 
-.empty-panel .symbol {
-  font-size:30px;
-  color:#a9c6d8;
-  margin-bottom:15px;
+.walkthrough-copy .step {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  margin-bottom: 5px;
 }
 
-.empty-panel h3 {
-  font-size:14px;
-  color:#49677e;
-  font-weight:600;
+.walkthrough-copy h3 {
+  margin: 0 0 5px;
+  font-size: 15px;
+  color: var(--navy);
 }
 
-.empty-panel p {
-  font-size:11px;
-  line-height:1.7;
+.walkthrough-copy p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
-/* PRESENTATION MODE */
-
-.presentation-bar {
-  display:none;
-  padding:15px;
-  background:#eaf3f9;
-  border:1px solid #c9deeb;
-  border-radius:6px;
-  margin-bottom:12px;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+.walkthrough-actions {
+  display: flex;
+  gap: 7px;
+  flex-shrink: 0;
 }
 
-.presentation-bar.visible { display:flex; }
-
-.presentation-info strong {
-  color:#174d73;
-  font-size:12px;
+.footer-note {
+  margin-top: 17px;
+  color: #8290a0;
+  font-size: 10px;
+  text-align: right;
 }
 
-.presentation-info span {
-  display:block;
-  color:#6d879a;
-  font-size:10px;
-  margin-top:4px;
+@media(max-width: 1050px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .side-panel { min-height: 0; }
+  .relationship { margin-top: 0; }
 }
 
-body.presentation .detail-panel { display:none; }
-
-body.presentation .map-layout { grid-template-columns:1fr; }
-
-body.presentation .map-viewport { height:780px; }
-
-.presentation-progress {
-  height:3px;
-  background:#d6e5ee;
-  margin-top:9px;
-  border-radius:4px;
-  overflow:hidden;
-}
-
-.presentation-progress div {
-  height:100%;
-  width:0;
-  background:#267cae;
-  transition:width .3s;
-}
-
-/* FOOTER */
-
-.footer {
-  text-align:center;
-  color:#8293a3;
-  font-size:9px;
-  letter-spacing:1.3px;
-  padding:30px;
-  text-transform:uppercase;
-}
-
-@media(max-width:1050px) {
-  .map-layout { grid-template-columns:1fr; }
-  .detail-panel { min-height:300px; }
-}
-
-@media(max-width:650px) {
-  .map-viewport { height:560px; }
-  .stats { gap:12px; }
-  .toolbar { align-items:flex-start; }
-}
-
-/* PRINT */
-
-@media print {
-  body { background:white; }
-  .header { background:#123451 !important; print-color-adjust:exact; }
-  .toolbar,.detail-panel,.presentation-bar,.footer { display:none !important; }
-  .map-layout { display:block; }
-  .map-shell { border:0; box-shadow:none; }
-  .map-viewport { height:auto; overflow:visible; }
-  svg { width:100%; height:auto; }
-  .legend { border:0; }
+@media(max-width: 650px) {
+  header { padding: 20px; align-items: flex-start; flex-direction: column; }
+  main { padding: 18px 12px 30px; }
+  .intro { align-items: flex-start; flex-direction: column; }
+  .walkthrough { align-items: flex-start; flex-direction: column; }
 }
 </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="header-inner">
-    <div class="brand">REASONING / EVIDENCE / ANALYSIS</div>
-    <h1>Argument Architect</h1>
-    <p>An interactive environment for constructing and evaluating arguments.</p>
+<header>
+  <div>
+    <div class="eyebrow">ORLD 5050 · Ethical, Evidence-Based Decision Making</div>
+    <h1>Understanding Argument Maps</h1>
+    <p class="subtitle">A visual guide to claims, support, evidence, and opposing arguments.</p>
+  </div>
+  <div class="header-right">
+    <button onclick="startWalkthrough()" class="primary">Guided walkthrough</button>
+    <button onclick="downloadPNG()">Export image</button>
   </div>
 </header>
 
-<main class="workspace">
+<main>
 
-  <div class="project-bar">
+  <div class="intro">
     <div>
-      <div class="project-name">Argument Structure</div>
-      <div class="project-subtitle">VISUAL REASONING WORKSPACE / PROJECT 01</div>
+      <h2>Explore the structure</h2>
+      <p>Select any numbered component to learn its purpose and how it connects to the larger argument.</p>
     </div>
-
-    <div class="stats">
-      <div class="stat"><strong id="claimCount">0</strong>CLAIMS</div>
-      <div class="stat"><strong id="premiseCount">0</strong>PREMISES</div>
-      <div class="stat"><strong id="evidenceCount">0</strong>EVIDENCE</div>
-      <div class="stat"><strong id="counterCount">0</strong>OPPOSITION / REBUTTALS</div>
-    </div>
-  </div>
-
-  <div class="toolbar">
-
-    <div class="tool-group">
-      <button class="tool-button" onclick="zoom(-0.15)">−</button>
-      <button class="tool-button" onclick="zoom(0.15)">+</button>
-      <button class="tool-button" onclick="fitMap()">Fit map</button>
-      <button class="tool-button" onclick="resetView()">Reset view</button>
-    </div>
-
-    <div class="tool-group">
-      <button class="tool-button" onclick="exportPNG()">↓ PNG</button>
-      <button class="tool-button" onclick="window.print()">↓ PDF / Print</button>
-      <button class="tool-button primary" id="presentButton" onclick="startPresentation()">Presentation mode →</button>
-    </div>
-
-  </div>
-
-  <div class="legend">
-    <div class="legend-item"><span class="dot" style="background:#329878"></span>Supporting argument</div>
-    <div class="legend-item"><span class="dot" style="background:#d65b60"></span>Counterargument / Rebuttal</div>
-    <div class="legend-item"><span class="dot" style="background:#8cb8d2"></span>Evidence / Reasoning</div>
-  </div>
-
-  <div class="presentation-bar" id="presentationBar">
-    <div class="presentation-info">
-      <strong id="presentationTitle">Main Claim</strong>
-      <span id="presentationDescription">Explore the argument structure.</span>
-      <div class="presentation-progress">
-        <div id="progressFill"></div>
-      </div>
-    </div>
-    <div class="tool-group">
-      <button class="tool-button" onclick="previousStep()">← Back</button>
-      <button class="tool-button primary" onclick="nextStep()">Next →</button>
-      <button class="tool-button" onclick="stopPresentation()">Exit</button>
+    <div class="legend">
+      <span><i style="background:#369875"></i> Supports</span>
+      <span><i style="background:#d94b4b"></i> Challenges</span>
     </div>
   </div>
 
   <div class="map-layout">
 
-    <div class="map-shell">
-      <div class="map-viewport" id="viewport">
+    <section class="map-card">
+      <div class="map-toolbar">
+        <div class="hint">INTERACTIVE DIAGRAM · SELECT A NODE TO EXPLORE</div>
+        <div class="controls">
+          <button onclick="zoom(-0.15)">−</button>
+          <button onclick="zoom(0.15)">+</button>
+          <button onclick="resetView()">Reset view</button>
+        </div>
+      </div>
 
-        <svg id="argumentMap"
-             viewBox="0 0 1600 810"
-             xmlns="http://www.w3.org/2000/svg"
-             role="img"
-             aria-label="Interactive argument map">
-
+      <div class="map-scroll" id="mapScroll">
+        <svg id="mapSvg" viewBox="0 0 1800 850" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
-              <feDropShadow dx="0" dy="3" stdDeviation="3"
-                flood-color="#183b55" flood-opacity=".12"/>
-            </filter>
+            <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6" fill="none" stroke="#369875" stroke-width="1.2"/>
+            </marker>
+            <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6" fill="none" stroke="#d94b4b" stroke-width="1.2"/>
+            </marker>
           </defs>
-
-          <g id="diagram">
-            <g id="connectors"></g>
-            <g id="nodes"></g>
-          </g>
-
+          <g id="diagram"></g>
         </svg>
       </div>
-    </div>
+    </section>
 
-    <aside class="detail-panel" id="detailPanel">
-
-      <div class="empty-panel">
-        <div class="symbol">⌖</div>
-        <h3>Explore the argument</h3>
-        <p>Select any node in the diagram to inspect its role, connections, and supporting information.</p>
+    <aside class="side-panel" id="sidePanel">
+      <div class="panel-top">
+        <span class="panel-label">Component guide</span>
+        <span class="panel-number" id="panelNumber">START HERE</span>
       </div>
 
+      <h2 class="panel-title" id="panelTitle">How to read this map</h2>
+      <p class="panel-description" id="panelDescription">
+        An argument map shows how a position is supported, challenged, and defended. 
+        Start with the main claim at the top, then follow the connections to see how 
+        each part contributes to the overall argument.
+      </p>
+
+      <div class="info-section">
+        <h3>Purpose</h3>
+        <p id="panelPurpose">
+          Make the structure of an argument visible. The map helps you see whether 
+          reasons, evidence, and responses work together.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <h3>Question to ask</h3>
+        <p id="panelQuestion">
+          How does each part of this argument connect to the main claim?
+        </p>
+      </div>
+
+      <div class="relationship">
+        <strong>How to read the connections</strong>
+        <p id="panelRelationship">
+          Green lines show support. Red lines show a challenge or response. 
+          Select a node to highlight its connected components.
+        </p>
+      </div>
     </aside>
 
   </div>
 
+  <section class="walkthrough" id="walkthrough">
+    <div class="walkthrough-copy">
+      <div class="step" id="walkStep">STEP 1 OF 6</div>
+      <h3 id="walkTitle">Start with the main claim</h3>
+      <p id="walkDescription">The main claim states the overall position the argument is trying to establish.</p>
+    </div>
+    <div class="walkthrough-actions">
+      <button onclick="previousStep()">Back</button>
+      <button class="primary" onclick="nextStep()" id="walkNext">Next</button>
+      <button onclick="endWalkthrough()">Exit</button>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Select a component to explore its role in the argument.
+  </div>
+
 </main>
 
-<div class="footer">
-  ARGUMENT ARCHITECT · STRUCTURE / REASONING / EVIDENCE
-</div>
-
 <script>
-
-/* =================================
-   1. ARGUMENT DATA
-================================= */
-
-const positions = [
-  90,232,374,516,658,800,
-  942,1084,1226,1368,1510
-];
-
 const nodes = [
+  {
+    id:"1.1", label:"Main Claim", type:"main", x:900, y:65,
+    description:"The main claim is the overall position or conclusion the argument is trying to establish.",
+    purpose:"It gives the argument a clear direction. The subclaims and supporting reasons should work together to establish this position.",
+    question:"What is the overall position the organization or decision-maker should accept?",
+    relationship:"The main claim is supported by three subclaims. It is also challenged by a counterargument."
+  },
 
-  {id:"1.1",label:"Main Claim",type:"main",x:800,y:115},
+  {id:"2.1",label:"Subclaim",type:"subclaim",x:360,y:220,
+    description:"A subclaim is a smaller claim that supports the main claim.",
+    purpose:"Each subclaim addresses one important part of the overall position. Together, the subclaims build the case for the main claim.",
+    question:"What important part of the main claim does this smaller claim support?",
+    relationship:"A subclaim is supported by premises. It may also face a counterargument."
+  },
+  {id:"2.2",label:"Subclaim",type:"subclaim",x:900,y:220,
+    description:"A subclaim is a smaller claim that supports the main claim.",
+    purpose:"Each subclaim addresses one important part of the overall position. Together, the subclaims build the case for the main claim.",
+    question:"What important part of the main claim does this smaller claim support?",
+    relationship:"A subclaim is supported by premises. Those premises are connected to evidence through warrants."
+  },
+  {id:"2.3",label:"Subclaim",type:"subclaim",x:1440,y:220,
+    description:"A subclaim is a smaller claim that supports the main claim.",
+    purpose:"Each subclaim addresses one important part of the overall position. Together, the subclaims build the case for the main claim.",
+    question:"What important part of the main claim does this smaller claim support?",
+    relationship:"A subclaim is supported by premises. Its support should contribute to the overall main claim."
+  },
+  {id:"2.4",label:"Counterargument",type:"counter",x:1690,y:220,
+    description:"A counterargument presents a reasonable challenge to the main claim.",
+    purpose:"It recognizes that another position or interpretation may exist. Considering opposing views makes an argument more complete.",
+    question:"What is a reasonable objection someone could make to the main claim?",
+    relationship:"This counterargument challenges the main claim. A rebuttal responds to the challenge."
+  },
 
-  {id:"2.1",label:"Subclaim",type:"subclaim",x:250,y:260},
-  {id:"2.2",label:"Subclaim",type:"subclaim",x:690,y:260},
-  {id:"2.3",label:"Subclaim",type:"subclaim",x:1130,y:260},
-  {id:"2.4",label:"Counterargument",type:"counterargument",x:1490,y:260}
+  {id:"3.1",label:"Premise",type:"premise",x:100,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted. Strong premises are clear, relevant, and logically connected to the claim.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.2",label:"Premise",type:"premise",x:260,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted. Strong premises are clear, relevant, and logically connected to the claim.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.3",label:"Premise",type:"premise",x:420,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted. Strong premises are clear, relevant, and logically connected to the claim.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.4",label:"Counterargument",type:"counter",x:580,y:390,
+    description:"A counterargument presents an objection to a supporting subclaim.",
+    purpose:"It identifies a weakness or alternative position that could challenge part of the argument.",
+    question:"What could someone reasonably say against this subclaim?",
+    relationship:"This counterargument challenges Subclaim 2.1 and is addressed by Rebuttal 4.4."
+  },
 
+  {id:"3.5",label:"Premise",type:"premise",x:740,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.6",label:"Premise",type:"premise",x:900,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.7",label:"Premise",type:"premise",x:1060,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. This branch also includes a counterargument."
+  },
+
+  {id:"3.8",label:"Premise",type:"premise",x:1220,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.9",label:"Premise",type:"premise",x:1380,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.10",label:"Premise",type:"premise",x:1540,y:390,
+    description:"A premise is a reason or supporting statement that helps establish a subclaim.",
+    purpose:"Premises explain why a subclaim should be accepted.",
+    question:"What reason supports this subclaim?",
+    relationship:"Evidence supports the premise. A warrant explains why that evidence supports it."
+  },
+  {id:"3.11",label:"Rebuttal",type:"rebuttal",x:1690,y:390,
+    description:"A rebuttal responds to a counterargument.",
+    purpose:"It explains why the objection does not defeat the original claim or why the original position should still be accepted.",
+    question:"How can the original position respond to this objection?",
+    relationship:"This rebuttal responds to the counterargument presented in 2.4."
+  },
+
+  {id:"4.1",label:"Evidence",type:"evidence",x:100,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant to that premise."
+  },
+  {id:"4.2",label:"Evidence",type:"evidence",x:260,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant to that premise."
+  },
+  {id:"4.3",label:"Evidence",type:"evidence",x:420,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant to that premise."
+  },
+  {id:"4.4",label:"Rebuttal",type:"rebuttal",x:580,y:550,
+    description:"A rebuttal responds to a counterargument.",
+    purpose:"It explains why the objection does not defeat the original claim or why the original position should still be accepted.",
+    question:"How can the original position respond to this objection?",
+    relationship:"This rebuttal responds to Counterargument 3.4."
+  },
+
+  {id:"4.5",label:"Evidence",type:"evidence",x:740,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant."
+  },
+  {id:"4.6",label:"Evidence",type:"evidence",x:900,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant."
+  },
+  {id:"4.7",label:"Evidence",type:"evidence",x:1060,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. This branch also includes a counterargument."
+  },
+  {id:"4.8",label:"Counterargument",type:"counter",x:1220,y:550,
+    description:"A counterargument presents an objection to a premise or its supporting evidence.",
+    purpose:"It identifies a reason someone might question the premise or challenge the interpretation of the evidence.",
+    question:"What could someone reasonably say against this premise or its evidence?",
+    relationship:"This counterargument challenges the support in this branch. Rebuttal 5.7 responds to it."
+  },
+
+  {id:"4.9",label:"Evidence",type:"evidence",x:1380,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant."
+  },
+  {id:"4.10",label:"Evidence",type:"evidence",x:1540,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant."
+  },
+  {id:"4.11",label:"Evidence",type:"evidence",x:1700,y:550,
+    description:"Evidence is information used to support a premise.",
+    purpose:"Evidence gives a reason a factual foundation. It may include research, statistics, credible sources, or relevant examples.",
+    question:"What information supports this premise, and is that information credible?",
+    relationship:"Evidence supports a premise. The warrant explains why the evidence is relevant."
+  },
+
+  {id:"5.1",label:"Warrant",type:"warrant",x:100,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear. It explains the connection rather than simply repeating the evidence.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise. It makes the reasoning behind the support visible."
+  },
+  {id:"5.2",label:"Warrant",type:"warrant",x:260,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.3",label:"Warrant",type:"warrant",x:420,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+
+  {id:"5.4",label:"Warrant",type:"warrant",x:740,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.5",label:"Warrant",type:"warrant",x:900,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.6",label:"Warrant",type:"warrant",x:1060,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.7",label:"Rebuttal",type:"rebuttal",x:1220,y:710,
+    description:"A rebuttal responds to a counterargument.",
+    purpose:"It explains why the objection does not defeat the original claim or why the original position should still be accepted.",
+    question:"How can the original position respond to this objection?",
+    relationship:"This rebuttal responds to Counterargument 4.8."
+  },
+
+  {id:"5.8",label:"Warrant",type:"warrant",x:1380,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.9",label:"Warrant",type:"warrant",x:1540,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  },
+  {id:"5.10",label:"Warrant",type:"warrant",x:1700,y:710,
+    description:"A warrant explains why the evidence supports the premise.",
+    purpose:"It makes the reasoning between evidence and a premise clear.",
+    question:"Why does this evidence support the premise?",
+    relationship:"A warrant connects evidence to a premise."
+  }
 ];
 
-const level3 = [
-  ["3.1","Premise","premise"],
-  ["3.2","Premise","premise"],
-  ["3.3","Premise","premise"],
-  ["3.4","Counterargument","counterargument"],
-  ["3.5","Premise","premise"],
-  ["3.6","Premise","premise"],
-  ["3.7","Premise","premise"],
-  ["3.8","Premise","premise"],
-  ["3.9","Premise","premise"],
-  ["3.10","Premise","premise"],
-  ["3.11","Rebuttal","rebuttal"]
+// Each connection follows the structure in the original diagram.
+const links = [
+  ["1.1","2.1","support"],["1.1","2.2","support"],
+  ["1.1","2.3","support"],["1.1","2.4","opposition"],
+
+  ["2.1","3.1","support"],["2.1","3.2","support"],
+  ["2.1","3.3","support"],["2.1","3.4","opposition"],
+
+  ["2.2","3.5","support"],["2.2","3.6","support"],
+  ["2.2","3.7","support"],
+
+  ["2.3","3.8","support"],["2.3","3.9","support"],
+  ["2.3","3.10","support"],
+
+  ["2.4","3.11","opposition"],
+
+  ["3.1","4.1","support"],["3.2","4.2","support"],
+  ["3.3","4.3","support"],["3.4","4.4","opposition"],
+
+  ["3.5","4.5","support"],["3.6","4.6","support"],
+  ["3.7","4.7","support"],["3.7","4.8","opposition"],
+
+  ["3.8","4.9","support"],["3.9","4.10","support"],
+  ["3.10","4.11","support"],
+
+  ["4.1","5.1","support"],["4.2","5.2","support"],
+  ["4.3","5.3","support"],
+
+  ["4.5","5.4","support"],["4.6","5.5","support"],
+  ["4.7","5.6","support"],["4.8","5.7","opposition"],
+
+  ["4.9","5.8","support"],["4.10","5.9","support"],
+  ["4.11","5.10","support"]
 ];
 
-level3.forEach((n,i) => nodes.push({
-  id:n[0],label:n[1],type:n[2],x:positions[i],y:405
-}));
-
-const level4 = [
-  ["4.1","Evidence","evidence"],
-  ["4.2","Evidence","evidence"],
-  ["4.3","Evidence","evidence"],
-  ["4.4","Rebuttal","rebuttal"],
-  ["4.5","Evidence","evidence"],
-  ["4.6","Evidence","evidence"],
-  ["4.7","Evidence","evidence"],
-  ["4.8","Counterargument","counterargument"],
-  ["4.9","Evidence","evidence"],
-  ["4.10","Evidence","evidence"],
-  ["4.11","Evidence","evidence"]
-];
-
-level4.forEach((n,i) => nodes.push({
-  id:n[0],label:n[1],type:n[2],x:positions[i],y:545
-}));
-
-const level5 = [
-  ["5.1","Warrant","warrant"],
-  ["5.2","Warrant","warrant"],
-  ["5.3","Warrant","warrant"],
-  ["5.4","Warrant","warrant"],
-  ["5.5","Warrant","warrant"],
-  ["5.6","Warrant","warrant"],
-  ["5.7","Rebuttal","rebuttal"],
-  ["5.8","Warrant","warrant"],
-  ["5.9","Warrant","warrant"],
-  ["5.10","Warrant","warrant"]
-];
-
-const level5positions = [
-  positions[0],positions[1],positions[2],
-  positions[4],positions[5],positions[6],
-  positions[7],positions[8],positions[9],
-  positions[10]
-];
-
-level5.forEach((n,i) => nodes.push({
-  id:n[0],label:n[1],type:n[2],
-  x:level5positions[i],y:690
-}));
-
-/* =================================
-   2. CONNECTIONS
-================================= */
-
-const edges = [
-
-  ["1.1","2.1","support","Supports"],
-  ["1.1","2.2","support","Supports"],
-  ["1.1","2.3","support","Supports"],
-  ["1.1","2.4","opposition","Challenges"],
-
-  ["2.1","3.1","support","Supported by"],
-  ["2.1","3.2","support","Supported by"],
-  ["2.1","3.3","support","Supported by"],
-  ["2.1","3.4","opposition","Challenges"],
-
-  ["2.2","3.5","support","Supported by"],
-  ["2.2","3.6","support","Supported by"],
-  ["2.2","3.7","support","Supported by"],
-
-  ["2.3","3.8","support","Supported by"],
-  ["2.3","3.9","support","Supported by"],
-  ["2.3","3.10","support","Supported by"],
-
-  ["2.4","3.11","opposition","Rebutted by"],
-
-  ["3.1","4.1","support","Evidence for"],
-  ["3.2","4.2","support","Evidence for"],
-  ["3.3","4.3","support","Evidence for"],
-  ["3.4","4.4","opposition","Rebuttal"],
-
-  ["3.5","4.5","support","Evidence for"],
-  ["3.6","4.6","support","Evidence for"],
-  ["3.7","4.7","support","Evidence for"],
-  ["3.7","4.8","opposition","Challenges"],
-
-  ["3.8","4.9","support","Evidence for"],
-  ["3.9","4.10","support","Evidence for"],
-  ["3.10","4.11","support","Evidence for"],
-
-  ["4.1","5.1","support","Connected by warrant"],
-  ["4.2","5.2","support","Connected by warrant"],
-  ["4.3","5.3","support","Connected by warrant"],
-  ["4.5","5.4","support","Connected by warrant"],
-  ["4.6","5.5","support","Connected by warrant"],
-  ["4.7","5.6","support","Connected by warrant"],
-  ["4.8","5.7","opposition","Rebuttal"],
-  ["4.9","5.8","support","Connected by warrant"],
-  ["4.10","5.9","support","Connected by warrant"],
-  ["4.11","5.10","support","Connected by warrant"]
-
-];
-
-/* =================================
-   3. BUILD MAP
-================================= */
-
-const svg = document.getElementById("argumentMap");
+const svgNS = "http://www.w3.org/2000/svg";
 const diagram = document.getElementById("diagram");
-const connectorLayer = document.getElementById("connectors");
-const nodeLayer = document.getElementById("nodes");
+const nodeMap = Object.fromEntries(nodes.map(n => [n.id,n]));
+const nodeWidth = 112;
+const nodeHeight = 58;
 
-const W = 116;
-const H = 58;
-
-const nodeMap = {};
-const adjacency = {};
-
-nodes.forEach(n => {
-  nodeMap[n.id] = n;
-  adjacency[n.id] = new Set();
-});
-
-function svgElement(tag,attrs={}) {
-  const el = document.createElementNS(
-    "http://www.w3.org/2000/svg",tag
-  );
+function makeSvg(tag, attrs = {}) {
+  const el = document.createElementNS(svgNS, tag);
   Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
   return el;
 }
 
-edges.forEach(([from,to,type,relationship]) => {
+function drawMap() {
+  const connectorLayer = makeSvg("g", {id:"connectorLayer"});
+  const nodeLayer = makeSvg("g", {id:"nodeLayer"});
 
-  const a = nodeMap[from];
-  const b = nodeMap[to];
+  links.forEach(([from,to,type]) => {
+    const a = nodeMap[from], b = nodeMap[to];
+    const startY = a.y + nodeHeight/2;
+    const endY = b.y - nodeHeight/2;
+    const middleY = (startY + endY) / 2;
 
-  adjacency[from].add(to);
-  adjacency[to].add(from);
+    const path = makeSvg("path", {
+      d:`M ${a.x} ${startY} C ${a.x} ${middleY}, ${b.x} ${middleY}, ${b.x} ${endY}`,
+      class:`connector ${type}`,
+      "data-from":from,
+      "data-to":to,
+      "marker-end": type === "support" ? "url(#arrowGreen)" : "url(#arrowRed)"
+    });
 
-  const startY = a.y + H/2;
-  const endY = b.y - H/2;
-  const middleY = (startY+endY)/2;
-
-  const path = svgElement("path",{
-    d:`M ${a.x} ${startY}
-       C ${a.x} ${middleY},
-         ${b.x} ${middleY},
-         ${b.x} ${endY}`,
-    class:`connector ${type}`,
-    "data-from":from,
-    "data-to":to
+    connectorLayer.appendChild(path);
   });
 
-  const title = svgElement("title");
-  title.textContent = `${relationship}: ${from} → ${to}`;
-  path.appendChild(title);
+  nodes.forEach(n => {
+    const group = makeSvg("g", {
+      class:`node ${n.type}`,
+      transform:`translate(${n.x-nodeWidth/2},${n.y-nodeHeight/2})`,
+      "data-id":n.id,
+      tabindex:"0",
+      role:"button",
+      "aria-label":`${n.id} ${n.label}`
+    });
 
-  connectorLayer.appendChild(path);
-});
+    const rect = makeSvg("rect", {
+      x:0, y:0, width:nodeWidth, height:nodeHeight, rx:8, ry:8
+    });
 
-nodes.forEach(n => {
+    const number = makeSvg("text", {
+      x:nodeWidth/2, y:19, class:"number"
+    });
+    number.textContent = n.id;
 
-  const g = svgElement("g",{
-    class:`node ${n.type}`,
-    "data-id":n.id
+    const label = makeSvg("text", {
+      x:nodeWidth/2, y:39, class:"name"
+    });
+    label.textContent = n.label;
+
+    group.append(rect,number,label);
+    group.addEventListener("click",() => selectNode(n.id));
+    group.addEventListener("keydown", e => {
+      if(e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        selectNode(n.id);
+      }
+    });
+    nodeLayer.appendChild(group);
   });
 
-  const x=n.x-W/2;
-  const y=n.y-H/2;
-
-  g.appendChild(svgElement("rect",{
-    class:"card-bg",
-    x,y,width:W,height:H
-  }));
-
-  g.appendChild(svgElement("rect",{
-    class:"number-bg",
-    x:n.x-21,y:y-13,width:42,height:18,rx:8
-  }));
-
-  const number=svgElement("text",{
-    class:"number",
-    x:n.x,y:y-4
-  });
-  number.textContent=n.id;
-  g.appendChild(number);
-
-  const label=svgElement("text",{
-    class:"label",
-    x:n.x,y:n.y+3
-  });
-  label.textContent=n.label;
-  g.appendChild(label);
-
-  g.addEventListener("mouseenter",()=>highlightNode(n.id));
-  g.addEventListener("mouseleave",resetHighlight);
-  g.addEventListener("click",()=>selectNode(n.id));
-
-  nodeLayer.appendChild(g);
-});
-
-
-/* =================================
-   4. DYNAMIC STATISTICS
-================================= */
-
-document.getElementById("claimCount").textContent =
-  nodes.filter(n=>["main","subclaim"].includes(n.type)).length;
-
-document.getElementById("premiseCount").textContent =
-  nodes.filter(n=>n.type==="premise").length;
-
-document.getElementById("evidenceCount").textContent =
-  nodes.filter(n=>n.type==="evidence").length;
-
-document.getElementById("counterCount").textContent =
-  nodes.filter(n=>["counterargument","rebuttal"].includes(n.type)).length;
-
-
-/* =================================
-   5. HIGHLIGHTING
-================================= */
-
-function highlightNode(id) {
-
-  const connected=new Set([id]);
-
-  adjacency[id].forEach(x=>connected.add(x));
-
-  document.querySelectorAll(".node").forEach(el=>{
-    const active=connected.has(el.dataset.id);
-    el.classList.toggle("active",active);
-    el.classList.toggle("dimmed",!active);
-  });
-
-  document.querySelectorAll(".connector").forEach(el=>{
-    const active=
-      el.dataset.from===id || el.dataset.to===id;
-
-    el.classList.toggle("active",active);
-    el.classList.toggle("dimmed",!active);
-  });
+  diagram.append(connectorLayer,nodeLayer);
 }
 
-function resetHighlight() {
-
-  document.querySelectorAll(".node,.connector").forEach(el=>{
-    el.classList.remove("active","dimmed");
-  });
-
-}
-
-
-/* =================================
-   6. DETAIL PANEL
-================================= */
-
-let selectedId=null;
-
-function typeName(type) {
-  const names={
-    main:"Main Claim",
-    subclaim:"Subclaim",
-    premise:"Premise",
-    evidence:"Evidence",
-    warrant:"Warrant",
-    counterargument:"Counterargument",
-    rebuttal:"Rebuttal"
-  };
-  return names[type] || type;
-}
+drawMap();
 
 function selectNode(id) {
+  const selected = nodeMap[id];
+  if(!selected) return;
 
-  selectedId=id;
+  document.getElementById("panelNumber").textContent = selected.id;
+  document.getElementById("panelTitle").textContent = selected.label;
+  document.getElementById("panelDescription").textContent = selected.description;
+  document.getElementById("panelPurpose").textContent = selected.purpose;
+  document.getElementById("panelQuestion").textContent = selected.question;
+  document.getElementById("panelRelationship").textContent = selected.relationship;
 
-  const n=nodeMap[id];
-
-  document.querySelectorAll(".node").forEach(el=>{
-    el.classList.toggle("selected",el.dataset.id===id);
+  const connected = new Set([id]);
+  links.forEach(([from,to]) => {
+    if(from === id) connected.add(to);
+    if(to === id) connected.add(from);
   });
 
-  highlightNode(id);
-
-  const related=[...adjacency[id]];
-
-  const incoming=edges.filter(e=>e[1]===id);
-  const outgoing=edges.filter(e=>e[0]===id);
-
-  const panel=document.getElementById("detailPanel");
-
-  panel.innerHTML=`
-    <div class="panel-top">
-      <span class="panel-eyebrow">NODE DETAILS</span>
-      <button class="panel-close" onclick="closePanel()">×</button>
-    </div>
-
-    <div class="panel-id">COMPONENT ${n.id}</div>
-
-    <div class="panel-title">${typeName(n.type)}</div>
-
-    <span class="panel-type">${n.type}</span>
-
-    <div class="panel-section">
-      <h4>Argument text</h4>
-      <textarea class="panel-text"
-        id="argumentText"
-        placeholder="Enter the argument or claim here..."></textarea>
-    </div>
-
-    <div class="panel-section">
-      <h4>Supporting information / source</h4>
-      <textarea class="panel-text"
-        id="sourceText"
-        placeholder="Enter supporting evidence, citations, or explanatory notes..."></textarea>
-    </div>
-
-    <div class="panel-section">
-      <h4>Connected components</h4>
-      <div class="related-list">
-        ${related.map(r=>`
-          <button class="related-item"
-            onclick="selectNode('${r}')">
-            ${r} · ${typeName(nodeMap[r].type)}
-          </button>
-        `).join("")}
-      </div>
-    </div>
-
-    <div class="panel-section">
-      <h4>Relationships</h4>
-      <p>
-        ${incoming.length} incoming connection(s)<br>
-        ${outgoing.length} outgoing connection(s)
-      </p>
-    </div>
-  `;
-}
-
-function closePanel() {
-
-  selectedId=null;
-  resetHighlight();
-
-  document.querySelectorAll(".node").forEach(el=>{
-    el.classList.remove("selected");
+  document.querySelectorAll(".node").forEach(el => {
+    const isConnected = connected.has(el.dataset.id);
+    el.classList.toggle("dimmed",!isConnected);
+    el.classList.toggle("highlighted",isConnected && el.dataset.id !== id);
+    el.classList.toggle("selected",el.dataset.id === id);
   });
 
-  document.getElementById("detailPanel").innerHTML=`
-    <div class="empty-panel">
-      <div class="symbol">⌖</div>
-      <h3>Explore the argument</h3>
-      <p>Select any node to inspect its role and connections.</p>
-    </div>
-  `;
+  document.querySelectorAll(".connector").forEach(el => {
+    const match = el.dataset.from === id || el.dataset.to === id;
+    el.classList.toggle("dimmed",!match);
+  });
 }
 
+function clearHighlight() {
+  document.querySelectorAll(".node,.connector").forEach(el => {
+    el.classList.remove("dimmed","highlighted","selected");
+  });
+}
 
-/* =================================
-   7. ZOOM AND PAN
-================================= */
+// Zoom and pan
+let scale = 1;
+let panX = 0;
+let panY = 0;
+const svg = document.getElementById("mapSvg");
 
-let scale=1;
-let panX=0;
-let panY=0;
-
-const viewport=document.getElementById("viewport");
-
-function updateTransform() {
-  diagram.setAttribute(
-    "transform",
-    `translate(${panX},${panY}) scale(${scale})`
-  );
+function updateView() {
+  diagram.setAttribute("transform",`translate(${panX},${panY}) scale(${scale})`);
 }
 
 function zoom(amount) {
-  scale=Math.max(.4,Math.min(2.5,scale+amount));
-  updateTransform();
-}
-
-function fitMap() {
-
-  const rect=viewport.getBoundingClientRect();
-
-  const sx=rect.width/1600;
-  const sy=rect.height/810;
-
-  scale=Math.min(sx,sy)*.94;
-
-  panX=(rect.width-1600*scale)/2;
-  panY=(rect.height-810*scale)/2;
-
-  updateTransform();
+  scale = Math.min(1.7,Math.max(.55,scale + amount));
+  updateView();
 }
 
 function resetView() {
-  scale=1;
-  panX=0;
-  panY=0;
-  updateTransform();
+  scale = 1;
+  panX = 0;
+  panY = 0;
+  updateView();
+  clearHighlight();
 }
 
-let dragging=false;
-let startX=0;
-let startY=0;
-let originalX=0;
-let originalY=0;
+let dragging = false;
+let startX = 0;
+let startY = 0;
 
-viewport.addEventListener("pointerdown",e=>{
+svg.addEventListener("pointerdown",e => {
   if(e.target.closest(".node")) return;
-
-  dragging=true;
-  startX=e.clientX;
-  startY=e.clientY;
-  originalX=panX;
-  originalY=panY;
-
-  viewport.classList.add("dragging");
-  viewport.setPointerCapture(e.pointerId);
+  dragging = true;
+  startX = e.clientX - panX;
+  startY = e.clientY - panY;
+  svg.setPointerCapture(e.pointerId);
 });
 
-viewport.addEventListener("pointermove",e=>{
+svg.addEventListener("pointermove",e => {
   if(!dragging) return;
-
-  const rect=viewport.getBoundingClientRect();
-
-  panX=originalX+(e.clientX-startX)*1600/rect.width;
-  panY=originalY+(e.clientY-startY)*810/rect.height;
-
-  updateTransform();
+  panX = e.clientX - startX;
+  panY = e.clientY - startY;
+  updateView();
 });
 
-viewport.addEventListener("pointerup",()=>{
-  dragging=false;
-  viewport.classList.remove("dragging");
-});
+svg.addEventListener("pointerup",() => dragging = false);
+svg.addEventListener("pointercancel",() => dragging = false);
 
-viewport.addEventListener("pointercancel",()=>{
-  dragging=false;
-  viewport.classList.remove("dragging");
-});
-
-
-/* =================================
-   8. PRESENTATION MODE
-================================= */
-
-const presentationSteps=[
+// Guided walkthrough
+const steps = [
   {
-    title:"01 / Main Claim",
-    description:"Begin with the central position.",
-    ids:["1.1"]
+    id:"1.1",
+    title:"Start with the main claim",
+    description:"The main claim states the overall position the argument is trying to establish. Everything else in the map contributes to, or challenges, this position."
   },
   {
-    title:"02 / Supporting Subclaims",
-    description:"Explore the three primary supporting claims.",
-    ids:["1.1","2.1","2.2","2.3"]
+    id:"2.1",
+    title:"Break the main claim into subclaims",
+    description:"Subclaims divide the overall position into smaller parts. Each one should contribute something important to the main claim."
   },
   {
-    title:"03 / Premises",
-    description:"Examine the reasoning behind each subclaim.",
-    ids:nodes.filter(n=>["main","subclaim","premise"].includes(n.type)).map(n=>n.id)
+    id:"3.1",
+    title:"Support subclaims with premises",
+    description:"Premises provide the reasons for accepting a subclaim. Ask whether each reason is clear, relevant, and convincing."
   },
   {
-    title:"04 / Evidence",
-    description:"Examine the evidence used to support the premises.",
-    ids:nodes.filter(n=>["main","subclaim","premise","evidence"].includes(n.type)).map(n=>n.id)
+    id:"4.1",
+    title:"Use evidence to support premises",
+    description:"Evidence provides information that supports a premise. Consider its credibility, accuracy, relevance, and strength."
   },
   {
-    title:"05 / Warrants",
-    description:"Explore how evidence connects to the reasoning.",
-    ids:nodes.filter(n=>["main","subclaim","premise","evidence","warrant"].includes(n.type)).map(n=>n.id)
+    id:"5.1",
+    title:"Explain the connection with warrants",
+    description:"A warrant explains why the evidence supports the premise. It makes the reasoning between the information and the claim visible."
   },
   {
-    title:"06 / Counterarguments and Rebuttals",
-    description:"Evaluate opposing arguments and responses.",
-    ids:nodes.filter(n=>["counterargument","rebuttal"].includes(n.type)).map(n=>n.id)
-  },
-  {
-    title:"07 / Complete Argument",
-    description:"Review the complete argument structure.",
-    ids:nodes.map(n=>n.id)
+    id:"2.4",
+    title:"Consider counterarguments and rebuttals",
+    description:"Counterarguments introduce reasonable challenges. Rebuttals respond to those challenges and explain why the original position may still hold."
   }
 ];
 
-let step=0;
-
-function startPresentation() {
-
-  document.body.classList.add("presentation");
-
-  document.getElementById("presentationBar")
-    .classList.add("visible");
-
-  document.getElementById("presentButton")
-    .classList.add("active");
-
-  step=0;
-  showStep();
-}
+let currentStep = 0;
 
 function showStep() {
+  const step = steps[currentStep];
+  document.getElementById("walkStep").textContent =
+    `STEP ${currentStep+1} OF ${steps.length}`;
+  document.getElementById("walkTitle").textContent = step.title;
+  document.getElementById("walkDescription").textContent = step.description;
+  document.getElementById("walkNext").textContent =
+    currentStep === steps.length-1 ? "Finish" : "Next";
+  selectNode(step.id);
+}
 
-  const current=presentationSteps[step];
-
-  const visible=new Set(current.ids);
-
-  document.querySelectorAll(".node").forEach(el=>{
-    const active=visible.has(el.dataset.id);
-    el.classList.toggle("dimmed",!active);
-    el.classList.toggle("active",active);
-  });
-
-  document.querySelectorAll(".connector").forEach(el=>{
-    const active=
-      visible.has(el.dataset.from) &&
-      visible.has(el.dataset.to);
-
-    el.classList.toggle("dimmed",!active);
-    el.classList.toggle("active",active);
-  });
-
-  document.getElementById("presentationTitle")
-    .textContent=current.title;
-
-  document.getElementById("presentationDescription")
-    .textContent=current.description;
-
-  document.getElementById("progressFill").style.width=
-    ((step+1)/presentationSteps.length*100)+"%";
+function startWalkthrough() {
+  currentStep = 0;
+  document.getElementById("walkthrough").classList.add("active");
+  showStep();
+  document.getElementById("walkthrough").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function nextStep() {
-  if(step<presentationSteps.length-1) {
-    step++;
+  if(currentStep < steps.length-1) {
+    currentStep++;
     showStep();
+  } else {
+    endWalkthrough();
   }
 }
 
 function previousStep() {
-  if(step>0) {
-    step--;
+  if(currentStep > 0) {
+    currentStep--;
     showStep();
   }
 }
 
-function stopPresentation() {
-
-  document.body.classList.remove("presentation");
-
-  document.getElementById("presentationBar")
-    .classList.remove("visible");
-
-  document.getElementById("presentButton")
-    .classList.remove("active");
-
-  resetHighlight();
+function endWalkthrough() {
+  document.getElementById("walkthrough").classList.remove("active");
+  clearHighlight();
+  document.getElementById("panelNumber").textContent = "START HERE";
+  document.getElementById("panelTitle").textContent = "Explore the map";
+  document.getElementById("panelDescription").textContent =
+    "Select any numbered component to learn what it does and how it connects to the larger argument.";
+  document.getElementById("panelPurpose").textContent =
+    "An argument map makes the structure of reasoning visible.";
+  document.getElementById("panelQuestion").textContent =
+    "How does each part contribute to the overall argument?";
+  document.getElementById("panelRelationship").textContent =
+    "Green lines show support. Red lines show challenges and responses.";
 }
 
+// Export the diagram as a PNG
+function downloadPNG() {
+  const original = document.getElementById("mapSvg");
+  const clone = original.cloneNode(true);
 
-/* =================================
-   9. PNG EXPORT
-================================= */
+  clone.setAttribute("xmlns",svgNS);
+  clone.setAttribute("width","1800");
+  clone.setAttribute("height","850");
 
-function exportPNG() {
+  const cloneDiagram = clone.querySelector("#diagram");
+  cloneDiagram.removeAttribute("transform");
 
-  const clone=svg.cloneNode(true);
-
-  clone.setAttribute("width","3200");
-  clone.setAttribute("height","1620");
-  clone.setAttribute("viewBox","0 0 1600 810");
-
-  const clonedDiagram=clone.querySelector("#diagram");
-
-  clonedDiagram.removeAttribute("transform");
-
-  clone.querySelectorAll(".node,.connector").forEach(el=>{
-    el.classList.remove("active","dimmed","selected");
+  clone.querySelectorAll(".dimmed,.highlighted,.selected").forEach(el => {
+    el.classList.remove("dimmed","highlighted","selected");
   });
 
-  const serialized=new XMLSerializer().serializeToString(clone);
+  const style = document.createElementNS(svgNS,"style");
+  style.textContent = `
+    .node rect { stroke-width:1.5; }
+    .node text { font-family:Arial,sans-serif; }
+    .node .number {font-size:10px;fill:#718096;font-weight:bold;}
+    .node .name {font-size:12px;fill:#263747;font-weight:bold;}
+    .node.main .name {fill:white;}
+    .node.main .number {fill:#c6d9e9;}
+    .node.main rect {fill:#173b5e;stroke:#173b5e;}
+    .node.subclaim rect {fill:#e6f1fa;stroke:#78a9cf;}
+    .node.premise rect {fill:#f0f6fb;stroke:#a9c5dc;}
+    .node.evidence rect {fill:#e8f5ef;stroke:#78b99e;}
+    .node.warrant rect {fill:#f1ecf8;stroke:#b6a1d1;}
+    .node.counter rect {fill:#fff0ef;stroke:#e18b87;}
+    .node.rebuttal rect {fill:#fff6f3;stroke:#d98b79;}
+    .connector {fill:none;stroke-width:2.5;}
+    .connector.support {stroke:#369875;}
+    .connector.opposition {stroke:#d94b4b;}
+  `;
+  clone.insertBefore(style,clone.firstChild);
 
-  const blob=new Blob(
-    [serialized],
-    {type:"image/svg+xml;charset=utf-8"}
-  );
+  const svgData = new XMLSerializer().serializeToString(clone);
+  const blob = new Blob([svgData],{type:"image/svg+xml;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
 
-  const url=URL.createObjectURL(blob);
-  const img=new Image();
-
-  img.onload=()=>{
-
-    const canvas=document.createElement("canvas");
-    canvas.width=3200;
-    canvas.height=1620;
-
-    const ctx=canvas.getContext("2d");
-
-    ctx.fillStyle="#ffffff";
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1800;
+    canvas.height = 850;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fbfcfe";
     ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(img,0,0,3200,1620);
+    ctx.drawImage(img,0,0);
+    URL.revokeObjectURL(url);
 
-    const png=canvas.toDataURL("image/png");
-
-    const link=document.createElement("a");
-    link.href=png;
-    link.download="argument-map.png";
+    const link = document.createElement("a");
+    link.download = "argument-map.png";
+    link.href = canvas.toDataURL("image/png");
     link.click();
-
-    URL.revokeObjectURL(url);
   };
 
-  img.onerror=()=>{
-    alert("PNG export failed. Please try again.");
+  img.onerror = () => {
     URL.revokeObjectURL(url);
+    alert("The image could not be exported in this browser.");
   };
 
-  img.src=url;
+  img.src = url;
 }
-
-
-/* =================================
-   10. KEYBOARD SHORTCUTS
-================================= */
-
-document.addEventListener("keydown",e=>{
-
-  if(e.target.matches("input,textarea")) return;
-
-  if(e.key==="Escape") {
-    if(document.body.classList.contains("presentation")) {
-      stopPresentation();
-    } else {
-      closePanel();
-    }
-  }
-
-  if(e.key==="+" || e.key==="=") zoom(.1);
-  if(e.key==="-") zoom(-.1);
-
-  if(document.body.classList.contains("presentation")) {
-    if(e.key==="ArrowRight") nextStep();
-    if(e.key==="ArrowLeft") previousStep();
-  }
-});
-
-
-/* INITIALIZE */
-
-window.addEventListener("load",()=>{
-  fitMap();
-});
-
 </script>
 
 </body>
