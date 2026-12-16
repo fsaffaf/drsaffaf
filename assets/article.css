@@ -1,0 +1,519 @@
+
+/* =========================================
+   AA 5221 — EDITORIAL INSTRUCTIONAL DESIGN
+========================================= */
+
+:root {
+    --blue: #174a73;
+    --bright-blue: #0e68b3;
+    --navy: #142b40;
+
+    --background: #f4f7fa;
+    --white: #ffffff;
+
+    --text: #344454;
+    --muted: #718096;
+
+    --line: #e3e9ef;
+    --pale-blue: #eaf2f8;
+
+    --shadow: 0 3px 14px rgba(20,43,64,.045);
+}
+
+
+/* =========================================
+   01. BASE
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    font-family: 'DM Sans', system-ui, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 55px 30px 80px;
+}
+
+
+/* =========================================
+   02. PAGE TITLE
+========================================= */
+
+h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+
+    text-align: left;
+
+    color: var(--navy);
+
+    font-size: clamp(34px, 4vw, 46px);
+    font-weight: 500;
+
+    line-height: 1.2;
+    letter-spacing: -.5px;
+
+    max-width: 850px;
+
+    margin: 0 0 28px;
+}
+
+.subtitle {
+    text-align: left;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 35px;
+}
+
+
+/* =========================================
+   03. LEARNING OBJECTIVES
+========================================= */
+
+.learning-objectives {
+    background: var(--pale-blue);
+
+    border-left: 4px solid var(--bright-blue);
+
+    padding: 24px 30px;
+
+    border-radius: 3px;
+
+    margin: 30px 0 35px;
+
+    box-shadow: none;
+}
+
+.learning-objectives strong {
+    display: block;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    color: var(--blue);
+
+    margin-bottom: 12px;
+}
+
+.learning-objectives ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.learning-objectives li {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 6px;
+}
+
+
+/* =========================================
+   04. INSTRUCTIONAL SECTIONS
+========================================= */
+
+.card {
+    background: var(--white);
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    padding: 32px 36px;
+
+    margin-bottom: 24px;
+
+    box-shadow: var(--shadow);
+
+    animation: fadeUp .45s ease both;
+
+    transition: border-color .2s ease;
+}
+
+/* No movement on hover while reading */
+
+.card:hover {
+    border-color: #cbd9e5;
+    transform: none;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   05. SECTION HEADINGS
+========================================= */
+
+h2 {
+    position: relative;
+
+    display: block;
+
+    font-family: 'DM Sans', sans-serif;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: var(--blue);
+
+    margin: 0 0 23px;
+    padding-bottom: 13px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+h3 {
+    font-family: 'DM Sans', sans-serif;
+
+    color: var(--bright-blue);
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    margin: 30px 0 12px;
+}
+
+h4 {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+
+    margin: 24px 0 10px;
+}
+
+
+/* =========================================
+   06. BODY TEXT
+========================================= */
+
+p {
+    font-size: 15px;
+    line-height: 1.95;
+
+    color: var(--text);
+
+    margin: 0 0 20px;
+}
+
+strong {
+    color: var(--navy);
+    font-weight: 700;
+}
+
+.blue-heading {
+    color: var(--bright-blue);
+}
+
+
+/* =========================================
+   07. HIGHLIGHTED PRINCIPLES
+========================================= */
+
+.highlight {
+    background: #f4f7fa;
+
+    border-left: 3px solid var(--bright-blue);
+
+    padding: 19px 23px;
+
+    margin: 25px 0;
+
+    border-radius: 0;
+
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.highlight strong {
+    color: var(--blue);
+}
+
+
+/* =========================================
+   08. LISTS
+========================================= */
+
+ul,
+ol {
+    padding-left: 25px;
+    margin: 15px 0 25px;
+}
+
+li {
+    font-size: 15px;
+    line-height: 1.85;
+
+    color: var(--text);
+
+    padding-left: 4px;
+    margin-bottom: 9px;
+}
+
+li::marker {
+    color: var(--bright-blue);
+}
+
+
+/* =========================================
+   09. TABLES
+========================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 25px 0 30px;
+
+    background: white;
+
+    border: 1px solid var(--line);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+th {
+    background: var(--blue);
+
+    color: white;
+
+    text-align: left;
+
+    padding: 15px 16px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+td {
+    padding: 15px 16px;
+
+    border-bottom: 1px solid var(--line);
+
+    vertical-align: top;
+    color: var(--text);
+}
+
+tr:nth-child(even) {
+    background: #f7f9fb;
+}
+
+tr:hover {
+    background: #edf4f9;
+}
+
+td strong {
+    color: var(--navy);
+}
+
+
+/* =========================================
+   10. BUTTONS
+========================================= */
+
+.button {
+    display: inline-block;
+
+    background: var(--blue);
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: 700;
+    font-size: 11px;
+
+    letter-spacing: .5px;
+
+    padding: 13px 24px;
+
+    border-radius: 2px;
+
+    box-shadow: none;
+
+    transition: background .2s ease;
+}
+
+.button:hover {
+    background: var(--bright-blue);
+    transform: none;
+}
+
+
+/* =========================================
+   11. SCATTERPLOTS & FIGURES
+========================================= */
+
+.scatterplot {
+    text-align: center;
+    margin: 32px 0;
+}
+
+.scatterplot img {
+    max-width: 100%;
+    height: auto;
+
+    display: block;
+    margin: 0 auto;
+
+    border-radius: 3px;
+}
+
+.scatterplot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.scatterplot-grid .scatterplot {
+    margin: 0;
+}
+
+
+/* =========================================
+   12. OUTLIER EXAMPLES
+========================================= */
+
+.outlier-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.outlier-example {
+    text-align: center;
+}
+
+.outlier-example h3 {
+    margin-top: 0;
+}
+
+.outlier-example img {
+    width: 100%;
+    height: auto;
+
+    display: block;
+    margin: 20px auto 0;
+
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   13. DIVIDERS
+========================================= */
+
+hr {
+    border: none;
+
+    height: 1px;
+
+    background: var(--line);
+
+    margin: 35px 0;
+}
+
+
+/* =========================================
+   14. ANIMATION
+========================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   15. MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .container {
+        padding: 35px 18px 55px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 24px 20px;
+    }
+
+    .learning-objectives {
+        padding: 20px;
+    }
+
+    .scatterplot-grid,
+    .outlier-grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
