@@ -1,325 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AA 5221 Applied Analytics & Research Methods I</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Access | Dr. Falak Saffaf</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  background: transparent;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+:root{
+  --blue:#174a73;--bright-blue:#0e68b3;--navy:#142b40;
+  --light:#f4f7fa;--text:#273746;--muted:#718096;--line:#e3e9ef;
 }
-
-#starfield {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+.navbar{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:42px;height:42px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700;letter-spacing:-1px}
+.brand-name{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--navy)}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
+.nav-note{font-size:10px;font-weight:700;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase}
+main{flex:1}
+.hero{min-height:420px;display:grid;grid-template-columns:1.05fr .95fr;background:var(--light)}
+.hero-content{padding:75px 9% 75px 13%;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.3px;color:var(--bright-blue);font-weight:700;margin-bottom:20px}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+.hero h1{font-size:clamp(42px,5vw,64px);line-height:1.12;color:var(--navy);max-width:570px}
+.hero h1 span{color:var(--bright-blue)}
+.hero-description{font-size:14px;color:#647587;max-width:440px;margin-top:22px;line-height:1.9}
+.hero-image{min-height:420px;position:relative;background:linear-gradient(90deg,rgba(20,43,64,.08),rgba(20,43,64,.02)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85') center/cover}
+.image-caption{position:absolute;bottom:28px;right:28px;background:rgba(255,255,255,.94);padding:13px 17px;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue)}
+.courses{padding:65px 9% 85px;max-width:1320px;margin:0 auto;width:100%}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+.section-heading h2{font-size:36px;color:var(--navy);line-height:1.2}
+.section-heading p{font-size:12px;color:var(--muted);max-width:340px;line-height:1.8}
+.course-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course-card{position:relative;background:#fff;border:1px solid var(--line);padding:34px 34px 30px;min-height:270px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.course-card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(24,54,80,.1);border-color:#c6d6e3}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.card-number{font-family:'Playfair Display',serif;font-size:34px;color:#aabac8;line-height:1}
+.card-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--bright-blue);background:#eef5fa;padding:7px 10px}
+.course-card h3{font-size:22px;color:var(--navy);margin-bottom:7px}
+.course-title{font-size:13px;font-weight:600;color:#526779;margin-bottom:12px}
+.course-description{font-size:12px;color:var(--muted);line-height:1.8;max-width:440px}
+.card-link{margin-top:auto;padding-top:25px;color:var(--bright-blue);font-size:11px;font-weight:700;letter-spacing:.5px}
+.card-link span{display:inline-block;transition:transform .2s}
+.course-card:hover .card-link span{transform:translateX(5px)}
+.footer{background:#10283d;color:#fff;padding:27px 9%;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.footer p{font-size:10px;color:#aabac8}
+.footer .university{font-size:10px;color:#d5e0e9;letter-spacing:.5px}
+@media(max-width:760px){
+ .navbar{padding:0 6%}.hero{grid-template-columns:1fr}.hero-content{padding:65px 8%}.hero-image{min-height:260px}
+ .courses{padding:55px 7% 65px}.section-heading{align-items:start;flex-direction:column}.section-heading h2{font-size:32px}
+ .course-grid{grid-template-columns:1fr}.course-card{min-height:245px}
+ .footer{padding:25px 7%;flex-direction:column;align-items:start}
 }
-
-/* NAV */
-.glass-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 1000;
-  background: rgba(10, 15, 25, 0.6);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255,255,255,0.12);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
-    0 8px 30px rgba(0,0,0,0.35);
-}
-
-.nav-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.7rem 1.5rem;
-  display: flex;
-}
-
-.nav-item {
-  flex: 1;
-  position: relative;
-  
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
-
-
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.75);
-
-  padding: 0.6rem 0;
-  cursor: pointer;
-
-}
-
-/* Divider */
-.nav-item:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 25%;
-  height: 50%;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.15), transparent);
-}
-
-/* Glow */
-.nav-item::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 10px;
-  background: radial-gradient(circle, rgba(125,211,252,0.18), transparent 70%);
-  opacity: 0;
-  transform: scale(0.85);
-  transition: 0.25s;
-}
-
-.nav-item:hover::before {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.nav-item:hover {
-  color: white;
-}
-
-/* Label */
-.nav-label {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-
-/* Underline */
-.nav-label::after {
-  content: "";
-  position: absolute;
-  bottom: -6px;
-  left: 50%;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #7dd3fc, transparent);
-  transform: translateX(-50%);
-  transition: 0.25s;
-  opacity: 0;
-}
-
-.nav-item:hover .nav-label::after {
-  width: 60%;
-  opacity: 1;
-}
-
-
-.nav-label span {
-  line-height: 1.1;
-}
-
-
-/* Dropdown */
-.dropdown-panel {
-  position: absolute;
-  top: 100%;
-  min-width: 220px;
-  background: rgba(15,15,30,0.95);
-  border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 0px;
-  display: none;
-}
-
-.dropdown:hover .dropdown-panel {
-  display: block;
-}
-
-.dropdown-panel a {
-  display: block;
-  padding: 0.7rem 1rem;
-  font-size: 0.7rem;
-  text-decoration: none;
-  color: rgba(255,255,255,0.85);
-}
-
-.dropdown-panel a:hover {
-  background: rgba(255,255,255,0.08);
-  color: white;
-}
-
-/* Content */
-.home-container {
-  position: relative;
-  z-index: 1;
-
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
-  color: white;
-  padding: 0 1.5rem;
-}
-
-/* Optional soft background halo behind title */
-.home-container::before {
-  content: "";
-  position: absolute;
-  width: min(520px, 80vw);
-  height: min(520px, 80vw);
-  border-radius: 50%;
-
-  background:
-    radial-gradient(circle,
-      rgba(125, 211, 252, 0.14) 0%,
-      rgba(59, 130, 246, 0.07) 35%,
-      transparent 70%
-    );
-
-  filter: blur(18px);
-  z-index: -1;
-}
-
-.home-container h1 {
-  margin: 0;
-
-  font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: clamp(3.25rem, 8vw, 6.5rem);
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  line-height: 1;
-
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    #dbeafe 48%,
-    #93c5fd 100%
-  );
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-
-  text-shadow:
-    0 1px 12px rgba(255, 255, 255, 0.12);
-}
-
-.home-container p {
-  margin-top: 1.15rem;
-
-  font-family: "Avenir Next", "Inter", "Segoe UI", system-ui, sans-serif;
-  font-size: clamp(0.95rem, 1.8vw, 1.25rem);
-  font-weight: 300;
-  letter-spacing: 0.09em;
-
-  color: rgba(226, 232, 240, 0.82);
-}
-
-.site-footer {
-  position: fixed;
-  bottom: 1rem;
-  left: 0;
-  width: 100%;
-  z-index: 2;
-
-  text-align: center;
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: rgba(226, 232, 240, 0.6);
-}
-
-  /* Remove hyperlink underline from navigation */
-.nav-item,
-.nav-item:visited,
-.nav-item:hover,
-.nav-item:active {
-  text-decoration: none;
-}  
 </style>
 </head>
-
 <body>
-
-<canvas id="starfield"></canvas>
-
-<nav class="glass-nav">
-  <div class="nav-inner">
-
-<div class="nav-item dropdown">
-  <div class="nav-label">
-    <span>AA 5221<br>Materials</span>
-  </div>
-  <div class="dropdown-panel">
-    <a href="AA5221/article_defining_science.html">Defining Science</a>
-    <a href="AA5221/article_research_designs.html">Research Designs</a>
-    <a href="AA5221/article_data_types.html">Types of Data</a>
-    <a href="AA5221/article_data_cleaning.html">Data Cleaning</a>
-    <a href="AA5221/article_descriptive_statistics.html">Descriptive Statistics</a>
-    <a href="AA5221/article_inferential_tests.html">Inferential Statistics</a>
-    <a href="AA5221/tools.html">Interactive Tools</a>
-  </div>
-</div>
-    
-<div class="nav-item dropdown">
-  <div class="nav-label">
-    <span>ORLD 5050<br>Materials</span>
-  </div>
-  <div class="dropdown-panel">
-    <a href="ORLD5050/article_EEBDM.html">EEBDM</a>
-    <a href="ORLD5050/article_counterarguments.html">Counterarguments</a>
-    <a href="ORLD5050/article_ethics_evidence.html">Ethics & Evidence</a>
-    <a href="ORLD5050/article_main_claim.html">Main Claim</a>
-    <a href="ORLD5050/article_premises.html">Premises</a>
-    <a href="ORLD5050/article_purpose.html">Argument Maps Purpose</a>
-    <a href="ORLD5050/argument_map.html">Argument Map Tool</a>
-        <a href="ORLD5050/article_subclaims.htmll">Subclaims</a>
-  </div>
-</div>
-    
-    <!-- AI Tutor -->
-    <a href="https://m365.cloud.microsoft/chat/?titleId=T_32948e9e-3e4e-07ef-1067-eb85a5badf73&source=embedded-builder" class="nav-item">
-      <div class="nav-label">
-        <span>🤖 <br>AI Tutor</span>
-      </div>
-    </a>
-
-
-  </div>
+<nav class="navbar">
+  <a href="#" class="brand" aria-label="Course access home">
+    <div class="brand-mark">FS</div>
+    <div><div class="brand-name">FALAK SAFFAF</div><div class="brand-sub">Saint Louis University</div></div>
+  </a>
+  <div class="nav-note">Student course access</div>
 </nav>
 
-<div class="home-container">
-<h1>DR. SAFFAF</h1>
-<p>Website for Falak Saffaf, PhD</p>
-</div>
-  
-<!-- ✅ Correct script -->
-<script src="assets/stars.js"></script>
+<main>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">SAINT LOUIS UNIVERSITY · SCHOOL FOR PROFESSIONAL STUDIES</div>
+      <h1>Welcome. <span>Choose your course.</span></h1>
+      <p class="hero-description">
+        Select your course below to access its instructional materials, learning activities, and resources.
+      </p>
+    </div>
+    <div class="hero-image">
+      <div class="image-caption">LEARNING · INQUIRY · DECISION-MAKING</div>
+    </div>
+  </header>
 
+  <section class="courses" aria-labelledby="courses-heading">
+    <div class="section-heading">
+      <div><div class="eyebrow">COURSE DIRECTORY</div><h2 id="courses-heading">Where would you like to go?</h2></div>
+      <p>Choose the course you are enrolled in to continue to its course website.</p>
+    </div>
 
-<div id="footer-placeholder"></div>
+    <div class="course-grid">
+      <a class="course-card" href="https://fsaffaf.github.io/AA5221/">
+        <div class="card-top"><div class="card-number">01</div><div class="card-tag">APPLIED ANALYTICS</div></div>
+        <h3>AA 5221</h3>
+        <div class="course-title">Applied Analytics &amp; Research Methods I</div>
+        <p class="course-description">Explore scientific research, statistical reasoning, and foundational methods for analyzing and interpreting data.</p>
+        <div class="card-link">ENTER AA 5221 <span>→</span></div>
+      </a>
 
-<script>
-  fetch("assets/footer.html")
-    .then(res => res.text())
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    });
-</script>
-  
+      <a class="course-card" href="https://fsaffaf.github.io/ORLD5050/">
+        <div class="card-top"><div class="card-number">02</div><div class="card-tag">EVIDENCE-BASED DECISION-MAKING</div></div>
+        <h3>ORLD 5050</h3>
+        <div class="course-title">Ethical, Evidence-Based Decision Making</div>
+        <p class="course-description">Explore argumentation, evaluate evidence, consider ethical perspectives, and develop well-supported organizational decisions.</p>
+        <div class="card-link">ENTER ORLD 5050 <span>→</span></div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Dr. Falak Saffaf · Assistant Professor</p>
+  <div class="university">SAINT LOUIS UNIVERSITY · SCHOOL FOR PROFESSIONAL STUDIES</div>
+</footer>
 </body>
 </html>
