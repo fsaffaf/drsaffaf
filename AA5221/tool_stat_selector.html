@@ -1,1277 +1,1419 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Inferential Test Selector</title>
+<title>Descriptive Statistics Visualizer</title>
 
 <style>
 
 /* =========================================
    GENERAL
-   ========================================= */
+========================================= */
 
 html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #f4f6f9;
-  color: #222222;
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222222;
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-}
-
-body::before,
-body::after {
-  content: none;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
 
 /* =========================================
    MAIN LAYOUT
-   ========================================= */
+========================================= */
 
 .measurement-wrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem;
 }
 
 .glass {
-  width: 100%;
-  max-width: 1000px;
-  padding: 2.5rem;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-}
-
-.glass h2 {
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #0e68b3;
-}
-
-.glass > p {
-  margin: 0 0 2rem;
-  text-align: center;
-  color: #444444;
-  font-size: 1.05rem;
-  line-height: 1.8;
+    width: 100%;
+    max-width: 1100px;
+    padding: 2.5rem;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 }
 
 
 /* =========================================
-   QUESTION ROWS
-   ========================================= */
+   HEADER
+========================================= */
 
-.question-row {
-  margin-bottom: 1.5rem;
-  animation: fadeIn 0.3s ease;
+.glass h1 {
+    margin: 0 0 0.75rem;
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: #0e68b3;
 }
 
-.question-row.hidden {
-  display: none;
-}
-
-.question-title {
-  margin-bottom: 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: #0e68b3;
-  line-height: 1.5;
-}
-
-.question-number {
-  color: #0e68b3;
-  margin-right: 0.4rem;
+.subtitle {
+    margin: 0 auto 2rem;
+    max-width: 800px;
+    text-align: center;
+    color: #444444;
+    font-size: 1.05rem;
+    line-height: 1.8;
 }
 
 
 /* =========================================
-   OPTIONS
-   ========================================= */
+   SECTION HEADINGS
+========================================= */
 
-.feature-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+.section-heading {
+    margin: 2rem 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }
 
-/* Question 1: three options side-by-side */
-
-#question1 .feature-list {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.section-heading h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 650;
+    color: #0e68b3;
 }
 
-.feature-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  min-width: 0;
-  padding: 1rem 1.15rem;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  color: #222222;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.feature-option:hover {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-  transform: translateY(-1px);
-}
-
-/* Highlight selected options */
-
-.feature-option:has(input:checked) {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-}
-
-.feature-option input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-top: 0.2rem;
-  flex-shrink: 0;
-  accent-color: #0e68b3;
-  cursor: pointer;
-}
-
-.feature-option input:focus-visible {
-  outline: 2px solid #0e68b3;
-  outline-offset: 3px;
-}
-
-.feature-title {
-  font-weight: 600;
-  color: #0e68b3;
-  line-height: 1.5;
-}
-
-.feature-subtitle {
-  display: block;
-  font-size: 0.85rem;
-  color: #555555;
-  margin-top: 0.25rem;
-  line-height: 1.6;
+.section-label {
+    font-size: 0.75rem;
+    color: #555555;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 
 /* =========================================
-   RESULT PANEL
-   ========================================= */
+   INTRODUCTION
+========================================= */
 
-.result-panel {
-  display: none;
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid #b9d8ef;
-  background: #f0f7fc;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  animation: fadeIn 0.3s ease;
+.intro {
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 2rem;
+    background: #f0f7fc;
+    border: 1px solid #b9d8ef;
+    border-radius: 12px;
 }
 
-.result-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #555555;
-  margin-bottom: 0.4rem;
-  line-height: 1.5;
+.intro strong {
+    display: block;
+    color: #0e68b3;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
 }
 
-.result-title {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 650;
-  color: #0e68b3;
-  line-height: 1.3;
-}
-
-.result-description {
-  margin-top: 0.75rem;
-  color: #333333;
-  line-height: 1.8;
+.intro p {
+    margin: 0;
+    color: #444444;
+    font-size: 0.9rem;
+    line-height: 1.8;
 }
 
 
 /* =========================================
-   RESET BUTTON
-   ========================================= */
+   DATASET PANEL
+========================================= */
 
-.reset-button {
-  display: none;
-  width: 100%;
-  margin-top: 1rem;
-  border: 1px solid #0e68b3;
-  border-radius: 999px;
-  padding: 0.9rem 1.25rem;
-  background: #0e68b3;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+.dataset-panel {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
 }
 
-.reset-button:hover {
-  background: #2b6cb0;
-  border-color: #2b6cb0;
-  transform: translateY(-1px);
+.dataset-description {
+    margin: 0 0 1rem;
+    color: #555555;
+    font-size: 0.9rem;
+    line-height: 1.7;
 }
 
-.reset-button:focus-visible {
-  outline: 3px solid rgba(14, 104, 179, 0.3);
-  outline-offset: 3px;
+textarea {
+    width: 100%;
+    min-height: 85px;
+    padding: 1rem;
+    resize: vertical;
+    border: 1px solid #d9e2ec;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #222222;
+    background: #ffffff;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #0e68b3;
+    box-shadow: 0 0 0 3px rgba(14, 104, 179, 0.1);
 }
 
 
 /* =========================================
-   ANIMATION
-   ========================================= */
+   BUTTONS
+========================================= */
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+button {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.primary-btn {
+    background: #0e68b3;
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background: #174a73;
+}
+
+.secondary-btn {
+    background: #f0f7fc;
+    color: #0e68b3;
+    border-color: #d9e2ec;
+}
+
+.secondary-btn:hover {
+    background: #e2eff8;
+    border-color: #0e68b3;
+}
+
+button:focus-visible {
+    outline: 3px solid rgba(14, 104, 179, 0.3);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   DATASET INFORMATION
+========================================= */
+
+.dataset-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.dataset-chip {
+    padding: 0.6rem 0.85rem;
+    background: #f4f6f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #444444;
+}
+
+.dataset-chip strong {
+    color: #0e68b3;
+}
+
+.error {
+    display: none;
+    margin-top: 0.75rem;
+    color: #b42318;
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   VISUALIZATION
+========================================= */
+
+.visual-panel {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+}
+
+.chart-description {
+    margin: 0 0 1.25rem;
+    color: #555555;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.chart-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.chart-container svg {
+    width: 100%;
+    min-width: 550px;
+    height: auto;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: #555555;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #0e68b3;
+}
+
+.legend-line {
+    width: 20px;
+    height: 3px;
+    background: #e67e22;
+}
+
+.legend-line.median {
+    background: #229b83;
+}
+
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.stat-card {
+    padding: 1.4rem;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.stat-card:hover {
+    border-color: #0e68b3;
+}
+
+.stat-number {
+    color: #0e68b3;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.stat-card h3 {
+    margin: 0.65rem 0 0.4rem;
+    color: #0e68b3;
+    font-size: 1.15rem;
+    font-weight: 650;
+}
+
+.stat-value {
+    margin: 0.75rem 0;
+    color: #174a73;
+    font-size: 2rem;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+.stat-purpose {
+    margin-bottom: 0.5rem;
+    color: #222222;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.stat-explanation {
+    margin: 0;
+    color: #555555;
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+.formula {
+    display: inline-block;
+    margin-top: 0.9rem;
+    padding: 0.5rem 0.7rem;
+    background: #f0f7fc;
+    border-radius: 6px;
+    color: #0e68b3;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   STANDARD DEVIATION CONTROL
+========================================= */
+
+.sd-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    color: #444444;
+}
+
+.sd-control select {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #0e68b3;
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   INTERPRETATION
+========================================= */
+
+.interpretation {
+    padding: 1.5rem;
+    background: #f0f7fc;
+    border: 1px solid #b9d8ef;
+    border-radius: 12px;
+}
+
+.interpretation h3 {
+    margin: 0 0 0.75rem;
+    color: #0e68b3;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.interpretation p {
+    margin: 0;
+    color: #333333;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   COMPARISON TABLE
+========================================= */
+
+.comparison {
+    padding: 1.5rem;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+}
+
+.comparison h3 {
+    margin: 0 0 1rem;
+    color: #0e68b3;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.comparison-table th {
+    padding: 0.9rem;
+    text-align: left;
+    background: #f0f7fc;
+    color: #0e68b3;
+    font-size: 0.8rem;
+    font-weight: 650;
+}
+
+.comparison-table td {
+    padding: 0.9rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #444444;
+    line-height: 1.6;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table td:first-child {
+    color: #0e68b3;
+    font-weight: 650;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #777777;
 }
 
 
 /* =========================================
    TABLET AND MOBILE
-   ========================================= */
+========================================= */
 
-@media (max-width: 700px) {
-  .measurement-wrapper {
-    padding: 1rem;
-  }
+@media (max-width: 750px) {
 
-  .glass {
-    padding: 1.5rem;
-  }
+    .measurement-wrapper {
+        padding: 1rem;
+    }
 
-  .feature-list,
-  #question1 .feature-list {
-    grid-template-columns: 1fr;
-  }
+    .glass {
+        padding: 1.5rem;
+    }
 
-  .result-panel {
-    padding: 1.25rem;
-  }
+    .statistics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
 }
 
-@media (max-width: 420px) {
-  .measurement-wrapper {
-    padding: 0.75rem;
-  }
+@media (max-width: 500px) {
 
-  .glass {
-    padding: 1.25rem;
-  }
+    .measurement-wrapper {
+        padding: 0.75rem;
+    }
 
-  .feature-option {
-    padding: 1rem;
-  }
+    .glass {
+        padding: 1.25rem;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dataset-panel,
+    .visual-panel,
+    .comparison,
+    .interpretation {
+        padding: 1.1rem;
+    }
+
+    .button-row button {
+        width: 100%;
+    }
+
+    .comparison {
+        overflow-x: auto;
+    }
+
+    .comparison-table {
+        min-width: 540px;
+    }
+
 }
 
 </style>
-
 </head>
-
 
 <body>
 
 <div class="measurement-wrapper">
 
-  <div class="glass">
+<div class="glass">
 
-    <h2>Inferential Test Selector</h2>
+    <!-- HEADER -->
 
-    <p>
-      Answer each question to identify the most appropriate inferential statistical test.
+    <h1>Descriptive Statistics Visualizer</h1>
+
+    <p class="subtitle">
+        Explore how different descriptive statistics summarize
+        a dataset. Change the observations to see how measures
+        of central tendency and variability respond.
     </p>
 
 
-    <!-- ========================================= -->
-    <!-- QUESTION 1 -->
-    <!-- ========================================= -->
+    <!-- INTRODUCTION -->
 
-    <div class="question-row" id="question1">
+    <div class="intro">
 
-      <div class="question-title">
+        <strong>Understanding Descriptive Statistics</strong>
 
-        <span class="question-number">1.</span>
-
-        What level of measurement is the data?
-
-      </div>
-
-
-      <div class="feature-list">
-
-
-        <!-- CATEGORICAL ONLY -->
-
-        <label class="feature-option">
-
-          <input
-            type="radio"
-            name="measurement"
-            id="categorical"
-            onchange="selectMeasurement('categorical')"
-          >
-
-          <span>
-
-            <span class="feature-title">
-              Categorical only
-            </span>
-
-            <span class="feature-subtitle">
-              Example 1: Is there an association between type of drink
-              purchased (coffee or tea) and season (winter or summer)?
-              <br><br>
-              Example 2: Were the distributions of book genres
-              (true crime, romance, non-fiction, other) the same
-              as last year?
-            </span>
-
-          </span>
-
-        </label>
-
-
-        <!-- CATEGORICAL + CONTINUOUS -->
-
-        <label class="feature-option">
-
-          <input
-            type="radio"
-            name="measurement"
-            id="catCont"
-            onchange="selectMeasurement('cat_cont')"
-          >
-
-          <span>
-
-            <span class="feature-title">
-              Categorical + Continuous
-            </span>
-
-            <span class="feature-subtitle">
-              Example: Is there a difference in weight (kilograms)
-              based on type of diet (Diet A vs Diet B)?
-            </span>
-
-          </span>
-
-        </label>
-
-
-        <!-- CONTINUOUS ONLY -->
-
-        <label class="feature-option">
-
-          <input
-            type="radio"
-            name="measurement"
-            id="continuous"
-            onchange="selectMeasurement('continuous')"
-          >
-
-          <span>
-
-            <span class="feature-title">
-              Continuous only
-            </span>
-
-            <span class="feature-subtitle">
-              Example: Is there a relationship between phone use
-              (hours) and sleep (hours)?
-            </span>
-
-          </span>
-
-        </label>
-
-
-      </div>
+        <p>
+            Some descriptive statistics identify a typical or central
+            value, while others describe how much observations differ
+            from one another. Explore the same dataset using five
+            different statistical measures.
+        </p>
 
     </div>
 
 
-    <!-- ========================================= -->
-    <!-- QUESTION 2 -->
-    <!-- ========================================= -->
+    <!-- DATASET -->
 
-    <div
-      class="question-row hidden"
-      id="question2"
-    >
+    <div class="section-heading">
 
-      <div class="question-title">
+        <h2>01. Explore a Dataset</h2>
 
-        <span class="question-number">2.</span>
-
-        <span id="question2Text">
-          Question 2
-        </span>
-
-      </div>
-
-
-      <div
-        class="feature-list"
-        id="question2Options"
-      >
-      </div>
+        <span class="section-label">Interactive Dataset</span>
 
     </div>
 
 
-    <!-- ========================================= -->
-    <!-- QUESTION 3 -->
-    <!-- ========================================= -->
+    <section class="dataset-panel">
 
-    <div
-      class="question-row hidden"
-      id="question3"
-    >
+        <p class="dataset-description">
+            Enter numerical observations separated by commas,
+            or select one of the example datasets below.
+        </p>
 
-      <div class="question-title">
+        <textarea id="dataset">4, 5, 5, 6, 6, 6, 7, 8, 9, 20</textarea>
 
-        <span class="question-number">3.</span>
+        <div class="button-row">
 
-        Is the research between or within subjects?
+            <button class="primary-btn" onclick="calculate()">
+                Update Statistics
+            </button>
 
-      </div>
+            <button class="secondary-btn" onclick="loadExample('normal')">
+                Balanced Data
+            </button>
 
+            <button class="secondary-btn" onclick="loadExample('outlier')">
+                Data with an Outlier
+            </button>
 
-      <div class="feature-list">
+            <button class="secondary-btn" onclick="loadExample('spread')">
+                Greater Variability
+            </button>
 
+            <button class="secondary-btn" onclick="addOutlier()">
+                + Add an Extreme Value
+            </button>
 
-        <!-- BETWEEN -->
+        </div>
 
-        <label class="feature-option">
+        <div class="error" id="error">
+            Please enter at least two valid numerical observations.
+        </div>
 
-          <input
-            type="radio"
-            name="design"
-            onchange="selectDesign('between')"
-          >
+        <div class="dataset-info">
 
-          <span>
+            <div class="dataset-chip">
+                Observations (n): <strong id="count">10</strong>
+            </div>
 
-            <span class="feature-title">
-              Between subjects
-            </span>
+            <div class="dataset-chip">
+                Lowest value: <strong id="minimum">4</strong>
+            </div>
 
-            <span class="feature-subtitle">
-              Different participants are in each group.
-              <br><br>
-              Example: Compare stress scores between a
-              treatment group and a control group.
-            </span>
+            <div class="dataset-chip">
+                Highest value: <strong id="maximum">20</strong>
+            </div>
 
-          </span>
+        </div>
 
-        </label>
-
-
-        <!-- WITHIN -->
-
-        <label class="feature-option">
-
-          <input
-            type="radio"
-            name="design"
-            onchange="selectDesign('within')"
-          >
-
-          <span>
-
-            <span class="feature-title">
-              Within subjects
-            </span>
-
-            <span class="feature-subtitle">
-              The same participants are measured in multiple
-              conditions or at multiple time points.
-              <br><br>
-              Example: Compare stress scores before and after
-              an intervention.
-            </span>
-
-          </span>
-
-        </label>
+    </section>
 
 
-      </div>
+    <!-- VISUALIZATION -->
+
+    <div class="section-heading">
+
+        <h2>02. Visualize the Distribution</h2>
+
+        <span class="section-label">Dot Plot</span>
 
     </div>
 
 
-    <!-- ========================================= -->
-    <!-- RESULT -->
-    <!-- ========================================= -->
+    <section class="visual-panel">
 
-    <div
-      id="resultPanel"
-      class="result-panel"
-    >
+        <p class="chart-description">
+            Each dot represents one observation. The vertical
+            lines identify the mean and median.
+        </p>
 
-      <div class="result-label">
-        Inferential Test
-      </div>
+        <div class="chart-container">
+
+            <svg id="dotPlot"
+                 viewBox="0 0 900 270"
+                 role="img"
+                 aria-label="Dot plot of the dataset">
+            </svg>
+
+        </div>
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <span class="legend-dot"></span>
+                Individual observations
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-line"></span>
+                Mean
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-line median"></span>
+                Median
+            </div>
+
+        </div>
+
+    </section>
 
 
-      <h3
-        id="result"
-        class="result-title"
-      ></h3>
+    <!-- STATISTICS -->
 
+    <div class="section-heading">
 
-      <div
-        id="resultDescription"
-        class="result-description"
-      ></div>
+        <h2>03. Understand Each Statistic</h2>
+
+        <span class="section-label">Calculated Automatically</span>
 
     </div>
 
 
-    <!-- ========================================= -->
-    <!-- RESET -->
-    <!-- ========================================= -->
-
-    <button
-      id="resetButton"
-      class="reset-button"
-      onclick="resetSelector()"
-    >
-      Start Over
-    </button>
+    <section class="statistics-grid">
 
 
-  </div>
+        <!-- RANGE -->
 
+        <div class="stat-card">
+
+            <div class="stat-number">01 · Variability</div>
+
+            <h3>Range</h3>
+
+            <div class="stat-value" id="range">16</div>
+
+            <div class="stat-purpose">
+                How far apart are the extremes?
+            </div>
+
+            <p class="stat-explanation" id="rangeExplanation">
+                The difference between the highest and lowest
+                observations. It describes the total span of the data.
+            </p>
+
+            <div class="formula">
+                Maximum − Minimum
+            </div>
+
+        </div>
+
+
+        <!-- MEDIAN -->
+
+        <div class="stat-card">
+
+            <div class="stat-number">02 · Central Tendency</div>
+
+            <h3>Median</h3>
+
+            <div class="stat-value" id="median">6</div>
+
+            <div class="stat-purpose">
+                What is the middle value?
+            </div>
+
+            <p class="stat-explanation">
+                The middle observation when the data are arranged
+                from smallest to largest. Half of the observations
+                are at or below it, and half are at or above it.
+            </p>
+
+            <div class="formula">
+                Middle of the ordered data
+            </div>
+
+        </div>
+
+
+        <!-- MEAN -->
+
+        <div class="stat-card">
+
+            <div class="stat-number">03 · Central Tendency</div>
+
+            <h3>Mean</h3>
+
+            <div class="stat-value" id="mean">7.6</div>
+
+            <div class="stat-purpose">
+                What is the average value?
+            </div>
+
+            <p class="stat-explanation">
+                The sum of all observations divided by the number
+                of observations. Every value contributes to the mean.
+            </p>
+
+            <div class="formula">
+                Sum of values ÷ n
+            </div>
+
+        </div>
+
+
+        <!-- MODE -->
+
+        <div class="stat-card">
+
+            <div class="stat-number">04 · Central Tendency</div>
+
+            <h3>Mode</h3>
+
+            <div class="stat-value" id="mode">6</div>
+
+            <div class="stat-purpose">
+                What occurs most frequently?
+            </div>
+
+            <p class="stat-explanation" id="modeExplanation">
+                The observation that appears most frequently.
+                A dataset can have more than one mode or no mode.
+            </p>
+
+            <div class="formula">
+                Most frequent observation
+            </div>
+
+        </div>
+
+
+        <!-- STANDARD DEVIATION -->
+
+        <div class="stat-card">
+
+            <div class="stat-number">05 · Variability</div>
+
+            <h3>Standard Deviation</h3>
+
+            <div class="stat-value" id="sd">4.58</div>
+
+            <div class="stat-purpose">
+                How spread out are the values?
+            </div>
+
+            <p class="stat-explanation" id="sdExplanation">
+                Describes how much observations typically vary
+                around the mean. A larger standard deviation
+                indicates greater variability.
+            </p>
+
+            <div class="sd-control">
+
+                <label for="sdType">Calculate:</label>
+
+                <select id="sdType" onchange="calculate()">
+
+                    <option value="sample">Sample SD</option>
+
+                    <option value="population">Population SD</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERPRETATION -->
+
+    <div class="section-heading">
+
+        <h2>04. Interpret the Results</h2>
+
+    </div>
+
+
+    <section class="interpretation">
+
+        <h3>What does this dataset tell us?</h3>
+
+        <p id="interpretation">
+            The dataset has a mean of 7.6 and a median of 6.
+            The difference between these values suggests that
+            higher observations may be influencing the average.
+        </p>
+
+    </section>
+
+
+    <!-- COMPARISON -->
+
+    <div class="section-heading">
+
+        <h2>05. Which Statistic Answers Which Question?</h2>
+
+    </div>
+
+
+    <section class="comparison">
+
+        <h3>A Quick Reference Guide</h3>
+
+        <table class="comparison-table">
+
+            <thead>
+
+                <tr>
+                    <th>Statistic</th>
+                    <th>Primary Purpose</th>
+                    <th>What to Look For</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Mean</td>
+                    <td>Identify the average.</td>
+                    <td>Overall average of all observations.</td>
+                </tr>
+
+                <tr>
+                    <td>Median</td>
+                    <td>Identify the middle value.</td>
+                    <td>Center of the ordered dataset.</td>
+                </tr>
+
+                <tr>
+                    <td>Mode</td>
+                    <td>Identify the most frequent value.</td>
+                    <td>Value appearing most often.</td>
+                </tr>
+
+                <tr>
+                    <td>Range</td>
+                    <td>Measure the total spread.</td>
+                    <td>Difference between the minimum and maximum.</td>
+                </tr>
+
+                <tr>
+                    <td>Standard Deviation</td>
+                    <td>Measure variability around the mean.</td>
+                    <td>How dispersed observations are around the average.</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+
+    <div class="footer">
+        AA 5221 · Applied Analytics and Research Methods I
+    </div>
+
+</div>
 </div>
 
 
 <script>
 
 /* =========================================
-   TRACK USER SELECTIONS
-   ========================================= */
+   DATASET EXAMPLES
+========================================= */
 
-let state = {
+let currentData = [4, 5, 5, 6, 6, 6, 7, 8, 9, 20];
 
-  measurement: null,
 
-  variableCount: null,
+function loadExample(type) {
 
-  normality: null,
+    const examples = {
 
-  design: null
+        normal: [4, 5, 5, 6, 6, 6, 7, 7, 8, 8],
 
-};
+        outlier: [4, 5, 5, 6, 6, 6, 7, 8, 9, 20],
+
+        spread: [1, 2, 3, 4, 5, 15, 16, 17, 18, 19]
+
+    };
+
+    currentData = [...examples[type]];
+
+    document.getElementById('dataset').value =
+        currentData.join(', ');
+
+    calculate();
+
+}
 
 
 /* =========================================
-   QUESTION 1
-   MEASUREMENT LEVEL
-   ========================================= */
+   ADD EXTREME VALUE
+========================================= */
 
-function selectMeasurement(value) {
+function addOutlier() {
 
-  state.measurement = value;
+    const input = document.getElementById('dataset');
 
-  state.variableCount = null;
+    const values = input.value
+        .split(',')
+        .map(v => v.trim())
+        .filter(v => v !== '')
+        .map(Number);
 
-  state.normality = null;
+    if (values.length < 2 ||
+        values.some(v => !Number.isFinite(v))) {
 
-  state.design = null;
+        document.getElementById('error').style.display = 'block';
+        return;
 
+    }
 
-  /*
-    Hide result.
-  */
+    const extreme = Math.max(...values) +
+        Math.max(10, Math.abs(Math.max(...values) -
+        Math.min(...values)));
 
-  document
-    .getElementById("resultPanel")
-    .style.display = "none";
+    values.push(extreme);
 
-  document
-    .getElementById("resetButton")
-    .style.display = "none";
+    input.value = values.join(', ');
 
+    calculate();
 
-  /*
-    Hide Question 3.
-  */
+}
 
-  document
-    .getElementById("question3")
-    .classList.add("hidden");
 
+/* =========================================
+   HELPER FUNCTIONS
+========================================= */
 
-  /*
-    Show Question 2.
-  */
+function medianOf(values) {
 
-  const question2 =
-    document.getElementById("question2");
+    const middle = Math.floor(values.length / 2);
 
-  const question2Text =
-    document.getElementById("question2Text");
+    if (values.length % 2 === 0) {
 
-  const question2Options =
-    document.getElementById("question2Options");
+        return (values[middle - 1] + values[middle]) / 2;
 
+    }
 
-  question2.classList.remove("hidden");
+    return values[middle];
 
+}
 
-  /* =========================================
-     CATEGORICAL ONLY
-     ========================================= */
 
-  if (value === "categorical") {
+function format(value) {
 
-    question2Text.textContent =
-      "How many categorical variables are there?";
+    if (!Number.isFinite(value)) return '—';
 
+    return Number(value.toFixed(2)).toString();
 
-    question2Options.innerHTML = `
+}
 
-      <!-- ONE VARIABLE -->
 
-      <label class="feature-option">
+function getMode(values) {
 
-        <input
-          type="radio"
-          name="variableCount"
-          onchange="selectVariableCount('one')"
-        >
+    const frequency = {};
 
-        <span>
+    values.forEach(value => {
 
-          <span class="feature-title">
-            One
-          </span>
-
-          <span class="feature-subtitle">
-            You have one categorical variable and are comparing
-            observed frequencies to expected frequencies.
-            <br><br>
-            Example: Are the observed frequencies of book genres
-            different from what would be expected?
-          </span>
-
-        </span>
-
-      </label>
-
-
-      <!-- TWO VARIABLES -->
-
-      <label class="feature-option">
-
-        <input
-          type="radio"
-          name="variableCount"
-          onchange="selectVariableCount('two')"
-        >
-
-        <span>
-
-          <span class="feature-title">
-            Two
-          </span>
-
-          <span class="feature-subtitle">
-            You have two categorical variables and are examining
-            whether they are associated.
-            <br><br>
-            Example: Is type of drink associated with season?
-          </span>
-
-        </span>
-
-      </label>
-
-    `;
-
-  }
-
-
-  /* =========================================
-     CATEGORICAL + CONTINUOUS
-     ========================================= */
-
-  if (value === "cat_cont") {
-
-    question2Text.textContent =
-      "How is the continuous data distributed?";
-
-
-    question2Options.innerHTML = `
-
-      <!-- NORMAL -->
-
-      <label class="feature-option">
-
-        <input
-          type="radio"
-          name="normality"
-          onchange="selectNormality('normal')"
-        >
-
-        <span>
-
-          <span class="feature-title">
-            Normal
-          </span>
-
-          <span class="feature-subtitle">
-            The continuous outcome is approximately normally
-            distributed.
-          </span>
-
-        </span>
-
-      </label>
-
-
-      <!-- NOT NORMAL -->
-
-      <label class="feature-option">
-
-        <input
-          type="radio"
-          name="normality"
-          onchange="selectNormality('not_normal')"
-        >
-
-        <span>
-
-          <span class="feature-title">
-            Not normal
-          </span>
-
-          <span class="feature-subtitle">
-            The continuous outcome is not approximately
-            normally distributed.
-          </span>
-
-        </span>
-
-      </label>
-
-    `;
-
-  }
-
-
-  /* =========================================
-     CONTINUOUS ONLY
-     ========================================= */
-
-  if (value === "continuous") {
-
-    question2Text.textContent =
-      "How is the data distributed?";
-
-
-    question2Options.innerHTML = `
-
-      <!-- NORMAL -->
-
-      <label class="feature-option">
-
-        <input
-          type="radio"
-          name="normality"
-          onchange="selectNormality('normal')"
-        >
-
-        <span>
-
-          <span class="feature-title">
-            Normal
-          </span>
-
-          <span class="feature-subtitle">
-            The continuous data are approximately normally
-            distributed.
-          </span>
-
-        </span>
-
-      </label>
-
-
-      <!-- NOT NORMAL -->
-
-      <label class="feature-option">
-
-        <input
-          type="radio"
-          name="normality"
-          onchange="selectNormality('not_normal')"
-        >
-
-        <span>
-
-          <span class="feature-title">
-            Not normal
-          </span>
-
-          <span class="feature-subtitle">
-            The continuous data are not approximately
-            normally distributed.
-          </span>
-
-        </span>
-
-      </label>
-
-    `;
-
-  }
-
-
-  /*
-    Scroll to Question 2.
-  */
-
-  setTimeout(function() {
-
-    question2.scrollIntoView({
-
-      behavior: "smooth",
-
-      block: "nearest"
+        frequency[value] = (frequency[value] || 0) + 1;
 
     });
 
-  }, 100);
+    const highestFrequency =
+        Math.max(...Object.values(frequency));
+
+    if (highestFrequency === 1) {
+
+        return {
+            text: 'No mode',
+            explanation:
+                'Every observation occurs only once. There is no mode.'
+        };
+
+    }
+
+    const modes = Object.keys(frequency)
+        .filter(key => frequency[key] === highestFrequency)
+        .map(Number)
+        .sort((a, b) => a - b);
+
+    return {
+
+        text: modes.map(format).join(', '),
+
+        explanation: modes.length > 1
+            ? 'The dataset has multiple modes. These values occur most frequently.'
+            : 'This value occurs ' + highestFrequency +
+              ' times, more frequently than any other observation.'
+
+    };
 
 }
 
 
 /* =========================================
-   CATEGORICAL VARIABLE COUNT
-   ========================================= */
+   MAIN CALCULATION
+========================================= */
 
-function selectVariableCount(value) {
+function calculate() {
 
-  state.variableCount = value;
+    const error = document.getElementById('error');
 
+    const raw = document.getElementById('dataset').value;
 
-  /*
-    Hide any previous result.
-  */
+    const values = raw.split(',')
+        .map(v => v.trim())
+        .filter(v => v !== '')
+        .map(Number);
 
-  document
-    .getElementById("resultPanel")
-    .style.display = "none";
+    if (
+        values.length < 2 ||
+        values.some(v => !Number.isFinite(v)) ||
+        values.length > 1000
+    ) {
 
-  document
-    .getElementById("resetButton")
-    .style.display = "none";
+        error.textContent =
+            'Please enter between 2 and 1,000 valid numerical observations.';
 
+        error.style.display = 'block';
 
-  /*
-    ONE CATEGORICAL VARIABLE
-    = CHI-SQUARE GOODNESS OF FIT
-  */
+        return;
 
-  if (value === "one") {
+    }
 
-    showResult(
-      "Chi-Square Goodness-of-Fit Test",
-      "Use this test when you have one categorical variable and want to compare the observed frequencies with expected frequencies."
+    error.style.display = 'none';
+
+    const sorted = [...values].sort((a, b) => a - b);
+
+    const n = sorted.length;
+
+    const min = sorted[0];
+
+    const max = sorted[n - 1];
+
+    const sum = sorted.reduce((a, b) => a + b, 0);
+
+    const mean = sum / n;
+
+    const median = medianOf(sorted);
+
+    const range = max - min;
+
+    const modeResult = getMode(sorted);
+
+    const squaredDeviations = sorted.reduce(
+        (total, value) =>
+            total + Math.pow(value - mean, 2),
+        0
     );
 
-    return;
+    const sdType =
+        document.getElementById('sdType').value;
 
-  }
+    const divisor = sdType === 'sample' ? n - 1 : n;
+
+    const sd = Math.sqrt(squaredDeviations / divisor);
 
 
-  /*
-    TWO CATEGORICAL VARIABLES
-    = CHI-SQUARE TEST OF INDEPENDENCE
-  */
+    /* UPDATE VALUES */
 
-  if (value === "two") {
+    document.getElementById('count').textContent = n;
 
-    showResult(
-      "Chi-Square Test of Independence",
-      "Use this test when you have two categorical variables and want to determine whether they are statistically associated."
-    );
+    document.getElementById('minimum').textContent = format(min);
 
-    return;
+    document.getElementById('maximum').textContent = format(max);
 
-  }
+    document.getElementById('range').textContent = format(range);
+
+    document.getElementById('median').textContent = format(median);
+
+    document.getElementById('mean').textContent = format(mean);
+
+    document.getElementById('mode').textContent = modeResult.text;
+
+    document.getElementById('sd').textContent = format(sd);
+
+
+    /* UPDATE EXPLANATIONS */
+
+    document.getElementById('modeExplanation').textContent =
+        modeResult.explanation;
+
+    document.getElementById('rangeExplanation').textContent =
+        'The lowest observation is ' + format(min) +
+        ' and the highest is ' + format(max) +
+        '. Their difference is ' + format(range) +
+        '. The range describes the total span of the data.';
+
+    document.getElementById('sdExplanation').textContent =
+        'The ' + sdType + ' standard deviation is ' +
+        format(sd) + '. It summarizes how much the observations ' +
+        'vary around the mean of ' + format(mean) + '.';
+
+
+    /* UPDATE INTERPRETATION */
+
+    let interpretation =
+        'The dataset contains ' + n + ' observations. ';
+
+    if (mean > median) {
+
+        interpretation +=
+            'The mean is greater than the median, which may suggest ' +
+            'that higher values are pulling the average upward. ';
+
+    } else if (mean < median) {
+
+        interpretation +=
+            'The mean is lower than the median, which may suggest ' +
+            'that lower values are pulling the average downward. ';
+
+    } else {
+
+        interpretation +=
+            'The mean and median are equal, indicating that the average ' +
+            'and middle value coincide. ';
+
+    }
+
+    if (sd > Math.abs(mean) * 0.5 && mean !== 0) {
+
+        interpretation +=
+            'The standard deviation is relatively large compared with ' +
+            'the magnitude of the mean, indicating substantial variability. ';
+
+    } else {
+
+        interpretation +=
+            'The standard deviation provides a measure of how much ' +
+            'the observations vary around the mean. ';
+
+    }
+
+    interpretation +=
+        'The range is ' + format(range) +
+        ', indicating the difference between the smallest and largest values. ';
+
+    if (modeResult.text === 'No mode') {
+
+        interpretation +=
+            'There is no mode because all values occur only once.';
+
+    } else {
+
+        interpretation +=
+            'The mode is ' + modeResult.text +
+            ', representing the most frequently occurring value.';
+
+    }
+
+    document.getElementById('interpretation').textContent =
+        interpretation;
+
+
+    /* DRAW PLOT */
+
+    drawPlot(sorted, mean, median);
+
+    currentData = sorted;
 
 }
 
 
 /* =========================================
-   QUESTION 2
-   NORMALITY
-   ========================================= */
+   DOT PLOT
+========================================= */
 
-function selectNormality(value) {
+function drawPlot(values, mean, median) {
 
-  state.normality = value;
+    const svg = document.getElementById('dotPlot');
 
+    const width = 900;
 
-  /*
-    CONTINUOUS ONLY
-    Goes directly to result.
-  */
+    const left = 65;
 
-  if (state.measurement === "continuous") {
+    const right = 840;
 
-    showContinuousResult();
+    const top = 35;
 
-    return;
+    const bottom = 205;
 
-  }
+    const min = Math.min(...values);
 
+    const max = Math.max(...values);
 
-  /*
-    CATEGORICAL + CONTINUOUS
-    Goes to Question 3.
-  */
+    const spread = max - min || 1;
 
-  if (state.measurement === "cat_cont") {
+    const padding = spread * 0.12;
 
-    const question3 =
-      document.getElementById("question3");
+    const domainMin = min - padding;
 
+    const domainMax = max + padding;
 
-    question3.classList.remove("hidden");
 
+    function x(value) {
 
-    /*
-      Hide any previous result.
-    */
+        return left + (value - domainMin) /
+            (domainMax - domainMin) * (right - left);
 
-    document
-      .getElementById("resultPanel")
-      .style.display = "none";
+    }
 
-    document
-      .getElementById("resetButton")
-      .style.display = "none";
 
+    let html = '';
 
-    /*
-      Scroll to Question 3.
-    */
 
-    setTimeout(function() {
+    /* GRID */
 
-      question3.scrollIntoView({
+    html += `
+        <line x1="${left}" y1="${bottom}"
+              x2="${right}" y2="${bottom}"
+              stroke="#cbd5e1" stroke-width="1.5"/>
+    `;
 
-        behavior: "smooth",
 
-        block: "nearest"
+    for (let i = 0; i <= 5; i++) {
 
-      });
+        const value = domainMin +
+            (domainMax - domainMin) * i / 5;
 
-    }, 100);
+        const position = x(value);
 
-  }
+        html += `
+            <line x1="${position}" y1="${top}"
+                  x2="${position}" y2="${bottom}"
+                  stroke="#e2e8f0" stroke-width="1"/>
 
-}
+            <text x="${position}" y="232"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#555555"
+                  font-family="system-ui">
+                ${format(value)}
+            </text>
+        `;
 
+    }
 
-/* =========================================
-   QUESTION 3
-   BETWEEN OR WITHIN
-   ========================================= */
 
-function selectDesign(value) {
+    /* MEAN LINE */
 
-  state.design = value;
+    html += `
+        <line x1="${x(mean)}" y1="${top}"
+              x2="${x(mean)}" y2="${bottom}"
+              stroke="#e67e22" stroke-width="2.5"
+              stroke-dasharray="6 5"/>
 
-  showCatContResult();
+        <text x="${x(mean)}" y="18"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#c46b19"
+              font-family="system-ui">
+            Mean: ${format(mean)}
+        </text>
+    `;
 
-}
 
+    /* MEDIAN LINE */
 
-/* =========================================
-   CONTINUOUS-ONLY RESULT
-   ========================================= */
+    html += `
+        <line x1="${x(median)}" y1="${top}"
+              x2="${x(median)}" y2="${bottom}"
+              stroke="#229b83" stroke-width="2.5"
+              stroke-dasharray="6 5"/>
 
-function showContinuousResult() {
+        <text x="${x(median)}" y="255"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#16836e"
+              font-family="system-ui">
+            Median: ${format(median)}
+        </text>
+    `;
 
-  if (state.normality === "normal") {
 
-    showResult(
-      "Pearson Correlation",
-      "Use Pearson correlation to examine the strength and direction of the linear relationship between two continuous variables when the relevant assumptions are met."
-    );
+    /* OBSERVATIONS */
 
-  }
+    const frequencies = {};
 
+    values.forEach(value => {
 
-  if (state.normality === "not_normal") {
+        frequencies[value] = (frequencies[value] || 0) + 1;
 
-    showResult(
-      "Spearman Correlation",
-      "Use Spearman correlation to examine the strength and direction of an association between two variables when the assumptions for Pearson correlation are not met."
-    );
+        const level = frequencies[value] - 1;
 
-  }
+        const y = bottom - 12 - level * 19;
 
-}
-
-
-/* =========================================
-   CATEGORICAL + CONTINUOUS RESULT
-   ========================================= */
-
-function showCatContResult() {
-
-  /*
-    BETWEEN SUBJECTS
-  */
-
-  if (
-    state.design === "between" &&
-    state.normality === "normal"
-  ) {
-
-    showResult(
-      "Independent Samples t-test",
-      "Use this test to compare the means of a continuous outcome between two independent groups when the outcome is approximately normally distributed."
-    );
-
-  }
-
-
-  if (
-    state.design === "between" &&
-    state.normality === "not_normal"
-  ) {
-
-    showResult(
-      "Mann-Whitney U Test",
-      "Use this nonparametric test to compare two independent groups when the continuous outcome does not meet the normality assumption."
-    );
-
-  }
-
-
-  /*
-    WITHIN SUBJECTS
-  */
-
-  if (
-    state.design === "within" &&
-    state.normality === "normal"
-  ) {
-
-    showResult(
-      "Dependent Samples t-test",
-      "Use this test to compare the means of a continuous outcome measured in the same participants under two conditions or at two time points when the outcome is approximately normally distributed."
-    );
-
-  }
-
-
-  if (
-    state.design === "within" &&
-    state.normality === "not_normal"
-  ) {
-
-    showResult(
-      "Wilcoxon Signed-Rank Test",
-      "Use this nonparametric test to compare two related or paired measurements when the continuous outcome does not meet the normality assumption."
-    );
-
-  }
-
-}
-
-
-/* =========================================
-   SHOW RESULT
-   ========================================= */
-
-function showResult(title, descriptionText) {
-
-  const resultPanel =
-    document.getElementById("resultPanel");
-
-  const result =
-    document.getElementById("result");
-
-  const description =
-    document.getElementById("resultDescription");
-
-
-  result.textContent = title;
-
-  description.textContent = descriptionText;
-
-
-  resultPanel.style.display = "block";
-
-
-  document
-    .getElementById("resetButton")
-    .style.display = "block";
-
-
-  /*
-    Scroll to result.
-  */
-
-  setTimeout(function() {
-
-    resultPanel.scrollIntoView({
-
-      behavior: "smooth",
-
-      block: "nearest"
+        html += `
+            <circle cx="${x(value)}" cy="${y}"
+                    r="6.5"
+                    fill="#0e68b3"
+                    stroke="#ffffff"
+                    stroke-width="1.5"/>
+        `;
 
     });
 
-  }, 100);
+    svg.innerHTML = html;
 
 }
 
 
 /* =========================================
-   RESET
-   ========================================= */
+   INITIALIZE
+========================================= */
 
-function resetSelector() {
-
-  /*
-    Reset state.
-  */
-
-  state.measurement = null;
-
-  state.variableCount = null;
-
-  state.normality = null;
-
-  state.design = null;
-
-
-  /*
-    Uncheck all radio buttons.
-  */
-
-  document
-    .querySelectorAll('input[type="radio"]')
-    .forEach(function(input) {
-
-      input.checked = false;
-
-    });
-
-
-  /*
-    Hide Question 2.
-  */
-
-  document
-    .getElementById("question2")
-    .classList.add("hidden");
-
-
-  /*
-    Clear Question 2 options.
-  */
-
-  document
-    .getElementById("question2Options")
-    .innerHTML = "";
-
-
-  /*
-    Hide Question 3.
-  */
-
-  document
-    .getElementById("question3")
-    .classList.add("hidden");
-
-
-  /*
-    Hide result.
-  */
-
-  document
-    .getElementById("resultPanel")
-    .style.display = "none";
-
-
-  /*
-    Hide reset button.
-  */
-
-  document
-    .getElementById("resetButton")
-    .style.display = "none";
-
-
-  /*
-    Return to top.
-  */
-
-  window.scrollTo({
-
-    top: 0,
-
-    behavior: "smooth"
-
-  });
-
-}
+calculate();
 
 </script>
 
