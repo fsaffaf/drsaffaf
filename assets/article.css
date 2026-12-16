@@ -517,3 +517,13 @@ hr {
         transition: none !important;
     }
 }
+
+/* Consistent spacing inside highlighted sections */
+.highlight p {
+    margin-bottom: 0;
+}
+
+/* Distinguish the concluding takeaway */
+.key-takeaway {
+    border-top: 3px solid var(--bright-blue);
+}
