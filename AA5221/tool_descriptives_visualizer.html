@@ -1,0 +1,1160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Understanding Descriptive Statistics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #174a73;
+    --bright-blue: #0e68b3;
+    --navy: #142b40;
+    --background: #f4f7fa;
+    --white: #ffffff;
+    --text: #344454;
+    --muted: #718096;
+    --line: #e2e8f0;
+    --orange: #e67e22;
+    --light-blue: #eaf3fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px 70px;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    color: var(--bright-blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin: 0 0 12px;
+}
+
+.subtitle {
+    max-width: 760px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* INTRODUCTION */
+
+.intro {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--bright-blue);
+    border-radius: 8px;
+    padding: 20px 23px;
+    margin-bottom: 28px;
+}
+
+.intro strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.intro p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+    color: var(--muted);
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin: 0;
+}
+
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* DATASET */
+
+.dataset-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.dataset-description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0 0 15px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 85px;
+    padding: 14px;
+    resize: vertical;
+    border: 1px solid #d6e0e9;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--navy);
+    outline: none;
+}
+
+textarea:focus {
+    border-color: var(--bright-blue);
+    box-shadow: 0 0 0 3px rgba(14,104,179,.09);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.primary-btn {
+    background: var(--blue);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--bright-blue);
+}
+
+.secondary-btn {
+    background: var(--light-blue);
+    color: var(--blue);
+}
+
+.secondary-btn:hover {
+    background: #dcebf7;
+}
+
+.error {
+    color: #b42318;
+    font-size: 12px;
+    margin-top: 10px;
+    display: none;
+}
+
+.dataset-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    align-items: center;
+}
+
+.dataset-chip {
+    background: #f3f6f9;
+    padding: 7px 11px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--text);
+}
+
+.dataset-chip strong {
+    color: var(--blue);
+}
+
+/* DOT PLOT */
+
+.visual-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 30px;
+}
+
+.chart-description {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 5px 0 15px;
+}
+
+.chart-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bright-blue);
+}
+
+.legend-line {
+    width: 19px;
+    height: 3px;
+    background: var(--orange);
+}
+
+.legend-line.median {
+    background: #229b83;
+}
+
+/* STATISTICS */
+
+.statistics-section {
+    margin-bottom: 30px;
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 21px;
+    min-height: 190px;
+    position: relative;
+    transition: .2s;
+}
+
+.stat-card:hover {
+    border-color: #a8c7df;
+    transform: translateY(-2px);
+}
+
+.stat-number {
+    color: var(--bright-blue);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.stat-card h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    margin: 9px 0 5px;
+}
+
+.stat-value {
+    font-family: 'Manrope', sans-serif;
+    color: var(--blue);
+    font-size: 29px;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.stat-purpose {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.stat-explanation {
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0;
+}
+
+.formula {
+    display: inline-block;
+    margin-top: 11px;
+    padding: 6px 9px;
+    background: #f1f5f9;
+    color: var(--blue);
+    font-size: 11px;
+    border-radius: 4px;
+}
+
+/* SD SELECTOR */
+
+.sd-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.sd-control select {
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--blue);
+    background: white;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+/* INTERPRETATION */
+
+.interpretation {
+    background: #edf4f9;
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 28px;
+}
+
+.interpretation h3 {
+    color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.interpretation p {
+    font-size: 13px;
+    line-height: 1.75;
+    margin: 0;
+    color: var(--text);
+}
+
+/* COMPARISON */
+
+.comparison {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 23px;
+}
+
+.comparison h3 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.comparison-table th {
+    text-align: left;
+    padding: 12px 10px;
+    color: var(--blue);
+    background: #f1f6fa;
+    font-size: 11px;
+}
+
+.comparison-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.6;
+}
+
+.comparison-table tr:last-child td {
+    border-bottom: none;
+}
+
+.comparison-table td:first-child {
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+@media(max-width: 750px) {
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width: 480px) {
+    body {
+        padding: 25px 13px 45px;
+    }
+
+    .statistics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-height: auto;
+    }
+
+    .dataset-panel, .visual-panel {
+        padding: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="eyebrow">AA 5221 · Descriptive Statistics</div>
+        <h1>Understanding Descriptive Statistics</h1>
+        <p class="subtitle">
+            Different descriptive statistics answer different questions about
+            a dataset. Explore how measures of central tendency and variability
+            describe the same collection of observations.
+        </p>
+    </header>
+
+    <!-- INTRODUCTION -->
+
+    <div class="intro">
+        <strong>Start with the big picture</strong>
+        <p>
+            Descriptive statistics help summarize and understand data.
+            Some statistics describe the typical or most common value,
+            while others describe how much the observations differ from
+            one another. Change the dataset below to see how each measure
+            responds.
+        </p>
+    </div>
+
+    <!-- DATASET -->
+
+    <div class="section-heading">
+        <h2>01. Explore a Dataset</h2>
+        <span class="section-label">Interactive dataset</span>
+    </div>
+
+    <section class="dataset-panel">
+
+        <p class="dataset-description">
+            Enter numerical observations separated by commas.
+            You can also try one of the example datasets.
+        </p>
+
+        <textarea id="dataset">4, 5, 5, 6, 6, 6, 7, 8, 9, 20</textarea>
+
+        <div class="button-row">
+            <button class="primary-btn" onclick="calculate()">
+                Update Statistics
+            </button>
+
+            <button class="secondary-btn" onclick="loadExample('normal')">
+                Balanced Data
+            </button>
+
+            <button class="secondary-btn" onclick="loadExample('outlier')">
+                Data with an Outlier
+            </button>
+
+            <button class="secondary-btn" onclick="loadExample('spread')">
+                Greater Variability
+            </button>
+
+            <button class="secondary-btn" onclick="addOutlier()">
+                + Add an Extreme Value
+            </button>
+        </div>
+
+        <div class="error" id="error">
+            Please enter at least two valid numerical observations.
+        </div>
+
+        <div class="dataset-info">
+            <div class="dataset-chip">
+                Observations (n): <strong id="count">10</strong>
+            </div>
+
+            <div class="dataset-chip">
+                Lowest value: <strong id="minimum">4</strong>
+            </div>
+
+            <div class="dataset-chip">
+                Highest value: <strong id="maximum">20</strong>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- VISUALIZATION -->
+
+    <div class="section-heading">
+        <h2>02. Visualize the Distribution</h2>
+        <span class="section-label">Dot plot</span>
+    </div>
+
+    <section class="visual-panel">
+
+        <p class="chart-description">
+            Each dot represents one observation. Notice where the observations
+            cluster and how far apart they are. The vertical lines identify
+            the mean and median.
+        </p>
+
+        <div class="chart-container">
+            <svg id="dotPlot" viewBox="0 0 900 270"
+                 role="img" aria-label="Interactive dot plot of the dataset">
+            </svg>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <span class="legend-dot"></span>
+                Individual observations
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-line"></span>
+                Mean
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-line median"></span>
+                Median
+            </div>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="statistics-section">
+
+        <div class="section-heading">
+            <h2>03. Understand Each Statistic</h2>
+            <span class="section-label">Calculated automatically</span>
+        </div>
+
+        <div class="statistics-grid">
+
+            <!-- RANGE -->
+
+            <div class="stat-card">
+                <div class="stat-number">01 · Variability</div>
+                <h3>Range</h3>
+                <div class="stat-value" id="range">16</div>
+                <div class="stat-purpose">How far apart are the extremes?</div>
+                <p class="stat-explanation" id="rangeExplanation">
+                    The difference between the highest and lowest observations.
+                    It describes the total span of the data.
+                </p>
+                <div class="formula">Maximum − Minimum</div>
+            </div>
+
+            <!-- MEDIAN -->
+
+            <div class="stat-card">
+                <div class="stat-number">02 · Central Tendency</div>
+                <h3>Median</h3>
+                <div class="stat-value" id="median">6</div>
+                <div class="stat-purpose">What is the middle value?</div>
+                <p class="stat-explanation">
+                    The middle observation when the data are arranged
+                    from smallest to largest. Half of the observations
+                    are at or below it, and half are at or above it.
+                </p>
+                <div class="formula">Middle of the ordered data</div>
+            </div>
+
+            <!-- MEAN -->
+
+            <div class="stat-card">
+                <div class="stat-number">03 · Central Tendency</div>
+                <h3>Mean</h3>
+                <div class="stat-value" id="mean">7.60</div>
+                <div class="stat-purpose">What is the average value?</div>
+                <p class="stat-explanation">
+                    The sum of all observations divided by the number
+                    of observations. Every value contributes to the mean.
+                </p>
+                <div class="formula">Sum of values ÷ n</div>
+            </div>
+
+            <!-- MODE -->
+
+            <div class="stat-card">
+                <div class="stat-number">04 · Central Tendency</div>
+                <h3>Mode</h3>
+                <div class="stat-value" id="mode">6</div>
+                <div class="stat-purpose">What occurs most frequently?</div>
+                <p class="stat-explanation" id="modeExplanation">
+                    The observation that appears most frequently.
+                    A dataset can have more than one mode or no mode.
+                </p>
+                <div class="formula">Most frequent observation</div>
+            </div>
+
+            <!-- STANDARD DEVIATION -->
+
+            <div class="stat-card">
+                <div class="stat-number">05 · Variability</div>
+                <h3>Standard Deviation</h3>
+                <div class="stat-value" id="sd">4.58</div>
+                <div class="stat-purpose">How spread out are the values?</div>
+                <p class="stat-explanation" id="sdExplanation">
+                    Describes how much observations typically vary
+                    around the mean. A larger standard deviation
+                    indicates greater variability.
+                </p>
+
+                <div class="sd-control">
+                    <label for="sdType">Calculate:</label>
+                    <select id="sdType" onchange="calculate()">
+                        <option value="sample">Sample SD</option>
+                        <option value="population">Population SD</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INTERPRETATION -->
+
+    <div class="section-heading">
+        <h2>04. Interpret the Results</h2>
+    </div>
+
+    <section class="interpretation">
+        <h3>What does this dataset tell us?</h3>
+        <p id="interpretation">
+            The dataset has a mean of 7.60 and a median of 6.
+            The difference between these values suggests that
+            higher observations may be influencing the average.
+        </p>
+    </section>
+
+    <!-- COMPARISON -->
+
+    <div class="section-heading">
+        <h2>05. Which Statistic Answers Which Question?</h2>
+    </div>
+
+    <section class="comparison">
+
+        <h3>A quick reference guide</h3>
+
+        <table class="comparison-table">
+
+            <thead>
+                <tr>
+                    <th>Statistic</th>
+                    <th>Primary purpose</th>
+                    <th>What to look for</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Mean</td>
+                    <td>Identify the average.</td>
+                    <td>Overall average of all observations.</td>
+                </tr>
+
+                <tr>
+                    <td>Median</td>
+                    <td>Identify the middle value.</td>
+                    <td>Center of the ordered dataset.</td>
+                </tr>
+
+                <tr>
+                    <td>Mode</td>
+                    <td>Identify the most frequent value.</td>
+                    <td>Value appearing most often.</td>
+                </tr>
+
+                <tr>
+                    <td>Range</td>
+                    <td>Measure the total spread.</td>
+                    <td>Difference between the minimum and maximum.</td>
+                </tr>
+
+                <tr>
+                    <td>Standard Deviation</td>
+                    <td>Measure variability around the mean.</td>
+                    <td>How dispersed observations are around the average.</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <div class="footer">
+        AA 5221 · Applied Analytics and Research Methods I
+    </div>
+
+</div>
+
+<script>
+
+/* =========================================
+   DATASET EXAMPLES
+========================================= */
+
+let currentData = [4, 5, 5, 6, 6, 6, 7, 8, 9, 20];
+
+function loadExample(type) {
+
+    const examples = {
+
+        normal: [4, 5, 5, 6, 6, 6, 7, 7, 8, 8],
+
+        outlier: [4, 5, 5, 6, 6, 6, 7, 8, 9, 20],
+
+        spread: [1, 2, 3, 4, 5, 15, 16, 17, 18, 19]
+
+    };
+
+    currentData = [...examples[type]];
+
+    document.getElementById('dataset').value =
+        currentData.join(', ');
+
+    calculate();
+}
+
+
+/* =========================================
+   ADD EXTREME VALUE
+========================================= */
+
+function addOutlier() {
+
+    const input = document.getElementById('dataset');
+
+    const values = input.value
+        .split(',')
+        .map(v => v.trim())
+        .filter(v => v !== '')
+        .map(Number);
+
+    if (values.length < 2 || values.some(v => !Number.isFinite(v))) {
+        document.getElementById('error').style.display = 'block';
+        return;
+    }
+
+    const extreme = Math.max(...values) + 
+        Math.max(10, Math.abs(Math.max(...values) - Math.min(...values)));
+
+    values.push(extreme);
+
+    input.value = values.join(', ');
+
+    calculate();
+}
+
+
+/* =========================================
+   HELPER FUNCTIONS
+========================================= */
+
+function medianOf(values) {
+
+    const middle = Math.floor(values.length / 2);
+
+    if (values.length % 2 === 0) {
+        return (values[middle - 1] + values[middle]) / 2;
+    }
+
+    return values[middle];
+}
+
+function format(value) {
+
+    if (!Number.isFinite(value)) return '—';
+
+    return Number(value.toFixed(2)).toString();
+}
+
+function getMode(values) {
+
+    const frequency = {};
+
+    values.forEach(value => {
+        frequency[value] = (frequency[value] || 0) + 1;
+    });
+
+    const highestFrequency = Math.max(...Object.values(frequency));
+
+    if (highestFrequency === 1) {
+        return {
+            text: 'No mode',
+            explanation: 'Every observation occurs only once. There is no mode.'
+        };
+    }
+
+    const modes = Object.keys(frequency)
+        .filter(key => frequency[key] === highestFrequency)
+        .map(Number)
+        .sort((a, b) => a - b);
+
+    return {
+        text: modes.map(format).join(', '),
+        explanation: modes.length > 1
+            ? 'The dataset has multiple modes. These values occur most frequently.'
+            : 'This value occurs ' + highestFrequency +
+              ' times, more frequently than any other observation.'
+    };
+}
+
+
+/* =========================================
+   MAIN CALCULATION
+========================================= */
+
+function calculate() {
+
+    const error = document.getElementById('error');
+
+    const raw = document.getElementById('dataset').value;
+
+    const values = raw.split(',')
+        .map(v => v.trim())
+        .filter(v => v !== '')
+        .map(Number);
+
+    if (
+        values.length < 2 ||
+        values.some(v => !Number.isFinite(v))
+    ) {
+        error.style.display = 'block';
+        return;
+    }
+
+    error.style.display = 'none';
+
+    const sorted = [...values].sort((a, b) => a - b);
+
+    const n = sorted.length;
+
+    const min = sorted[0];
+    const max = sorted[n - 1];
+
+    const sum = sorted.reduce((a, b) => a + b, 0);
+
+    const mean = sum / n;
+
+    const median = medianOf(sorted);
+
+    const range = max - min;
+
+    const modeResult = getMode(sorted);
+
+    const squaredDeviations = sorted.reduce(
+        (total, value) => total + Math.pow(value - mean, 2),
+        0
+    );
+
+    const sdType = document.getElementById('sdType').value;
+
+    const divisor = sdType === 'sample' ? n - 1 : n;
+
+    const sd = Math.sqrt(squaredDeviations / divisor);
+
+    /* UPDATE VALUES */
+
+    document.getElementById('count').textContent = n;
+
+    document.getElementById('minimum').textContent = format(min);
+
+    document.getElementById('maximum').textContent = format(max);
+
+    document.getElementById('range').textContent = format(range);
+
+    document.getElementById('median').textContent = format(median);
+
+    document.getElementById('mean').textContent = format(mean);
+
+    document.getElementById('mode').textContent = modeResult.text;
+
+    document.getElementById('sd').textContent = format(sd);
+
+    document.getElementById('modeExplanation').textContent =
+        modeResult.explanation;
+
+    document.getElementById('rangeExplanation').textContent =
+        'The lowest observation is ' + format(min) +
+        ' and the highest is ' + format(max) +
+        '. Their difference is ' + format(range) +
+        '. The range describes the total span of the data.';
+
+    document.getElementById('sdExplanation').textContent =
+        'The ' + sdType + ' standard deviation is ' + format(sd) +
+        '. It summarizes how much the observations vary around the mean of ' +
+        format(mean) + '.';
+
+    /* UPDATE INTERPRETATION */
+
+    let interpretation =
+        'The dataset contains ' + n + ' observations. ';
+
+    if (mean > median) {
+        interpretation +=
+            'The mean is greater than the median, which may suggest ' +
+            'that higher values are pulling the average upward. ';
+    } else if (mean < median) {
+        interpretation +=
+            'The mean is lower than the median, which may suggest ' +
+            'that lower values are pulling the average downward. ';
+    } else {
+        interpretation +=
+            'The mean and median are equal, indicating that the average ' +
+            'and middle value coincide. ';
+    }
+
+    if (sd > Math.abs(mean) * 0.5 && mean !== 0) {
+        interpretation +=
+            'The standard deviation is relatively large compared with ' +
+            'the magnitude of the mean, indicating substantial variability. ';
+    } else {
+        interpretation +=
+            'The standard deviation provides a measure of how much ' +
+            'the observations vary around the mean. ';
+    }
+
+    interpretation +=
+        'The range is ' + format(range) +
+        ', indicating the difference between the smallest and largest values. ';
+
+    if (modeResult.text === 'No mode') {
+        interpretation += 'There is no mode because all values occur only once.';
+    } else {
+        interpretation += 'The mode is ' + modeResult.text +
+            ', representing the most frequently occurring value.';
+    }
+
+    document.getElementById('interpretation').textContent = interpretation;
+
+    /* DRAW PLOT */
+
+    drawPlot(sorted, mean, median);
+
+    currentData = sorted;
+}
+
+
+/* =========================================
+   DOT PLOT
+========================================= */
+
+function drawPlot(values, mean, median) {
+
+    const svg = document.getElementById('dotPlot');
+
+    const width = 900;
+    const left = 65;
+    const right = 840;
+    const top = 35;
+    const bottom = 205;
+
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+
+    const spread = max - min || 1;
+
+    const padding = spread * 0.12;
+
+    const domainMin = min - padding;
+    const domainMax = max + padding;
+
+    function x(value) {
+        return left + (value - domainMin) /
+            (domainMax - domainMin) * (right - left);
+    }
+
+    let html = '';
+
+    /* GRID */
+
+    html += `
+        <line x1="${left}" y1="${bottom}"
+              x2="${right}" y2="${bottom}"
+              stroke="#cbd5e1" stroke-width="1.5"/>
+    `;
+
+    for (let i = 0; i <= 5; i++) {
+
+        const value = domainMin +
+            (domainMax - domainMin) * i / 5;
+
+        const position = x(value);
+
+        html += `
+            <line x1="${position}" y1="${top}"
+                  x2="${position}" y2="${bottom}"
+                  stroke="#edf1f5" stroke-width="1"/>
+
+            <text x="${position}" y="232"
+                  text-anchor="middle"
+                  font-size="12"
+                  fill="#718096"
+                  font-family="DM Sans">
+                ${format(value)}
+            </text>
+        `;
+    }
+
+    /* MEAN LINE */
+
+    html += `
+        <line x1="${x(mean)}" y1="${top}"
+              x2="${x(mean)}" y2="${bottom}"
+              stroke="#e67e22" stroke-width="2.5"
+              stroke-dasharray="6 5"/>
+
+        <text x="${x(mean)}" y="18"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#c46b19"
+              font-family="DM Sans">
+            Mean: ${format(mean)}
+        </text>
+    `;
+
+    /* MEDIAN LINE */
+
+    html += `
+        <line x1="${x(median)}" y1="${top}"
+              x2="${x(median)}" y2="${bottom}"
+              stroke="#229b83" stroke-width="2.5"
+              stroke-dasharray="6 5"/>
+
+        <text x="${x(median)}" y="255"
+              text-anchor="middle"
+              font-size="12"
+              font-weight="700"
+              fill="#16836e"
+              font-family="DM Sans">
+            Median: ${format(median)}
+        </text>
+    `;
+
+    /* OBSERVATIONS */
+
+    const frequencies = {};
+
+    values.forEach(value => {
+
+        frequencies[value] = (frequencies[value] || 0) + 1;
+
+        const level = frequencies[value] - 1;
+
+        const y = bottom - 12 - level * 19;
+
+        html += `
+            <circle cx="${x(value)}" cy="${y}"
+                    r="6.5"
+                    fill="#0e68b3"
+                    stroke="#ffffff"
+                    stroke-width="1.5"/>
+        `;
+    });
+
+    svg.innerHTML = html;
+}
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+calculate();
+
+</script>
+
+</body>
+</html>
