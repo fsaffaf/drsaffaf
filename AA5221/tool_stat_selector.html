@@ -21,14 +21,11 @@
     --blue: #174a73;
     --bright-blue: #0e68b3;
     --navy: #142b40;
-
     --background: #f4f7fa;
     --white: #ffffff;
-
     --text: #344454;
     --muted: #718096;
     --line: #e2e8f0;
-
     --orange: #e67e22;
     --light-blue: #eaf3fa;
     --green: #229b83;
@@ -424,7 +421,6 @@ h1 {
 <body>
 
 <div class="measurement-wrapper">
-
 <div class="glass">
 
     <!-- HEADER -->
@@ -453,9 +449,10 @@ h1 {
 
         <p>
             The appropriate statistical test depends on the types of
-            variables being analyzed, the distribution of the data,
-            and the research design. Work through the questions below
-            to identify a suitable test for your analysis.
+            variables being analyzed, the purpose of the analysis,
+            the distribution of the data, and the research design.
+            Work through the questions below to identify a suitable
+            test for your analysis.
         </p>
 
     </section>
@@ -479,96 +476,148 @@ h1 {
 
                 <span class="question-number">1</span>
 
-                What level of measurement is the data?
+                What is the level of measurement of your data?
 
             </div>
 
             <div class="feature-list">
 
-                <!-- CATEGORICAL ONLY -->
-
                 <label class="feature-option">
 
                     <input
                         type="radio"
                         name="measurement"
-                        id="categorical"
-                        onchange="selectMeasurement('categorical')"
+                        onchange="selectMeasurement('continuous_continuous')"
                     >
 
                     <span>
-
                         <span class="feature-title">
-                            Categorical Only
+                            Continuous IV + Continuous DV
                         </span>
 
                         <span class="feature-subtitle">
-                            Example 1: Is there an association between
-                            type of drink purchased (coffee or tea)
-                            and season (winter or summer)?
+                            Both variables are measured along a
+                            continuous scale.
 
                             <br><br>
 
-                            Example 2: Were the distributions of book
-                            genres (true crime, romance, non-fiction,
-                            other) the same as last year?
+                            Example: Is there a relationship between
+                            phone use (hours) and sleep (hours)?
                         </span>
-
                     </span>
 
                 </label>
 
 
-                <!-- CATEGORICAL + CONTINUOUS -->
-
                 <label class="feature-option">
 
                     <input
                         type="radio"
                         name="measurement"
-                        id="catCont"
-                        onchange="selectMeasurement('cat_cont')"
+                        onchange="selectMeasurement('categorical_continuous')"
                     >
 
                     <span>
-
                         <span class="feature-title">
-                            Categorical + Continuous
+                            Categorical IV + Continuous DV
                         </span>
 
                         <span class="feature-subtitle">
+                            The independent variable consists of
+                            groups, and the dependent variable is
+                            measured along a continuous scale.
+
+                            <br><br>
+
                             Example: Is there a difference in weight
                             (kilograms) based on type of diet
                             (Diet A vs. Diet B)?
                         </span>
-
                     </span>
 
                 </label>
 
-
-                <!-- CONTINUOUS ONLY -->
 
                 <label class="feature-option">
 
                     <input
                         type="radio"
                         name="measurement"
-                        id="continuous"
-                        onchange="selectMeasurement('continuous')"
+                        onchange="selectMeasurement('continuous_categorical')"
                     >
 
                     <span>
-
                         <span class="feature-title">
-                            Continuous Only
+                            Continuous IV + Categorical DV
                         </span>
 
                         <span class="feature-subtitle">
-                            Example: Is there a relationship between
-                            phone use (hours) and sleep (hours)?
+                            The predictor variable is continuous,
+                            and the outcome variable consists of
+                            categories.
+
+                            <br><br>
+
+                            Example: Can age predict whether an
+                            employee leaves an organization?
+                        </span>
+                    </span>
+
+                </label>
+
+
+                <label class="feature-option">
+
+                    <input
+                        type="radio"
+                        name="measurement"
+                        onchange="selectMeasurement('categorical_categorical')"
+                    >
+
+                    <span>
+                        <span class="feature-title">
+                            Categorical IV + Categorical DV
                         </span>
 
+                        <span class="feature-subtitle">
+                            Both variables consist of categories.
+
+                            <br><br>
+
+                            Example: Is type of drink purchased
+                            (coffee or tea) associated with season
+                            (winter or summer)?
+                        </span>
+                    </span>
+
+                </label>
+
+
+                <label class="feature-option">
+
+                    <input
+                        type="radio"
+                        name="measurement"
+                        onchange="selectMeasurement('one_categorical')"
+                    >
+
+                    <span>
+                        <span class="feature-title">
+                            One Categorical Variable
+                        </span>
+
+                        <span class="feature-subtitle">
+                            There is no IV or DV. You have one
+                            categorical variable and want to compare
+                            observed frequencies with expected
+                            frequencies.
+
+                            <br><br>
+
+                            Example: Are the observed frequencies
+                            of book genres different from the
+                            expected distribution?
+                        </span>
                     </span>
 
                 </label>
@@ -586,7 +635,7 @@ h1 {
 
         <h2>02. Examine the Data</h2>
 
-        <span class="section-label">Variable Count or Distribution</span>
+        <span class="section-label">Distribution or Predictor Count</span>
 
     </div>
 
@@ -598,9 +647,7 @@ h1 {
 
                 <span class="question-number">2</span>
 
-                <span id="question2Text">
-                    Question 2
-                </span>
+                <span id="question2Text"></span>
 
             </div>
 
@@ -615,9 +662,9 @@ h1 {
 
     <div class="section-heading">
 
-        <h2>03. Identify Your Research Design</h2>
+        <h2>03. Clarify Your Analysis</h2>
 
-        <span class="section-label">Independent or Related Groups</span>
+        <span class="section-label">Research Purpose or Design</span>
 
     </div>
 
@@ -629,73 +676,11 @@ h1 {
 
                 <span class="question-number">3</span>
 
-                Is the research between or within subjects?
+                <span id="question3Text"></span>
 
             </div>
 
-            <div class="feature-list">
-
-                <!-- BETWEEN -->
-
-                <label class="feature-option">
-
-                    <input
-                        type="radio"
-                        name="design"
-                        onchange="selectDesign('between')"
-                    >
-
-                    <span>
-
-                        <span class="feature-title">
-                            Between Subjects
-                        </span>
-
-                        <span class="feature-subtitle">
-                            Different participants are in each group.
-
-                            <br><br>
-
-                            Example: Compare stress scores between
-                            a treatment group and a control group.
-                        </span>
-
-                    </span>
-
-                </label>
-
-
-                <!-- WITHIN -->
-
-                <label class="feature-option">
-
-                    <input
-                        type="radio"
-                        name="design"
-                        onchange="selectDesign('within')"
-                    >
-
-                    <span>
-
-                        <span class="feature-title">
-                            Within Subjects
-                        </span>
-
-                        <span class="feature-subtitle">
-                            The same participants are measured in
-                            multiple conditions or at multiple time points.
-
-                            <br><br>
-
-                            Example: Compare stress scores before
-                            and after an intervention.
-                        </span>
-
-                    </span>
-
-                </label>
-
-            </div>
+            <div class="feature-list" id="question3Options"></div>
 
         </div>
 
@@ -745,132 +730,75 @@ h1 {
 ========================================= */
 
 let state = {
-
     measurement: null,
-
-    variableCount: null,
-
     normality: null,
-
-    design: null
-
+    purpose: null,
+    design: null,
+    predictorCount: null
 };
 
 
 /* =========================================
+   SHARED DISPLAY FUNCTIONS
+========================================= */
+
+function hideResult() {
+    document.getElementById("resultPanel").style.display = "none";
+    document.getElementById("resetButton").style.display = "none";
+}
+
+
+function hideQuestion3() {
+    document.getElementById("question3").classList.add("hidden");
+    document.getElementById("question3Options").innerHTML = "";
+}
+
+
+function hideQuestion2() {
+    document.getElementById("question2").classList.add("hidden");
+    document.getElementById("question2Options").innerHTML = "";
+}
+
+
+function scrollToElement(element) {
+    setTimeout(function() {
+        element.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }, 100);
+}
+
+
+/* =========================================
    QUESTION 1
-   MEASUREMENT LEVEL
+   IDENTIFY DATA STRUCTURE
 ========================================= */
 
 function selectMeasurement(value) {
 
     state.measurement = value;
-
-    state.variableCount = null;
-
     state.normality = null;
-
+    state.purpose = null;
     state.design = null;
+    state.predictorCount = null;
 
-
-    document.getElementById("resultPanel").style.display = "none";
-
-    document.getElementById("resetButton").style.display = "none";
-
-    document.getElementById("question3").classList.add("hidden");
-
+    hideResult();
+    hideQuestion3();
 
     const question2 = document.getElementById("question2");
-
     const question2Text = document.getElementById("question2Text");
-
     const question2Options = document.getElementById("question2Options");
-
 
     question2.classList.remove("hidden");
 
 
-    /* CATEGORICAL ONLY */
+    /* CONTINUOUS IV + CONTINUOUS DV */
 
-    if (value === "categorical") {
-
-        question2Text.textContent =
-            "How many categorical variables are there?";
-
-
-        question2Options.innerHTML = `
-
-            <label class="feature-option">
-
-                <input
-                    type="radio"
-                    name="variableCount"
-                    onchange="selectVariableCount('one')"
-                >
-
-                <span>
-
-                    <span class="feature-title">
-                        One
-                    </span>
-
-                    <span class="feature-subtitle">
-                        You have one categorical variable and are
-                        comparing observed frequencies to expected
-                        frequencies.
-
-                        <br><br>
-
-                        Example: Are the observed frequencies of
-                        book genres different from what would
-                        be expected?
-                    </span>
-
-                </span>
-
-            </label>
-
-
-            <label class="feature-option">
-
-                <input
-                    type="radio"
-                    name="variableCount"
-                    onchange="selectVariableCount('two')"
-                >
-
-                <span>
-
-                    <span class="feature-title">
-                        Two
-                    </span>
-
-                    <span class="feature-subtitle">
-                        You have two categorical variables and are
-                        examining whether they are associated.
-
-                        <br><br>
-
-                        Example: Is type of drink associated
-                        with season?
-                    </span>
-
-                </span>
-
-            </label>
-
-        `;
-
-    }
-
-
-    /* CATEGORICAL + CONTINUOUS */
-
-    if (value === "cat_cont") {
+    if (value === "continuous_continuous") {
 
         question2Text.textContent =
-            "How is the continuous data distributed?";
-
+            "Are both continuous variables approximately normally distributed?";
 
         question2Options.innerHTML = `
 
@@ -883,20 +811,73 @@ function selectMeasurement(value) {
                 >
 
                 <span>
-
                     <span class="feature-title">
-                        Normal
+                        Yes
+                    </span>
+
+                    <span class="feature-subtitle">
+                        Both continuous variables are approximately
+                        normally distributed.
+                    </span>
+                </span>
+
+            </label>
+
+            <label class="feature-option">
+
+                <input
+                    type="radio"
+                    name="normality"
+                    onchange="selectNormality('not_normal')"
+                >
+
+                <span>
+                    <span class="feature-title">
+                        No
+                    </span>
+
+                    <span class="feature-subtitle">
+                        At least one of the continuous variables
+                        is not approximately normally distributed.
+                    </span>
+                </span>
+
+            </label>
+
+        `;
+
+    }
+
+
+    /* CATEGORICAL IV + CONTINUOUS DV */
+
+    else if (value === "categorical_continuous") {
+
+        question2Text.textContent =
+            "Is the continuous outcome approximately normally distributed?";
+
+        question2Options.innerHTML = `
+
+            <label class="feature-option">
+
+                <input
+                    type="radio"
+                    name="normality"
+                    onchange="selectNormality('normal')"
+                >
+
+                <span>
+                    <span class="feature-title">
+                        Yes
                     </span>
 
                     <span class="feature-subtitle">
                         The continuous outcome is approximately
                         normally distributed.
                     </span>
-
                 </span>
 
             </label>
-
 
             <label class="feature-option">
 
@@ -907,16 +888,14 @@ function selectMeasurement(value) {
                 >
 
                 <span>
-
                     <span class="feature-title">
-                        Not Normal
+                        No
                     </span>
 
                     <span class="feature-subtitle">
                         The continuous outcome is not approximately
                         normally distributed.
                     </span>
-
                 </span>
 
             </label>
@@ -926,13 +905,12 @@ function selectMeasurement(value) {
     }
 
 
-    /* CONTINUOUS ONLY */
+    /* CONTINUOUS IV + CATEGORICAL DV */
 
-    if (value === "continuous") {
+    else if (value === "continuous_categorical") {
 
         question2Text.textContent =
-            "How is the data distributed?";
-
+            "How many predictor variables are you including?";
 
         question2Options.innerHTML = `
 
@@ -940,45 +918,40 @@ function selectMeasurement(value) {
 
                 <input
                     type="radio"
-                    name="normality"
-                    onchange="selectNormality('normal')"
+                    name="predictorCount"
+                    onchange="selectPredictorCount('one')"
                 >
 
                 <span>
-
                     <span class="feature-title">
-                        Normal
+                        One Predictor
                     </span>
 
                     <span class="feature-subtitle">
-                        The continuous data are approximately
-                        normally distributed.
+                        One variable is used to predict the
+                        categorical outcome.
                     </span>
-
                 </span>
 
             </label>
-
 
             <label class="feature-option">
 
                 <input
                     type="radio"
-                    name="normality"
-                    onchange="selectNormality('not_normal')"
+                    name="predictorCount"
+                    onchange="selectPredictorCount('multiple')"
                 >
 
                 <span>
-
                     <span class="feature-title">
-                        Not Normal
+                        Two or More Predictors
                     </span>
 
                     <span class="feature-subtitle">
-                        The continuous data are not approximately
-                        normally distributed.
+                        Multiple variables are used to predict
+                        the categorical outcome.
                     </span>
-
                 </span>
 
             </label>
@@ -988,56 +961,41 @@ function selectMeasurement(value) {
     }
 
 
-    setTimeout(function() {
+    /* CATEGORICAL IV + CATEGORICAL DV */
 
-        question2.scrollIntoView({
+    else if (value === "categorical_categorical") {
 
-            behavior: "smooth",
-
-            block: "nearest"
-
-        });
-
-    }, 100);
-
-}
-
-
-/* =========================================
-   CATEGORICAL VARIABLE COUNT
-========================================= */
-
-function selectVariableCount(value) {
-
-    state.variableCount = value;
-
-    document.getElementById("resultPanel").style.display = "none";
-
-    document.getElementById("resetButton").style.display = "none";
-
-
-    if (value === "one") {
-
-        showResult(
-            "Chi-Square Goodness-of-Fit Test",
-            "Use this test when you have one categorical variable and want to compare the observed frequencies with expected frequencies."
-        );
-
-        return;
-
-    }
-
-
-    if (value === "two") {
+        hideQuestion2();
+        hideQuestion3();
 
         showResult(
             "Chi-Square Test of Independence",
-            "Use this test when you have two categorical variables and want to determine whether they are statistically associated."
+            "Use this test when you have two categorical variables and want to determine whether they are statistically associated. This test assumes independent observations and adequate expected cell counts."
         );
 
         return;
 
     }
+
+
+    /* ONE CATEGORICAL VARIABLE */
+
+    else if (value === "one_categorical") {
+
+        hideQuestion2();
+        hideQuestion3();
+
+        showResult(
+            "Chi-Square Goodness-of-Fit Test",
+            "Use this test when you have one categorical variable and want to compare the observed frequencies with an expected distribution."
+        );
+
+        return;
+
+    }
+
+
+    scrollToElement(question2);
 
 }
 
@@ -1051,80 +1009,202 @@ function selectNormality(value) {
 
     state.normality = value;
 
+    state.purpose = null;
+    state.design = null;
 
-    if (state.measurement === "continuous") {
+    hideResult();
+    hideQuestion3();
 
-        showContinuousResult();
 
-        return;
+    /* CONTINUOUS IV + CONTINUOUS DV */
+
+    if (state.measurement === "continuous_continuous") {
+
+        showQuestion3(
+            "What is the primary purpose of your analysis?",
+            [
+
+                {
+                    value: "relationship",
+                    title: "Relationship (Association)",
+                    description:
+                        "I want to determine whether two continuous variables are related or associated."
+                },
+
+                {
+                    value: "prediction",
+                    title: "Prediction",
+                    description:
+                        "I want to determine whether one or more variables can predict the value of another continuous variable."
+                }
+
+            ],
+            "purpose"
+        );
 
     }
 
 
-    if (state.measurement === "cat_cont") {
+    /* CATEGORICAL IV + CONTINUOUS DV */
 
-        const question3 = document.getElementById("question3");
+    else if (state.measurement === "categorical_continuous") {
 
-        question3.classList.remove("hidden");
+        showQuestion3(
+            "What is your research design?",
+            [
 
+                {
+                    value: "between",
+                    title: "Between-Subjects Design",
+                    description:
+                        "Different participants are assigned to each group. Example: Compare stress scores between a treatment group and a control group."
+                },
 
-        document.getElementById("resultPanel").style.display = "none";
+                {
+                    value: "within",
+                    title: "Within-Subjects Design",
+                    description:
+                        "The same participants are measured across two conditions or time points. Example: Compare stress scores before and after an intervention."
+                }
 
-        document.getElementById("resetButton").style.display = "none";
-
-
-        setTimeout(function() {
-
-            question3.scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "nearest"
-
-            });
-
-        }, 100);
+            ],
+            "design"
+        );
 
     }
+
+}
+
+
+/* =========================================
+   DISPLAY QUESTION 3
+========================================= */
+
+function showQuestion3(questionText, options, questionType) {
+
+    const question3 = document.getElementById("question3");
+    const question3Text = document.getElementById("question3Text");
+    const question3Options = document.getElementById("question3Options");
+
+    question3Text.textContent = questionText;
+
+    question3Options.innerHTML = options.map(function(option) {
+
+        return `
+
+            <label class="feature-option">
+
+                <input
+                    type="radio"
+                    name="${questionType}"
+                    onchange="selectQuestion3('${questionType}', '${option.value}')"
+                >
+
+                <span>
+                    <span class="feature-title">
+                        ${option.title}
+                    </span>
+
+                    <span class="feature-subtitle">
+                        ${option.description}
+                    </span>
+                </span>
+
+            </label>
+
+        `;
+
+    }).join("");
+
+    question3.classList.remove("hidden");
+
+    scrollToElement(question3);
+
+}
+
+
+/* =========================================
+   QUESTION 2
+   LOGISTIC REGRESSION PREDICTOR COUNT
+========================================= */
+
+function selectPredictorCount(value) {
+
+    state.predictorCount = value;
+
+    hideResult();
+    hideQuestion3();
+
+    showResult(
+        "Logistic Regression",
+        "Use logistic regression to examine whether one or more predictor variables are associated with or predict a categorical outcome. Binary logistic regression is appropriate when the dependent variable has two categories. The model can include one predictor or multiple predictors."
+    );
 
 }
 
 
 /* =========================================
    QUESTION 3
-   BETWEEN OR WITHIN
+   PURPOSE OR RESEARCH DESIGN
 ========================================= */
 
-function selectDesign(value) {
+function selectQuestion3(questionType, value) {
 
-    state.design = value;
+    hideResult();
 
-    showCatContResult();
+    if (questionType === "purpose") {
+
+        state.purpose = value;
+
+        showContinuousResult();
+
+    }
+
+    else if (questionType === "design") {
+
+        state.design = value;
+
+        showCatContResult();
+
+    }
 
 }
 
 
 /* =========================================
-   CONTINUOUS-ONLY RESULT
+   CONTINUOUS + CONTINUOUS RESULT
 ========================================= */
 
 function showContinuousResult() {
 
-    if (state.normality === "normal") {
+    if (state.purpose === "relationship") {
 
-        showResult(
-            "Pearson Correlation",
-            "Use Pearson correlation to examine the strength and direction of the linear relationship between two continuous variables when the relevant assumptions are met."
-        );
+        if (state.normality === "normal") {
+
+            showResult(
+                "Pearson Correlation",
+                "Use Pearson correlation to examine the strength and direction of a linear relationship between two continuous variables. Both variables should be approximately normally distributed for conventional inference, and the relationship should be linear without influential outliers."
+            );
+
+        }
+
+        else {
+
+            showResult(
+                "Spearman Correlation",
+                "Use Spearman correlation to examine the strength and direction of a monotonic association between two variables. It is a rank-based alternative to Pearson correlation when the assumptions for Pearson correlation are not met."
+            );
+
+        }
 
     }
 
 
-    if (state.normality === "not_normal") {
+    if (state.purpose === "prediction") {
 
         showResult(
-            "Spearman Correlation",
-            "Use Spearman correlation to examine the strength and direction of an association between two variables when the assumptions for Pearson correlation are not met."
+            "Linear Regression",
+            "Use linear regression when the goal is to predict a continuous outcome using one or more predictor variables. Simple linear regression uses one predictor; multiple linear regression uses two or more predictors. Normality of the raw variables is not required; assess the model residuals and other regression assumptions."
         );
 
     }
@@ -1147,7 +1227,7 @@ function showCatContResult() {
 
         showResult(
             "Independent Samples t-test",
-            "Use this test to compare the means of a continuous outcome between two independent groups when the outcome is approximately normally distributed."
+            "Use this test to compare the means of a continuous outcome between two independent groups. The outcome should be approximately normally distributed within each group, and the observations should be independent. Consider the equal-variance assumption when selecting the appropriate version of the test."
         );
 
     }
@@ -1159,8 +1239,8 @@ function showCatContResult() {
     ) {
 
         showResult(
-            "Mann-Whitney U Test",
-            "Use this nonparametric test to compare two independent groups when the continuous outcome does not meet the normality assumption."
+            "Mann–Whitney U Test",
+            "Use this nonparametric test to compare two independent groups when the assumptions for the independent samples t-test are not met. It compares the distributions or ranks of the two groups."
         );
 
     }
@@ -1174,8 +1254,8 @@ function showCatContResult() {
     ) {
 
         showResult(
-            "Dependent Samples t-test",
-            "Use this test to compare the means of a continuous outcome measured in the same participants under two conditions or at two time points when the outcome is approximately normally distributed."
+            "Paired Samples t-test",
+            "Use this test to compare two related measurements from the same participants, such as scores before and after an intervention. The difference scores between the two measurements should be approximately normally distributed."
         );
 
     }
@@ -1188,7 +1268,7 @@ function showCatContResult() {
 
         showResult(
             "Wilcoxon Signed-Rank Test",
-            "Use this nonparametric test to compare two related or paired measurements when the continuous outcome does not meet the normality assumption."
+            "Use this nonparametric test to compare two related or paired measurements when the assumptions for the paired samples t-test are not met. It is a rank-based alternative for paired observations."
         );
 
     }
@@ -1208,28 +1288,15 @@ function showResult(title, descriptionText) {
 
     const description = document.getElementById("resultDescription");
 
-
     result.textContent = title;
 
     description.textContent = descriptionText;
-
 
     resultPanel.style.display = "block";
 
     document.getElementById("resetButton").style.display = "inline-block";
 
-
-    setTimeout(function() {
-
-        resultPanel.scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "nearest"
-
-        });
-
-    }, 100);
+    scrollToElement(resultPanel);
 
 }
 
@@ -1241,48 +1308,27 @@ function showResult(title, descriptionText) {
 function resetSelector() {
 
     state.measurement = null;
-
-    state.variableCount = null;
-
     state.normality = null;
-
+    state.purpose = null;
     state.design = null;
-
+    state.predictorCount = null;
 
     document
         .querySelectorAll('input[type="radio"]')
         .forEach(function(input) {
-
             input.checked = false;
-
         });
 
-
-    document.getElementById("question2").classList.add("hidden");
-
-    document.getElementById("question2Options").innerHTML = "";
-
-    document.getElementById("question3").classList.add("hidden");
-
-    document.getElementById("resultPanel").style.display = "none";
-
-    document.getElementById("resetButton").style.display = "none";
-
+    hideQuestion2();
+    hideQuestion3();
+    hideResult();
 
     window.scrollTo({
-
         top: 0,
-
         behavior: "smooth"
-
     });
 
 }
-
-
-/* =========================================
-   INITIALIZE
-========================================= */
 
 </script>
 
