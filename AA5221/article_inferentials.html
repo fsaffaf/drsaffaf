@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inferential Statistics</title>
+
+    <link rel="stylesheet" href="../assets/article.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>How Inferential Tests Work</h1>
+
+    <section class="learning-objectives">
+
+        <strong>Learning Objectives</strong>
+
+        <p>By the end of this lesson, you should be able to:</p>
+
+        <ul>
+            <li>Explain the purpose of inferential statistical tests.</li>
+            <li>Understand what a p-value represents.</li>
+            <li>Determine whether a result is statistically significant.</li>
+            <li>Explain the purpose of an effect size.</li>
+            <li>Distinguish statistical significance from the magnitude of a result.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- =========================
+         INFERENTIAL STATISTICS
+    ========================= -->
+
+    <section class="card">
+
+        <h2>Understanding Inferential Tests</h2>
+
+        <p>
+            Inferential statistics allow us to use data collected
+            from a sample to draw conclusions about a larger population.
+        </p>
+
+        <p>
+            For example, suppose we want to investigate whether
+            students who spend more time studying tend to earn
+            higher exam scores.
+        </p>
+
+        <p>
+            We could collect data from a sample of students
+            and conduct an inferential statistical test
+            to determine whether the relationship observed
+            in our sample provides evidence of a relationship
+            in the larger population.
+        </p>
+
+        <p>
+            Inferential tests help us answer two important questions:
+        </p>
+
+        <ul>
+            <li>
+                <strong>Statistical significance:</strong>
+                Do our results provide sufficient evidence
+                against the null hypothesis?
+            </li>
+
+            <li>
+                <strong>Effect size:</strong>
+                How strong or large is the relationship,
+                association, or difference?
+            </li>
+        </ul>
+
+        <div class="highlight">
+
+            <strong>Important:</strong>
+
+            <p>
+                Statistical significance and effect size
+                provide different information.
+                A result can be statistically significant
+                even when the relationship or difference
+                is very small.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         P VALUE
+    ========================= -->
+
+    <section class="card">
+
+        <h2>P-Value (Probability Value)</h2>
+
+        <p>
+            The <strong>"p" in p-value stands for probability.</strong>
+        </p>
+
+        <p>
+            The p-value helps us evaluate whether the results
+            observed in our sample are consistent with
+            the null hypothesis.
+        </p>
+
+        <p>
+            More specifically, the p-value represents
+            the probability of obtaining results
+            as extreme as, or more extreme than,
+            those observed in our sample,
+            <strong>assuming the null hypothesis is true.</strong>
+        </p>
+
+        <p>
+            In simpler terms, the p-value helps us understand
+            how surprising our results would be if
+            there were actually no relationship,
+            association, or difference in the population.
+        </p>
+
+        <h3>Understanding the P-Value</h3>
+
+        <p>
+            The p-value ranges from
+            <strong>0 to 1 (0% to 100%).</strong>
+        </p>
+
+        <ul>
+            <li>
+                <strong>Small p-values:</strong>
+                Our observed results would be relatively
+                unusual if the null hypothesis were true.
+            </li>
+
+            <li>
+                <strong>Large p-values:</strong>
+                Our observed results are more consistent
+                with what we might observe if
+                the null hypothesis were true.
+            </li>
+        </ul>
+
+        <div class="highlight">
+
+            <strong>Remember:</strong>
+
+            <p>
+                Generally, smaller p-values provide
+                stronger evidence against the null hypothesis.
+            </p>
+
+            <p>
+                However, a p-value does not tell us
+                the probability that the null hypothesis
+                is true or false.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ALPHA
+    ========================= -->
+
+    <section class="card">
+
+        <h2>Alpha (α): The Significance Level</h2>
+
+        <p>
+            In statistics, we typically use a benchmark
+            of <strong>0.05 (or 5%).</strong>
+        </p>
+
+        <p>
+            This benchmark is called the
+            <strong>alpha value (α)</strong>
+            or <strong>significance level.</strong>
+        </p>
+
+        <p>
+            Alpha represents the threshold we establish
+            for determining whether our results
+            are statistically significant.
+        </p>
+
+        <p>
+            When we use <strong>α = 0.05</strong>,
+            we are allowing a 5% probability of
+            incorrectly rejecting a true null hypothesis
+            over repeated applications of the testing procedure.
+            This is called a <strong>Type I error.</strong>
+        </p>
+
+        <h3>Interpreting the P-Value</h3>
+
+        <div class="highlight">
+
+            <p>
+                <strong>p &lt; 0.05:</strong>
+                Statistically significant results.
+                Reject the null hypothesis.
+                The results provide evidence
+                in favor of the alternative hypothesis.
+            </p>
+
+            <p>
+                <strong>p ≥ 0.05:</strong>
+                Not statistically significant.
+                Fail to reject the null hypothesis.
+                The results do not provide sufficient
+                evidence against the null hypothesis.
+            </p>
+
+        </div>
+
+        <p>
+            Throughout this course, we will use
+            <strong>α = 0.05.</strong>
+        </p>
+
+        <p>
+            However, stricter significance levels,
+            such as <strong>0.01</strong> and
+            <strong>0.001</strong>, are also commonly used.
+        </p>
+
+        <h3>Examples</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>P-Value</th>
+                    <th>Interpretation</th>
+                    <th>Decision</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>p = .01234</td>
+                    <td>Statistically significant</td>
+                    <td>Reject the null hypothesis</td>
+                </tr>
+
+                <tr>
+                    <td>p = .1234</td>
+                    <td>Not statistically significant</td>
+                    <td>Fail to reject the null hypothesis</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="highlight">
+
+            <strong>Important Distinction:</strong>
+
+            <p>
+                Failing to reject the null hypothesis
+                does not mean we have proven that
+                the null hypothesis is true.
+            </p>
+
+            <p>
+                It simply means that our sample
+                did not provide sufficient evidence
+                to reject it.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EFFECT SIZE
+    ========================= -->
+
+    <section class="card">
+
+        <h2>Effect Size</h2>
+
+        <p>
+            Inferential tests can be accompanied by
+            an <strong>effect size</strong>
+            that helps us understand the magnitude
+            of the results.
+        </p>
+
+        <p>
+            Sometimes the effect size is naturally
+            built into the statistical analysis,
+            such as the correlation coefficient
+            in a Pearson correlation.
+        </p>
+
+        <p>
+            Other times, an effect size needs
+            to be calculated separately,
+            such as Cramer's V for the
+            Chi-Square Test of Independence.
+        </p>
+
+        <p>
+            The effect size tells us the
+            <strong>magnitude (size or strength)</strong>
+            of the observed result.
+        </p>
+
+        <h3>Effect Sizes for Relationships and Associations</h3>
+
+        <p>
+            For hypotheses that test relationships
+            or associations, the effect size tells us
+            <strong>
+                how strong the relationship
+                or association is between two variables.
+            </strong>
+        </p>
+
+        <p>
+            For example, we might investigate
+            the relationship between hours spent
+            studying and exam scores.
+        </p>
+
+        <p>
+            A correlation coefficient helps us
+            understand the strength of that relationship.
+            Its sign also indicates whether the
+            relationship is positive or negative.
+        </p>
+
+        <h3>Effect Sizes for Group Differences</h3>
+
+        <p>
+            For hypotheses that test differences
+            between groups, the effect size tells us
+            <strong>
+                how large the difference is
+                between the groups' scores.
+            </strong>
+        </p>
+
+        <p>
+            For example, suppose we compare
+            average exam scores between students
+            who attended a tutoring program
+            and students who did not.
+        </p>
+
+        <p>
+            An effect size can help us understand
+            whether the difference between
+            the two groups is relatively
+            small or large.
+        </p>
+
+        <h3>Common Effect Sizes</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Inferential Test</th>
+                    <th>Effect Size</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Pearson Correlation</td>
+                    <td>r (Pearson's correlation coefficient)</td>
+                </tr>
+
+                <tr>
+                    <td>Spearman Correlation</td>
+                    <td>ρ (Spearman's rho)</td>
+                </tr>
+
+                <tr>
+                    <td>Chi-Square Test of Independence</td>
+                    <td>Cramer's V</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="highlight">
+
+            <strong>Remember:</strong>
+
+            <p>
+                The p-value helps us determine
+                whether our results are statistically
+                significant.
+            </p>
+
+            <p>
+                The effect size helps us understand
+                how strong or large the observed
+                relationship, association, or difference is.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SIGNIFICANCE VS EFFECT SIZE
+    ========================= -->
+
+    <section class="card">
+
+        <h2>Statistical Significance vs. Effect Size</h2>
+
+        <p>
+            Statistical significance and effect size
+            are related, but they answer
+            different questions.
+        </p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th></th>
+                    <th>P-Value</th>
+                    <th>Effect Size</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td><strong>Purpose</strong></td>
+                    <td>Evaluate evidence against the null hypothesis</td>
+                    <td>Measure the magnitude of the result</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Main Question</strong></td>
+                    <td>Is the result statistically significant?</td>
+                    <td>How strong or large is the result?</td>
+                </tr>
+
+                <tr>
+                    <td><strong>Interpretation</strong></td>
+                    <td>Compare the p-value with alpha</td>
+                    <td>Interpret the size using the appropriate effect-size measure</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <h3>Example</h3>
+
+        <p>
+            Suppose a researcher investigates
+            the relationship between study time
+            and exam scores.
+        </p>
+
+        <p>
+            The analysis produces the following results:
+        </p>
+
+        <div class="highlight">
+
+            <p><strong>p = .003</strong></p>
+
+            <p><strong>r = .15</strong></p>
+
+        </div>
+
+        <p>
+            Because <strong>p &lt; .05</strong>,
+            the relationship is statistically significant.
+        </p>
+
+        <p>
+            However, the correlation coefficient
+            of <strong>r = .15</strong>
+            indicates a relatively weak
+            positive relationship.
+        </p>
+
+        <p>
+            Therefore, the results provide
+            statistically significant evidence
+            of a relationship, but the observed
+            relationship is weak.
+        </p>
+
+        <div class="highlight">
+
+            <strong>Key Takeaway:</strong>
+
+            <p>
+                A statistically significant result
+                is not necessarily a strong
+                or practically important result.
+            </p>
+
+            <p>
+                Sample size also matters.
+                With sufficiently large samples,
+                even very small effects
+                can become statistically significant.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SUMMARY
+    ========================= -->
+
+    <section class="card">
+
+        <h2>Key Takeaways</h2>
+
+        <ul>
+
+            <li>
+                <strong>Inferential statistics</strong>
+                help us draw conclusions about
+                populations using sample data.
+            </li>
+
+            <li>
+                <strong>The p-value</strong>
+                helps us evaluate how compatible
+                our observed results are with
+                the null hypothesis.
+            </li>
+
+            <li>
+                <strong>Alpha (α)</strong>
+                is the significance threshold
+                used to evaluate the p-value.
+            </li>
+
+            <li>
+                <strong>p &lt; .05</strong>
+                indicates statistical significance
+                when α = .05.
+            </li>
+
+            <li>
+                <strong>p ≥ .05</strong>
+                indicates that the result
+                is not statistically significant
+                when α = .05.
+            </li>
+
+            <li>
+                <strong>Effect size</strong>
+                describes the magnitude
+                of a relationship,
+                association, or difference.
+            </li>
+
+            <li>
+                <strong>Statistical significance
+                does not necessarily mean
+                practical significance.</strong>
+            </li>
+
+        </ul>
+
+    </section>
+
+</main>
