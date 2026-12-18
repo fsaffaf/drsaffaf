@@ -3,424 +3,473 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>p-Value Decision Tool</title>
+<title>p-Value Interpreter | AA 5221</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #f4f6f9;
-  color: #222222;
+:root {
+  --blue: #174a73;
+  --bright-blue: #0e68b3;
+  --navy: #142b40;
+  --background: #f4f7fa;
+  --white: #ffffff;
+  --text: #344454;
+  --muted: #718096;
+  --line: #dce5ed;
+  --light-blue: #eef6fc;
+  --blue-border: #c9dfef;
+  --soft-gray: #f6f8fa;
+  --success-text: #174a73;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-*, *::before, *::after {
-  box-sizing: inherit;
+html,
+body {
+  margin: 0;
+  min-height: 100%;
 }
 
 body {
   min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
+  background: var(--background);
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.65;
 }
-
-body::before,
-body::after {
-  content: none;
-}
-
-/* =========================================
-   MAIN LAYOUT
-   ========================================= */
 
 .wrapper {
-  width: 100%;
-  max-width: 780px;
+  width: min(100% - 40px, 820px);
   margin: 0 auto;
-  padding: 2rem;
+  padding: 52px 0 64px;
 }
 
-.card {
-  width: 100%;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
+.page-header {
+  margin-bottom: 28px;
 }
 
-.content {
-  padding: 2.5rem;
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 15px;
+  color: var(--bright-blue);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-/* =========================================
-   HEADER
-   ========================================= */
-
-.header {
-  text-align: center;
-  margin-bottom: 2rem;
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--bright-blue);
 }
 
-.pill {
-  display: inline-block;
-  padding: 0.45rem 1rem;
-  border-radius: 999px;
-  background: #f0f7fc;
-  border: 1px solid #d9eaf7;
-  color: #0e68b3;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 1.25rem;
+h1,
+h2,
+h3 {
+  font-family: "Manrope", sans-serif;
 }
 
-.header h1 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #0e68b3;
-  line-height: 1.2;
+h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2.1rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
 }
 
-.header p {
-  color: #444444;
-  max-width: 620px;
-  margin: 0 auto;
+.page-description {
+  max-width: 650px;
+  margin: 14px 0 0;
+  color: #58697a;
+  font-size: 1.04rem;
   line-height: 1.8;
-  font-size: 1.05rem;
 }
 
-/* =========================================
-   CHOICE BUTTONS
-   ========================================= */
-
-.choice-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
+.panel {
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(20, 43, 64, 0.045);
 }
 
-.choice {
+.panel-content {
+  padding: clamp(22px, 5vw, 38px);
+}
+
+.section-kicker {
+  margin: 0 0 7px;
+  color: var(--bright-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.35rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.section-description {
+  margin: 0;
+  color: #637486;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+.input-area {
+  margin-top: 26px;
+  padding: 22px;
+  background: #f8fafc;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.input-label {
   display: block;
+  margin-bottom: 9px;
+  color: var(--navy);
+  font-size: 0.91rem;
+  font-weight: 700;
+}
+
+.input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.p-value-input {
   width: 100%;
   min-width: 0;
-  padding: 1.5rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #222222;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  padding: 14px 16px;
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid #bdcbd8;
+  border-radius: 9px;
+  font: 600 1.1rem "DM Sans", sans-serif;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
-.choice.nonsig {
-  background: #ffffff;
-  border-color: #d9e2ec;
+.p-value-input:focus {
+  outline: none;
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 0 3px rgba(14, 104, 179, 0.12);
 }
 
-.choice.sig {
-  background: #f3f9fe;
-  border-color: #b9d8ef;
+.p-value-input::placeholder {
+  color: #9aa8b5;
+  font-weight: 400;
 }
 
-.choice:hover {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-  transform: translateY(-1px);
+.input-hint {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
-.choice.active {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-  box-shadow: 0 0 0 2px rgba(14, 104, 179, 0.12);
+.input-error {
+  display: none;
+  margin: 9px 0 0;
+  color: #a33b3b;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
-
-.choice:focus-visible {
-  outline: 3px solid rgba(14, 104, 179, 0.3);
-  outline-offset: 3px;
-}
-
-.choice-title {
-  display: block;
-  font-size: 1.15rem;
-  font-weight: 650;
-  color: #0e68b3;
-  line-height: 1.5;
-}
-
-.choice-sub {
-  display: block;
-  font-size: 0.9rem;
-  color: #555555;
-  margin-top: 0.4rem;
-  line-height: 1.6;
-}
-
-/* =========================================
-   RESULTS
-   ========================================= */
 
 .result {
   display: none;
-  margin-top: 1.5rem;
-  padding: 1.75rem;
-  border-radius: 12px;
-  background: #f0f7fc;
-  border: 1px solid #b9d8ef;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  animation: fadeIn 0.3s ease;
-}
-
-.result.sig {
-  background: #f0f7fc;
-  border-color: #b9d8ef;
+  margin-top: 24px;
+  padding: 25px;
+  border: 1px solid var(--blue-border);
+  border-radius: 13px;
+  background: var(--light-blue);
+  animation: fadeIn 0.24s ease;
 }
 
 .result.nonsig {
-  background: #f4f6f9;
-  border-color: #d9e2ec;
+  background: var(--soft-gray);
+  border-color: var(--line);
+}
+
+.result-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
 }
 
 .result h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 650;
-  color: #0e68b3;
-  line-height: 1.3;
+  margin: 0;
+  color: var(--blue);
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }
 
-.result p {
-  color: #444444;
-  margin: 0 0 1.2rem;
-  line-height: 1.8;
+.result.nonsig h2 {
+  color: var(--navy);
 }
 
-/* =========================================
-   RESULT ITEMS
-   ========================================= */
+.status {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  color: var(--blue);
+  background: #deedf8;
+  border: 1px solid #c3dced;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 
-.list {
+.nonsig .status {
+  color: #596a79;
+  background: #edf1f4;
+  border-color: #dce3e9;
+}
+
+.result-intro {
+  margin: 0 0 18px;
+  color: #536577;
+  line-height: 1.75;
+}
+
+.result-items {
+  display: grid;
+  gap: 9px;
+}
+
+.result-item {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.item {
-  padding: 1rem;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  color: #344454;
   background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  color: #333333;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+  border: 1px solid rgba(190, 207, 220, 0.75);
+  border-radius: 9px;
+  line-height: 1.65;
 }
 
-/* =========================================
-   ANIMATION
-   ========================================= */
+.result-item::before {
+  content: "";
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: var(--bright-blue);
+}
+
+.nonsig .result-item::before {
+  background: #8493a0;
+}
+
+.guidance {
+  margin-top: 22px;
+  padding: 17px 19px;
+  background: #ffffff;
+  border-left: 3px solid var(--bright-blue);
+  border-radius: 0 8px 8px 0;
+  color: #58697a;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.guidance strong {
+  color: var(--navy);
+}
+
+.footer-note {
+  margin: 20px 2px 0;
+  color: #7a8996;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* =========================================
-   TABLET AND MOBILE
-   ========================================= */
-
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .wrapper {
-    padding: 1rem;
+    width: min(100% - 28px, 820px);
+    padding: 34px 0 44px;
   }
 
-  .content {
-    padding: 1.5rem;
+  .panel-content {
+    padding: 22px 18px;
   }
 
-  .choice-grid {
-    grid-template-columns: 1fr;
+  .input-area {
+    padding: 17px;
   }
 
   .result {
-    padding: 1.25rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .wrapper {
-    padding: 0.75rem;
+    padding: 19px;
   }
 
-  .content {
-    padding: 1.25rem;
-  }
-
-  .choice {
-    padding: 1.15rem;
-  }
-
-  .result {
-    padding: 1rem;
-  }
-
-  .header p {
-    font-size: 0.95rem;
+  .result-heading {
+    flex-direction: column;
+    gap: 9px;
   }
 }
 </style>
 </head>
 
 <body>
+<main class="wrapper">
+  <header class="page-header">
+    <div class="eyebrow">AA 5221 · Applied Analytics and Research Methods I</div>
+    <h1>p-Value Interpreter</h1>
+    <p class="page-description">
+      Enter the p-value from your statistical test to determine whether the result
+      is statistically significant at the .05 significance level.
+    </p>
+  </header>
 
-<div class="wrapper">
-  <div class="card">
-    <div class="content">
+  <section class="panel" aria-labelledby="entry-heading">
+    <div class="panel-content">
+      <p class="section-kicker">01 / Enter your result</p>
+      <h2 class="section-title" id="entry-heading">What is your obtained p-value?</h2>
+      <p class="section-description">
+        Type the p-value reported in your statistical output. The interpretation
+        will update automatically.
+      </p>
 
-      <div class="header">
-        <h1>P-Value Interpreter</h1>
-        <p>
-          What is your obtained p-value?
-        </p>
-      </div>
-
-      <div class="choice-grid">
-
-        <div
-          class="choice nonsig"
-          onclick="showResult('nonsig')"
-          id="btnNonsig"
-        >
-          <div class="choice-title">p ≥ .05</div>
-          <div class="choice-sub">
-            GREATER THAN or equal to .05
-          </div>
+      <div class="input-area">
+        <label class="input-label" for="pValue">Your p-value</label>
+        <div class="input-row">
+          <input
+            class="p-value-input"
+            id="pValue"
+            name="pValue"
+            type="number"
+            min="0"
+            max="1"
+            step="any"
+            inputmode="decimal"
+            placeholder="Example: 0.032"
+            aria-describedby="inputHint inputError"
+          />
         </div>
+        <p class="input-hint" id="inputHint">Enter a number from 0 to 1 (for example, 0.032 or .071).</p>
+        <p class="input-error" id="inputError" role="alert">Enter a valid p-value between 0 and 1.</p>
+      </div>
 
-        <div
-          class="choice sig"
-          onclick="showResult('sig')"
-          id="btnSig"
-        >
-          <div class="choice-title">p &lt; .05</div>
-          <div class="choice-sub">
-            LESS THAN .05
-          </div>
+      <section id="result" class="result" aria-live="polite" aria-atomic="true">
+        <div class="result-heading">
+          <h2 id="resultTitle">Interpretation</h2>
+          <span class="status" id="resultStatus"></span>
         </div>
+        <p class="result-intro" id="resultSubtitle"></p>
+        <div class="result-items" id="resultList"></div>
+        <div class="guidance" id="guidance"></div>
+      </section>
 
-      </div>
-
-      <div id="result" class="result">
-
-        <h2 id="resultTitle"></h2>
-
-        <p id="resultSubtitle"></p>
-
-        <div class="list" id="resultList"></div>
-
-      </div>
-
+      <p class="footer-note">
+        Decision rule: compare the obtained p-value with α = .05. A p-value exactly
+        equal to .05 is not below the .05 threshold.
+      </p>
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script>
+const pValueInput = document.getElementById("pValue");
+const result = document.getElementById("result");
+const resultTitle = document.getElementById("resultTitle");
+const resultStatus = document.getElementById("resultStatus");
+const resultSubtitle = document.getElementById("resultSubtitle");
+const resultList = document.getElementById("resultList");
+const guidance = document.getElementById("guidance");
+const inputError = document.getElementById("inputError");
 
-function showResult(type) {
+function clearResult() {
+  result.style.display = "none";
+  result.className = "result";
+  inputError.style.display = "none";
+}
 
-  const result = document.getElementById("result");
-  const list = document.getElementById("resultList");
+function addResultItem(message) {
+  const item = document.createElement("div");
+  item.className = "result-item";
+  item.textContent = message;
+  resultList.appendChild(item);
+}
 
-  const btnNonsig = document.getElementById("btnNonsig");
-  const btnSig = document.getElementById("btnSig");
+function interpretPValue() {
+  const rawValue = pValueInput.value.trim();
 
-  /* Remove active state from both buttons */
-  btnNonsig.classList.remove("active");
-  btnSig.classList.remove("active");
-
-  /* Clear previous results */
-  list.innerHTML = "";
-
-  /* Non-significant result */
-  if (type === "nonsig") {
-
-    btnNonsig.classList.add("active");
-
-    result.className = "result nonsig";
-
-    document.getElementById("resultTitle").textContent =
-      "Results";
-
-    document.getElementById("resultSubtitle").textContent =
-      "Your p-value is greater than or equal to .05.";
-
-    [
-      "The null hypothesis is supported.",
-      "The results are NOT statistically significant.",
-      "Do not calculate the effect size."
-    ].forEach(function(text) {
-
-      const div = document.createElement("div");
-
-      div.className = "item";
-
-      div.textContent = text;
-
-      list.appendChild(div);
-
-    });
+  if (rawValue === "") {
+    clearResult();
+    return;
   }
 
-  /* Significant result */
-  if (type === "sig") {
+  const pValue = Number(rawValue);
 
-    btnSig.classList.add("active");
+  if (!Number.isFinite(pValue) || pValue < 0 || pValue > 1) {
+    clearResult();
+    inputError.style.display = "block";
+    return;
+  }
 
+  inputError.style.display = "none";
+  resultList.innerHTML = "";
+
+  const formattedP = pValue.toFixed(4).replace(/^0/, "");
+
+  if (pValue < 0.05) {
     result.className = "result sig";
+    resultTitle.textContent = "Statistically Significant";
+    resultStatus.textContent = "p < .05";
+    resultSubtitle.textContent =
+      `Your p-value is ${formattedP}, which is less than .05. The result is statistically significant at the .05 level.`;
 
-    document.getElementById("resultTitle").textContent =
-      "Results";
+    addResultItem("Reject the null hypothesis.");
+    addResultItem("The results are statistically significant.");
+    addResultItem("The findings provide evidence in favor of the alternative hypothesis.");
 
-    document.getElementById("resultSubtitle").textContent =
-      "Your p-value is less than .05.";
+    guidance.innerHTML =
+      "<strong>Next step:</strong> Report and interpret an appropriate effect size alongside your statistical test results. Statistical significance and effect size describe different aspects of a finding.";
+  } else {
+    result.className = "result nonsig";
+    resultTitle.textContent = "Not Statistically Significant";
+    resultStatus.textContent = "p ≥ .05";
+    resultSubtitle.textContent =
+      `Your p-value is ${formattedP}, which is greater than or equal to .05. The result is not statistically significant at the .05 level.`;
 
-    [
-      "The alternative hypothesis is supported.",
-      "The results ARE statistically significant.",
-      "Proceed with calculating the effect size."
-    ].forEach(function(text) {
+    addResultItem("Fail to reject the null hypothesis.");
+    addResultItem("The results are not statistically significant.");
+    addResultItem("The analysis does not provide sufficient evidence to support the alternative hypothesis.");
 
-      const div = document.createElement("div");
-
-      div.className = "item";
-
-      div.textContent = text;
-
-      list.appendChild(div);
-
-    });
+    guidance.innerHTML =
+      "<strong>Important:</strong> A non-significant result does not prove that the null hypothesis is true. Effect sizes can still be informative and should not be withheld solely because a result is not statistically significant.";
   }
 
-  /* Show result */
   result.style.display = "block";
 }
 
+pValueInput.addEventListener("input", interpretPValue);
 </script>
-
 </body>
 </html>
