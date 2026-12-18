@@ -6,468 +6,433 @@
 <title>Hypothesis Writer</title>
 
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #f4f6f9;
-  color: #222222;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --blue: #174a73;
+  --bright-blue: #0e68b3;
+  --navy: #142b40;
+  --background: #f4f7fa;
+  --white: #ffffff;
+  --text: #344454;
+  --muted: #718096;
+  --line: #e2e8f0;
+  --light-blue: #eaf3fa;
+  --orange: #e67e22;
 }
 
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
+  margin: 0;
   min-height: 100vh;
-  position: relative;
+  padding: 40px 20px 70px;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
 
-body::before,
-body::after {
-  content: none;
-}
-
-/* =========================================
-   MAIN LAYOUT
-   ========================================= */
-
-.measurement-wrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  box-sizing: border-box;
-}
+.measurement-wrapper { width: 100%; }
 
 .glass {
   width: 100%;
-  max-width: 720px;
-  padding: 2.5rem;
-  box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
-.glass h2 {
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #0e68b3;
+.header { margin-bottom: 30px; }
+
+.eyebrow {
+  color: var(--bright-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
-.glass p {
-  margin: 0 0 2rem;
-  text-align: center;
-  color: #444444;
-  font-size: 1.05rem;
-  line-height: 1.8;
+h1 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
 }
 
-/* =========================================
-   QUESTION ROWS
-   ========================================= */
-
-.question-row {
-  margin-bottom: 1.5rem;
-  animation: fadeIn 0.3s ease;
+.subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.question-row.hidden {
-  display: none;
+.intro {
+  margin-bottom: 32px;
+  padding: 20px 23px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 8px;
 }
+
+.intro strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.section-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.question-panel {
+  margin-bottom: 28px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.question-row { animation: fadeIn 0.3s ease; }
+.question-row.hidden { display: none; }
 
 .question-title {
-  margin-bottom: 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: #0e68b3;
+  margin-bottom: 17px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 .question-number {
-  color: #0e68b3;
-  margin-right: 0.4rem;
+  display: inline-flex;
+  width: 27px;
+  height: 27px;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  border-radius: 5px;
+  background: var(--light-blue);
+  color: var(--bright-blue);
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  vertical-align: middle;
 }
-
-/* =========================================
-   QUESTION 1: TWO-COLUMN HEADER
-   ========================================= */
 
 .question-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 15px;
+  margin-bottom: 17px;
 }
 
 .question-header .question-title {
   flex: 1;
   min-width: 0;
-  margin-bottom: 0;
-  text-align: left;
-}
-
-/* =========================================
-   RESEARCH DESIGN SELECTOR LINK
-   ========================================= */
-
-.selector-help {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 0 0 1.25rem;
-  padding: 1rem;
-  border: 1px solid #d9eaf7;
-  border-radius: 12px;
-  background: #f3f9fe;
-}
-
-.selector-help-text {
   margin: 0;
-  color: #444444;
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
 .selector-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.65rem 1rem;
-  border: 1px solid #0e68b3;
-  border-radius: 999px;
-  background: #0e68b3;
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 650;
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  background: var(--blue);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
   line-height: 1.4;
   text-decoration: none;
-  transition: background 0.2s ease,
-              border-color 0.2s ease,
-              transform 0.2s ease,
-              box-shadow 0.2s ease;
-  box-sizing: border-box;
-  flex-shrink: 0;
-  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .selector-pill:hover {
-  background: #2b6cb0;
-  border-color: #2b6cb0;
-  color: #ffffff;
+  background: var(--bright-blue);
+  border-color: var(--bright-blue);
+  color: var(--white);
   text-decoration: none;
   transform: translateY(-1px);
-  box-shadow: 0 3px 8px rgba(14, 104, 179, 0.2);
 }
 
-.selector-pill:focus-visible {
-  outline: 3px solid rgba(14, 104, 179, 0.3);
+.selector-pill:focus-visible,
+.generate-btn:focus-visible,
+.input-group input:focus-visible {
+  outline: 3px solid rgba(14, 104, 179, 0.25);
   outline-offset: 3px;
 }
 
-.selector-arrow {
-  font-size: 1rem;
-  line-height: 1;
-}
-
-/* =========================================
-   RESEARCH DESIGN OPTIONS
-   ========================================= */
-
 .feature-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
 }
 
 .feature-option {
   display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.15rem;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  color: #222222;
-  cursor: pointer;
-  transition: 0.25s ease;
+  align-items: flex-start;
+  gap: 11px;
   min-width: 0;
-  box-sizing: border-box;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .feature-option:hover {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-  transform: translateY(-1px);
+  background: #f7fbfe;
+  border-color: #a8c7df;
+  transform: translateY(-2px);
 }
 
 .feature-option:has(input:checked) {
-  background: #f0f7fc;
-  border-color: #0e68b3;
+  background: var(--light-blue);
+  border-color: var(--bright-blue);
+  box-shadow: inset 0 0 0 1px var(--bright-blue);
 }
 
 .feature-option input {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: #0e68b3;
-  cursor: pointer;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
   flex-shrink: 0;
+  accent-color: var(--bright-blue);
+  cursor: pointer;
+}
+
+.feature-option input:focus-visible {
+  outline: 2px solid var(--bright-blue);
+  outline-offset: 3px;
 }
 
 .feature-title {
-  font-weight: 600;
-  color: #0e68b3;
+  display: block;
+  color: var(--blue);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .feature-subtitle {
-  font-size: 0.85rem;
-  color: #555555;
-  margin-top: 0.15rem;
   display: block;
-  line-height: 1.6;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
 }
-
-
-/* =========================================
-   VARIABLE AND UNIT INPUT PANEL
-   ========================================= */
 
 .input-panel {
   display: none;
-  margin-bottom: 2rem;
   animation: fadeIn 0.3s ease;
 }
 
 .input-grid {
   display: grid;
-  grid-template-columns: minmax(105px, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 0.75rem 1rem;
+  grid-template-columns: minmax(115px, 0.8fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 13px 16px;
   align-items: center;
 }
 
 .input-column-header {
-  color: #0e68b3;
-  font-size: 0.9rem;
+  padding-bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
   font-weight: 700;
-  text-align: left;
-  padding-bottom: 0.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 .variable-row-label {
-  color: #333333;
-  font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.4;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
-.input-group {
-  min-width: 0;
-}
+.input-group { min-width: 0; }
 
 .input-group input {
   display: block;
   width: 100%;
   min-width: 0;
-  box-sizing: border-box;
-  padding: 0.75rem;
-  border-radius: 8px;
-  border: 1px solid #d9e2ec;
-  background: #ffffff;
-  color: #222222;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 13px;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.input-group input::placeholder {
-  color: #777777;
-  opacity: 1;
-}
+.input-group input::placeholder { color: #94a3b8; opacity: 1; }
 
 .input-group input:focus {
-  border-color: #0e68b3;
-  box-shadow: 0 0 0 3px rgba(14, 104, 179, 0.12);
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 0 3px rgba(14, 104, 179, 0.10);
 }
-
-/* MOBILE LAYOUT */
-
-@media (max-width: 520px) {
-  .input-grid {
-    grid-template-columns: 85px minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 0.75rem 0.5rem;
-  }
-
-  .variable-row-label {
-    font-size: 0.78rem;
-  }
-
-  .input-column-header {
-    font-size: 0.8rem;
-  }
-
-  .input-group input {
-    padding: 0.65rem 0.4rem;
-    font-size: 0.85rem;
-  }
-}
-
-
-/* =========================================
-   GENERATE BUTTON
-   ========================================= */
 
 .generate-btn {
-  margin-top: 1.5rem;
   width: 100%;
-  box-sizing: border-box;
-  padding: 1rem;
-  border: 1px solid #0e68b3;
-  border-radius: 999px;
-  background: #0e68b3;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 650;
+  margin-top: 22px;
+  padding: 13px 18px;
+  border: 1px solid var(--blue);
+  border-radius: 5px;
+  background: var(--blue);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .generate-btn:hover {
-  background: #2b6cb0;
-  border-color: #2b6cb0;
+  background: var(--bright-blue);
+  border-color: var(--bright-blue);
   transform: translateY(-1px);
 }
 
-.generate-btn:focus-visible {
-  outline: 3px solid rgba(14, 104, 179, 0.3);
-  outline-offset: 3px;
-}
-
-/* =========================================
-   RESULTS
-   ========================================= */
-
 .result-panel {
   display: none;
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid #b9d8ef;
-  background: #f0f7fc;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 28px;
+  padding: 25px 27px;
+  border: 1px solid #c8ddeb;
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 9px;
+  background: #edf4f9;
   animation: fadeIn 0.3s ease;
 }
 
-.result-panel.groups-style {
-  border-color: #d9e2ec;
-  background: #f4f6f9;
-}
+.result-top { margin-bottom: 17px; }
 
-.result-top {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+.result-label {
+  margin-bottom: 9px;
+  color: var(--bright-blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
 }
 
 .result-title {
   margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 650;
-  color: #0e68b3;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(21px, 3vw, 27px);
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .hypothesis-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 11px;
 }
 
 .hypothesis-item {
-  display: flex;
-  gap: 0.75rem;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  padding: 1rem;
-  color: #333333;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 13px;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
-/* =========================================
-   ANIMATION
-   ========================================= */
+.hypothesis-item::first-line {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* =========================================
-   TABLET AND MOBILE
-   ========================================= */
-
-@media (max-width: 700px) {
-  .measurement-wrapper {
-    padding: 1rem;
-  }
-
-  .glass {
-    padding: 1.5rem;
-  }
-
-  .feature-list {
-    grid-template-columns: 1fr;
-  }
-
-  .input-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .selector-help {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .result-panel {
-    padding: 1.25rem;
-  }
-
-  .result-top {
-    align-items: flex-start;
-  }
+@media (max-width: 750px) {
+  body { padding: 30px 16px 50px; }
+  .section-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
 }
 
-/* Stack Question 1 on narrow screens */
-
-@media (max-width: 520px) {
-  .question-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .question-header .selector-pill {
-    white-space: normal;
-  }
+@media (max-width: 550px) {
+  body { padding: 25px 13px 45px; }
+  .question-panel { padding: 17px; }
+  .feature-list { grid-template-columns: 1fr; }
+  .result-panel { padding: 20px; }
+  .feature-option { padding: 14px; }
+  .question-header { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .selector-pill { white-space: normal; }
+  .input-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .input-grid > div:first-child { display: none; }
+  .input-column-header { display: none; }
+  .variable-row-label { margin-top: 10px; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 </style>
 </head>
 
@@ -477,11 +442,28 @@ body::after {
 
   <div class="glass">
 
-    <h2>Hypothesis Writer</h2>
+    <header class="header">
+      <div class="eyebrow">AA 5221 · Applied Analytics and Research Methods I</div>
+      <h1>Hypothesis Writer</h1>
+      <p class="subtitle">
+        Answer each question to turn a research question into clear, testable hypotheses.
+      </p>
+    </header>
 
-    <p>
-      Answer each question to turn a research question into hypotheses.
-    </p>
+    <section class="intro">
+      <strong>Writing Research Hypotheses</strong>
+      <p>
+        Your research design determines how your hypotheses are written.
+        Select the design that matches your study, then enter the variables
+        and their units of measurement to generate a null and alternative hypothesis.
+      </p>
+    </section>
+
+    <div class="section-heading">
+      <h2>01. Identify Your Research Design</h2>
+      <span class="section-label">Study Design</span>
+    </div>
+    <section class="question-panel">
 
     <!-- ========================================= -->
     <!-- QUESTION 1: RESEARCH DESIGN -->
@@ -549,12 +531,19 @@ body::after {
       </div>
 
     </div>
+    </section>
 
     <!-- ========================================= -->
     <!-- QUESTION 2: VARIABLE NAMES AND UNITS -->
     <!-- ========================================= -->
 
     
+<div id="inputSection" style="display: none;">
+<div class="section-heading">
+  <h2>02. Define Your Variables</h2>
+  <span class="section-label">Variable Names and Measurement Units</span>
+</div>
+<section class="question-panel">
 <div id="inputPanel" class="input-panel">
 
   <div class="question-title">
@@ -635,6 +624,8 @@ body::after {
   </button>
 
 </div>
+</section>
+</div>
 
 
     <!-- ========================================= -->
@@ -644,14 +635,8 @@ body::after {
     <div id="resultPanel" class="result-panel">
 
       <div class="result-top">
-
-        <div
-          class="result-title"
-          id="resultTitle"
-        >
-          Results
-        </div>
-
+        <div class="result-label">Generated Research Hypotheses</div>
+        <h2 class="result-title" id="resultTitle">Results</h2>
       </div>
 
       <div class="hypothesis-list">
@@ -680,6 +665,10 @@ body::after {
 
     </div>
 
+    <div class="footer">
+      AA 5221 · Applied Analytics and Research Methods I
+    </div>
+
   </div>
 
 </div>
@@ -697,6 +686,7 @@ function selectDesign(type) {
   selectedDesign = type;
 
   const inputPanel = document.getElementById("inputPanel");
+  const inputSection = document.getElementById("inputSection");
   const resultPanel = document.getElementById("resultPanel");
 
   const label1 = document.getElementById("label1");
@@ -754,6 +744,7 @@ function selectDesign(type) {
 
   }
 
+  inputSection.style.display = "block";
   inputPanel.style.display = "block";
 
   setTimeout(() => {
