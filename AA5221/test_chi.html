@@ -1,771 +1,1323 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Chi-Square Test of Independence</title>
-
-    <link rel="stylesheet" href="../assets/article.css">
-</head>
-
-<body>
-<div class="container">
-
-  <h1>Understanding and Conducting a Chi-Square Test of Independence</h1>
-
-  <div class="learning-objectives">
-    <h2>Learning Objectives</h2>
-    <p>By the end of this article, you should be able to:</p>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Chi-Square Test of Independence
+  </title>
+  <link href="../assets/article.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="container">
+   <h1>
+    Understanding and Conducting a Chi-Square Test of Independence
+   </h1>
+   <div class="learning-objectives">
+    <ul>
+     <li>
+      Explain the purpose of a Chi-Square Test of Independence.
+     </li>
+     <li>
+      Identify when a Chi-Square Test of Independence is appropriate.
+     </li>
+     <li>
+      Develop null and alternate hypotheses for categorical variables.
+     </li>
+     <li>
+      Explain the difference between observed and expected frequencies.
+     </li>
+     <li>
+      Identify and evaluate the assumptions of the test.
+     </li>
+     <li>
+      Interpret the chi-square statistic and p-value.
+     </li>
+     <li>
+      Explain and interpret Cram&eacute;r's V as an effect size.
+     </li>
+    </ul>
+   </div>
+   <!-- PART 1 -->
+   <div class="card">
+    <h2>
+     1. What Is a Chi-Square Test of Independence?
+    </h2>
+    <p>
+     A Chi-Square Test of Independence is an inferential statistical test used to determine whether
+     <strong>
+      two categorical variables are associated with one another.
+     </strong>
+    </p>
+    <p>
+     In other words, it helps answer questions about whether membership in one category is related to membership in another category.
+    </p>
+    <p>
+     Consider an organization interested in understanding whether employees' departments are associated with their work arrangements.
+    </p>
+    <p>
+     The organization collects information about two variables:
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Variable
+       </th>
+       <th>
+        Categories
+       </th>
+       <th>
+        Type
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        Department
+       </td>
+       <td>
+        IT, HR, Finance, Security
+       </td>
+       <td>
+        Categorical
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Remote Work
+       </td>
+       <td>
+        Remote, In-Person, Hybrid
+       </td>
+       <td>
+        Categorical
+       </td>
+      </tr>
+     </tbody>
+    </table>
+    <p>
+     The organization wants to determine whether employees' work arrangements differ depending on the department in which they work.
+    </p>
+    <p>
+     For example:
+    </p>
+    <ul>
+     <li>
+      Are employees in IT more likely to work remotely?
+     </li>
+     <li>
+      Are employees in HR more likely to work in person?
+     </li>
+     <li>
+      Is the distribution of work arrangements similar across departments?
+     </li>
+    </ul>
+    <p>
+     A Chi-Square Test of Independence helps determine whether there is a statistically significant association between these two variables.
+    </p>
+    <div class="highlight">
+     <p>
+      Importantly, the test examines
+      <strong>
+       association, not causation
+      </strong>
+      . Even if department and remote work are significantly associated, this does not demonstrate that department causes employees to work remotely.
+     </p>
+    </div>
+   </div>
+   <div class="card">
+    <h2>
+     2. When Should You Use This Test?
+    </h2>
+    <p>
+     The Chi-Square Test of Independence is appropriate when:
+    </p>
     <ol>
-      <li>Explain the purpose of a Chi-Square Test of Independence.</li>
-      <li>Identify when a Chi-Square Test of Independence is appropriate.</li>
-      <li>Develop null and alternate hypotheses for categorical variables.</li>
-      <li>Explain the difference between observed and expected frequencies.</li>
-      <li>Identify and evaluate the assumptions of the test.</li>
-      <li>Interpret the chi-square statistic and p-value.</li>
-      <li>Explain and interpret Cramér's V as an effect size.</li>
+     <li>
+      You have two categorical variables.
+     </li>
+     <li>
+      You want to determine whether those variables are associated.
+     </li>
+     <li>
+      Your research design involves independent observations.
+     </li>
     </ol>
-  </div>
-
-  <!-- PART 1 -->
-
-  <h2>Part 1: Understanding the Chi-Square Test of Independence</h2>
-
-  <div class="card">
-    <h3>What Is a Chi-Square Test of Independence?</h3>
-
-    <p>A Chi-Square Test of Independence is an inferential statistical test used to determine whether <strong>two categorical variables are associated with one another.</strong></p>
-
-    <p>In other words, it helps answer questions about whether membership in one category is related to membership in another category.</p>
-
-    <p>Consider an organization interested in understanding whether employees' departments are associated with their work arrangements.</p>
-
-    <p>The organization collects information about two variables:</p>
-
+    <p>
+     Categorical variables consist of distinct groups or classifications rather than measurements along a continuous numerical scale.
+    </p>
+    <p>
+     Examples include:
+    </p>
     <table>
-      <thead>
-        <tr>
-          <th>Variable</th>
-          <th>Categories</th>
-          <th>Type</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Department</td>
-          <td>IT, HR, Finance, Security</td>
-          <td>Categorical</td>
-        </tr>
-        <tr>
-          <td>Remote Work</td>
-          <td>Remote, In-Person, Hybrid</td>
-          <td>Categorical</td>
-        </tr>
-      </tbody>
+     <thead>
+      <tr>
+       <th>
+        Variable 1
+       </th>
+       <th>
+        Variable 2
+       </th>
+       <th>
+        Research Question
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        Department
+       </td>
+       <td>
+        Remote Work
+       </td>
+       <td>
+        Is department associated with work arrangement?
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Education Level
+       </td>
+       <td>
+        Employment Status
+       </td>
+       <td>
+        Is education level associated with employment status?
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Job Position
+       </td>
+       <td>
+        Promotion Status
+       </td>
+       <td>
+        Is job position associated with promotion status?
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Operating System
+       </td>
+       <td>
+        Software Preference
+       </td>
+       <td>
+        Is operating system associated with software preference?
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Training Completion
+       </td>
+       <td>
+        Certification Status
+       </td>
+       <td>
+        Is training completion associated with certification status?
+       </td>
+      </tr>
+     </tbody>
     </table>
-
-    <p>The organization wants to determine whether employees' work arrangements differ depending on the department in which they work.</p>
-
-    <p>For example:</p>
-
-    <ul>
-      <li>Are employees in IT more likely to work remotely?</li>
-      <li>Are employees in HR more likely to work in person?</li>
-      <li>Is the distribution of work arrangements similar across departments?</li>
-    </ul>
-
-    <p>A Chi-Square Test of Independence helps determine whether there is a statistically significant association between these two variables.</p>
-
+    <p>
+     Notice that each example involves two categorical variables.
+    </p>
+    <p>
+     A Chi-Square Test of Independence would not be the appropriate test for examining a relationship between two continuous variables, such as training hours and job satisfaction. That research question would require a correlation analysis.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     3. Research Questions and Hypotheses
+    </h2>
+    <p>
+     When conducting a Chi-Square Test of Independence, your research question and hypotheses should focus on whether an association exists between two categorical variables.
+    </p>
+    <p>
+     <strong>
+      Example Research Question:
+     </strong>
+    </p>
+    <p>
+     Is there an association between employee department and remote work arrangement?
+    </p>
+    <p>
+     <strong>
+      Null Hypothesis (H₀):
+     </strong>
+    </p>
+    <p>
+     There is no association between employee department and remote work arrangement.
+    </p>
+    <p>
+     <strong>
+      Alternate Hypothesis (H₁):
+     </strong>
+    </p>
+    <p>
+     There is an association between employee department and remote work arrangement.
+    </p>
+    <p>
+     The null hypothesis assumes that the two variables are independent. In other words, knowing an employee's department does not provide information about their work arrangement.
+    </p>
+    <p>
+     The alternate hypothesis proposes that the variables are associated.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     4. Understanding Observed and Expected Frequencies
+    </h2>
+    <p>
+     One of the most important concepts behind the Chi-Square Test of Independence is the difference between observed and expected frequencies.
+    </p>
+    <p>
+     <strong>
+      Observed frequencies
+     </strong>
+     are the actual number of participants or observations within each combination of categories.
+    </p>
+    <p>
+     For example, imagine collecting data from 100 employees and organizing the results into the following table:
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Department
+       </th>
+       <th>
+        Remote
+       </th>
+       <th>
+        In-Person
+       </th>
+       <th>
+        Hybrid
+       </th>
+       <th>
+        Total
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        IT
+       </td>
+       <td>
+        15
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        HR
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        15
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Finance
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Security
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <th>
+        Total
+       </th>
+       <th>
+        35
+       </th>
+       <th>
+        35
+       </th>
+       <th>
+        30
+       </th>
+       <th>
+        100
+       </th>
+      </tr>
+     </tbody>
+    </table>
+    <p>
+     These numbers represent observed frequencies because they show how many employees actually fall into each category.
+    </p>
+    <p>
+     The Chi-Square Test of Independence compares these observed frequencies with the frequencies we would expect if the two variables were completely independent.
+    </p>
+    <p>
+     <strong>
+      Expected frequencies
+     </strong>
+     represent the number of observations we would expect in each cell if there were no association between the variables.
+    </p>
+    <p>
+     For example, if department and remote work were independent, the distribution of work arrangements would be expected to follow the same general proportions across departments.
+    </p>
+    <p>
+     The expected frequency is calculated using:
+    </p>
     <div class="highlight">
-      <p>Importantly, the test examines <strong>association, not causation</strong>. Even if department and remote work are significantly associated, this does not demonstrate that department causes employees to work remotely.</p>
+     <p>
+      <strong>
+       Expected Frequency = (Row Total &times; Column Total) / Grand Total
+      </strong>
+     </p>
     </div>
-  </div>
-
-  <div class="card">
-    <h3>When Should You Use This Test?</h3>
-
-    <p>The Chi-Square Test of Independence is appropriate when:</p>
-
+    <p>
+     For the IT and Remote cell:
+    </p>
+    <p>
+     <strong>
+      Expected Frequency = (25 &times; 35) / 100 = 8.75
+     </strong>
+    </p>
+    <p>
+     This means that if department and remote work were independent, we would expect approximately 8.75 IT employees to work remotely.
+    </p>
+    <p>
+     However, the observed frequency is 15.
+    </p>
+    <p>
+     The Chi-Square Test evaluates how different the observed frequencies are from the expected frequencies across the entire table.
+    </p>
+    <div class="highlight">
+     <p>
+      <strong>
+       The central idea:
+      </strong>
+      If observed frequencies are sufficiently different from expected frequencies, this provides evidence that the two categorical variables may be associated.
+     </p>
+    </div>
+   </div>
+   <div class="card">
+    <h2>
+     5. What Does the Chi-Square Statistic Tell Us?
+    </h2>
+    <p>
+     The chi-square statistic summarizes the differences between observed and expected frequencies.
+    </p>
+    <p>
+     A larger chi-square statistic indicates greater overall differences between the observed and expected frequencies.
+    </p>
+    <p>
+     A smaller chi-square statistic indicates that the observed frequencies are relatively close to the expected frequencies.
+    </p>
+    <p>
+     However, the chi-square statistic alone does not tell us whether the results are statistically significant. We also need to examine the p-value.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     6. Understanding the P-Value
+    </h2>
+    <p>
+     Like other inferential statistical tests, the Chi-Square Test of Independence produces a p-value.
+    </p>
+    <p>
+     The p-value helps determine whether the observed association provides sufficient evidence to reject the null hypothesis.
+    </p>
+    <p>
+     Throughout this course, we will use an alpha level of .05.
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Result
+       </th>
+       <th>
+        Interpretation
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        p &lt; .05
+       </td>
+       <td>
+        Statistically significant. Reject the null hypothesis. Support the alternate hypothesis.
+       </td>
+      </tr>
+      <tr>
+       <td>
+        p &ge; .05
+       </td>
+       <td>
+        Not statistically significant. Fail to reject the null hypothesis.
+       </td>
+      </tr>
+     </tbody>
+    </table>
+    <h3>
+     Example 1: Statistically Significant
+    </h3>
+    <p>
+     <strong>
+      p = .012
+     </strong>
+    </p>
+    <p>
+     Because .012 is less than .05, the results are statistically significant. We reject the null hypothesis and conclude that there is evidence of an association between department and remote work arrangement.
+    </p>
+    <h3>
+     Example 2: Not Statistically Significant
+    </h3>
+    <p>
+     <strong>
+      p = .234
+     </strong>
+    </p>
+    <p>
+     Because .234 is greater than .05, the results are not statistically significant. We fail to reject the null hypothesis. There is insufficient evidence to conclude that department and remote work arrangement are associated.
+    </p>
+    <div class="highlight">
+     <p>
+      Remember: A statistically significant result does not automatically mean the association is strong or meaningful. We must also examine the effect size.
+     </p>
+    </div>
+   </div>
+   <div class="card">
+    <h2>
+     7. Understanding Effect Size: Cram&eacute;r's V
+    </h2>
+    <p>
+     The Chi-Square Test of Independence tells us whether there is evidence of an association, but it does not tell us how strong that association is.
+    </p>
+    <p>
+     To evaluate the strength of the association, we calculate an effect size called
+     <strong>
+      Cram&eacute;r's V
+     </strong>
+     .
+    </p>
+    <p>
+     Cram&eacute;r's V ranges from 0 to 1.
+    </p>
+    <ul>
+     <li>
+      A value closer to 0 indicates a weaker association.
+     </li>
+     <li>
+      A value closer to 1 indicates a stronger association.
+     </li>
+    </ul>
+    <p>
+     The following values can serve as general introductory guidelines:
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Cram&eacute;r's V
+       </th>
+       <th>
+        General Interpretation
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        .00&ndash;.09
+       </td>
+       <td>
+        Very weak
+       </td>
+      </tr>
+      <tr>
+       <td>
+        .10&ndash;.29
+       </td>
+       <td>
+        Weak
+       </td>
+      </tr>
+      <tr>
+       <td>
+        .30&ndash;.49
+       </td>
+       <td>
+        Moderate
+       </td>
+      </tr>
+      <tr>
+       <td>
+        .50&ndash;1.00
+       </td>
+       <td>
+        Strong
+       </td>
+      </tr>
+     </tbody>
+    </table>
+    <p>
+     These are approximate guidelines rather than universal cutoffs. Effect-size interpretation can depend on the dimensions of the contingency table and the research context.
+    </p>
+    <p>
+     <strong>
+      Example:
+     </strong>
+    </p>
+    <p>
+     Suppose a Chi-Square Test of Independence produces the following results:
+    </p>
+    <ul>
+     <li>
+      p = .012
+     </li>
+     <li>
+      Cram&eacute;r's V = .38
+     </li>
+    </ul>
+    <p>
+     The p-value indicates that the association is statistically significant.
+    </p>
+    <p>
+     The Cram&eacute;r's V indicates that the association is moderate according to the general guidelines above.
+    </p>
+    <p>
+     Together, these results suggest that department and remote work arrangement are statistically significantly associated, with a moderate association.
+    </p>
+   </div>
+   <!-- PART 2 -->
+   <p>
+    Now that you understand the purpose of the test, we can walk through the process of conducting and interpreting one.
+   </p>
+   <p>
+    We will continue using the organizational research scenario involving employee department and remote work arrangement.
+   </p>
+   <div class="card">
+    <h2>
+     8. Step 1: Identify Your Variables and Research Question
+    </h2>
+    <p>
+     Before conducting any statistical test, identify the two variables in your research question.
+    </p>
+    <p>
+     <strong>
+      Research Question:
+     </strong>
+    </p>
+    <p>
+     Is there an association between employee department and remote work arrangement?
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Variable
+       </th>
+       <th>
+        Type
+       </th>
+       <th>
+        Categories
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        Department
+       </td>
+       <td>
+        Categorical
+       </td>
+       <td>
+        IT, HR, Finance, Security
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Remote Work
+       </td>
+       <td>
+        Categorical
+       </td>
+       <td>
+        Remote, In-Person, Hybrid
+       </td>
+      </tr>
+     </tbody>
+    </table>
+    <p>
+     Both variables are categorical, making the Chi-Square Test of Independence an appropriate test to consider.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     9. Step 2: Establish Your Hypotheses
+    </h2>
+    <p>
+     Write the null and alternate hypotheses before examining the statistical results.
+    </p>
+    <p>
+     <strong>
+      H₀:
+     </strong>
+     There is no association between employee department and remote work arrangement.
+    </p>
+    <p>
+     <strong>
+      H₁:
+     </strong>
+     There is an association between employee department and remote work arrangement.
+    </p>
+    <p>
+     Remember that the null hypothesis assumes independence, while the alternate hypothesis proposes an association.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     10. Step 3: Check the Assumptions
+    </h2>
+    <p>
+     Before interpreting the results of a Chi-Square Test of Independence, you must evaluate whether your data meet the assumptions of the test.
+    </p>
+    <p>
+     There are four important considerations.
+    </p>
+    <h3>
+     Assumption 1: Independence of Observations
+    </h3>
+    <p>
+     Each participant should contribute only one observation to the analysis.
+    </p>
+    <p>
+     For example, if you are examining 100 employees, each employee should appear only once in the dataset.
+    </p>
+    <p>
+     The observations should not be repeated measurements of the same employees or multiple records from the same participant.
+    </p>
+    <p>
+     Ask yourself:
+    </p>
+    <ul>
+     <li>
+      Is each employee represented only once?
+     </li>
+     <li>
+      Are the observations independent of one another?
+     </li>
+    </ul>
+    <h3>
+     Assumption 2: Categorical Variables
+    </h3>
+    <p>
+     Both variables must be categorical.
+    </p>
+    <p>
+     For example:
+    </p>
+    <ul>
+     <li>
+      Department: IT, HR, Finance, Security.
+     </li>
+     <li>
+      Remote Work: Remote, In-Person, Hybrid.
+     </li>
+    </ul>
+    <p>
+     These variables represent categories rather than continuous measurements.
+    </p>
+    <p>
+     Ask yourself:
+    </p>
+    <ul>
+     <li>
+      Are both variables categorical?
+     </li>
+     <li>
+      Does each variable contain distinct categories rather than continuous numerical measurements?
+     </li>
+    </ul>
+    <h3>
+     Assumption 3: Expected Frequencies
+    </h3>
+    <p>
+     The Chi-Square Test of Independence requires sufficiently large expected frequencies.
+    </p>
+    <p>
+     Two guidelines should be evaluated:
+    </p>
     <ol>
-      <li>You have two categorical variables.</li>
-      <li>You want to determine whether those variables are associated.</li>
-      <li>Your research design involves independent observations.</li>
+     <li>
+      No expected cell frequency should be less than 1.
+     </li>
+     <li>
+      At least 80% of expected cell frequencies should be 5 or greater.
+     </li>
     </ol>
-
-    <p>Categorical variables consist of distinct groups or classifications rather than measurements along a continuous numerical scale.</p>
-
-    <p>Examples include:</p>
-
+    <p>
+     Expected frequencies are calculated using the row totals, column totals, and overall sample size.
+    </p>
+    <p>
+     It is important to distinguish between observed and expected frequencies. The assumption concerns expected frequencies, not whether every observed cell contains at least one participant.
+    </p>
+    <p>
+     If these requirements are not met, an alternative statistical test may be necessary. For a 2 &times; 2 contingency table, Fisher's Exact Test is one possible alternative.
+    </p>
+    <h3>
+     Assumption 4: Mutually Exclusive Categories
+    </h3>
+    <p>
+     Each participant must belong to only one category within each variable.
+    </p>
+    <p>
+     For example, an employee cannot simultaneously be classified as both IT and HR within the same department variable.
+    </p>
+    <p>
+     Similarly, an employee should have one recorded work arrangement: Remote, In-Person, or Hybrid.
+    </p>
+    <p>
+     Categories must be clearly defined so that participants are not counted in multiple categories within the same variable.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     11. Step 4: Organize the Observed Frequencies
+    </h2>
+    <p>
+     Once you have established that the data are appropriate for the analysis, organize the two categorical variables into a contingency table.
+    </p>
+    <p>
+     A contingency table displays the number of observations within each combination of categories.
+    </p>
+    <p>
+     For our example, the table might look like this:
+    </p>
     <table>
-      <thead>
-        <tr>
-          <th>Variable 1</th>
-          <th>Variable 2</th>
-          <th>Research Question</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Department</td>
-          <td>Remote Work</td>
-          <td>Is department associated with work arrangement?</td>
-        </tr>
-        <tr>
-          <td>Education Level</td>
-          <td>Employment Status</td>
-          <td>Is education level associated with employment status?</td>
-        </tr>
-        <tr>
-          <td>Job Position</td>
-          <td>Promotion Status</td>
-          <td>Is job position associated with promotion status?</td>
-        </tr>
-        <tr>
-          <td>Operating System</td>
-          <td>Software Preference</td>
-          <td>Is operating system associated with software preference?</td>
-        </tr>
-        <tr>
-          <td>Training Completion</td>
-          <td>Certification Status</td>
-          <td>Is training completion associated with certification status?</td>
-        </tr>
-      </tbody>
+     <thead>
+      <tr>
+       <th>
+        Department
+       </th>
+       <th>
+        Remote
+       </th>
+       <th>
+        In-Person
+       </th>
+       <th>
+        Hybrid
+       </th>
+       <th>
+        Total
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        IT
+       </td>
+       <td>
+        15
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        HR
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        15
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Finance
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Security
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        5
+       </td>
+       <td>
+        10
+       </td>
+       <td>
+        25
+       </td>
+      </tr>
+      <tr>
+       <th>
+        Total
+       </th>
+       <th>
+        35
+       </th>
+       <th>
+        35
+       </th>
+       <th>
+        30
+       </th>
+       <th>
+        100
+       </th>
+      </tr>
+     </tbody>
     </table>
-
-    <p>Notice that each example involves two categorical variables.</p>
-
-    <p>A Chi-Square Test of Independence would not be the appropriate test for examining a relationship between two continuous variables, such as training hours and job satisfaction. That research question would require a correlation analysis.</p>
-  </div>
-
-  <div class="card">
-    <h3>Research Questions and Hypotheses</h3>
-
-    <p>When conducting a Chi-Square Test of Independence, your research question and hypotheses should focus on whether an association exists between two categorical variables.</p>
-
-    <p><strong>Example Research Question:</strong></p>
-
-    <p>Is there an association between employee department and remote work arrangement?</p>
-
-    <p><strong>Null Hypothesis (H₀):</strong></p>
-
-    <p>There is no association between employee department and remote work arrangement.</p>
-
-    <p><strong>Alternate Hypothesis (H₁):</strong></p>
-
-    <p>There is an association between employee department and remote work arrangement.</p>
-
-    <p>The null hypothesis assumes that the two variables are independent. In other words, knowing an employee's department does not provide information about their work arrangement.</p>
-
-    <p>The alternate hypothesis proposes that the variables are associated.</p>
-  </div>
-
-  <div class="card">
-    <h3>Understanding Observed and Expected Frequencies</h3>
-
-    <p>One of the most important concepts behind the Chi-Square Test of Independence is the difference between observed and expected frequencies.</p>
-
-    <p><strong>Observed frequencies</strong> are the actual number of participants or observations within each combination of categories.</p>
-
-    <p>For example, imagine collecting data from 100 employees and organizing the results into the following table:</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Department</th>
-          <th>Remote</th>
-          <th>In-Person</th>
-          <th>Hybrid</th>
-          <th>Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>IT</td>
-          <td>15</td>
-          <td>5</td>
-          <td>5</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>HR</td>
-          <td>5</td>
-          <td>15</td>
-          <td>5</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>Finance</td>
-          <td>5</td>
-          <td>10</td>
-          <td>10</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>Security</td>
-          <td>10</td>
-          <td>5</td>
-          <td>10</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <th>Total</th>
-          <th>35</th>
-          <th>35</th>
-          <th>30</th>
-          <th>100</th>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>These numbers represent observed frequencies because they show how many employees actually fall into each category.</p>
-
-    <p>The Chi-Square Test of Independence compares these observed frequencies with the frequencies we would expect if the two variables were completely independent.</p>
-
-    <p><strong>Expected frequencies</strong> represent the number of observations we would expect in each cell if there were no association between the variables.</p>
-
-    <p>For example, if department and remote work were independent, the distribution of work arrangements would be expected to follow the same general proportions across departments.</p>
-
-    <p>The expected frequency is calculated using:</p>
-
+    <p>
+     This table contains the observed frequencies.
+    </p>
+    <p>
+     Notice that each row represents a department and each column represents a work arrangement.
+    </p>
+    <p>
+     The table allows us to see how employees are distributed across the combinations of the two categorical variables.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     12. Step 5: Calculate and Examine Expected Frequencies
+    </h2>
+    <p>
+     Next, calculate the expected frequency for each cell.
+    </p>
+    <p>
+     Remember:
+    </p>
     <div class="highlight">
-      <p><strong>Expected Frequency = (Row Total × Column Total) / Grand Total</strong></p>
+     <p>
+      <strong>
+       Expected Frequency = (Row Total &times; Column Total) / Grand Total
+      </strong>
+     </p>
     </div>
-
-    <p>For the IT and Remote cell:</p>
-
-    <p><strong>Expected Frequency = (25 × 35) / 100 = 8.75</strong></p>
-
-    <p>This means that if department and remote work were independent, we would expect approximately 8.75 IT employees to work remotely.</p>
-
-    <p>However, the observed frequency is 15.</p>
-
-    <p>The Chi-Square Test evaluates how different the observed frequencies are from the expected frequencies across the entire table.</p>
-
+    <p>
+     For the IT and Remote cell:
+    </p>
+    <p>
+     <strong>
+      Expected Frequency = (25 &times; 35) / 100 = 8.75
+     </strong>
+    </p>
+    <p>
+     Repeat this calculation for every cell in the contingency table.
+    </p>
+    <p>
+     For our example, the expected frequencies would be:
+    </p>
+    <table>
+     <thead>
+      <tr>
+       <th>
+        Department
+       </th>
+       <th>
+        Remote
+       </th>
+       <th>
+        In-Person
+       </th>
+       <th>
+        Hybrid
+       </th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr>
+       <td>
+        IT
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        7.50
+       </td>
+      </tr>
+      <tr>
+       <td>
+        HR
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        7.50
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Finance
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        7.50
+       </td>
+      </tr>
+      <tr>
+       <td>
+        Security
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        8.75
+       </td>
+       <td>
+        7.50
+       </td>
+      </tr>
+     </tbody>
+    </table>
+    <p>
+     Now evaluate the expected frequencies:
+    </p>
+    <ul>
+     <li>
+      Are any expected frequencies below 1?
+     </li>
+     <li>
+      Are at least 80% of expected frequencies 5 or greater?
+     </li>
+    </ul>
+    <p>
+     In this example, all expected frequencies are greater than 5, so the expected frequency assumption is satisfied.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     13. Step 6: Conduct the Chi-Square Test of Independence
+    </h2>
+    <p>
+     After confirming that the assumptions are satisfied, conduct the statistical test.
+    </p>
+    <p>
+     The test compares the observed frequencies with the expected frequencies across all cells in the contingency table.
+    </p>
+    <p>
+     The statistical output will provide three important results:
+    </p>
+    <h3>
+     1. Chi-Square Statistic (&chi;&sup2;)
+    </h3>
+    <p>
+     This represents the overall difference between the observed and expected frequencies.
+    </p>
+    <h3>
+     2. Degrees of Freedom (df)
+    </h3>
+    <p>
+     Degrees of freedom are determined by the number of rows and columns in the contingency table.
+    </p>
     <div class="highlight">
-      <p><strong>The central idea:</strong> If observed frequencies are sufficiently different from expected frequencies, this provides evidence that the two categorical variables may be associated.</p>
+     <p>
+      <strong>
+       Degrees of Freedom = (Number of Rows &minus; 1) &times; (Number of Columns &minus; 1)
+      </strong>
+     </p>
     </div>
-  </div>
-
-  <div class="card">
-    <h3>What Does the Chi-Square Statistic Tell Us?</h3>
-
-    <p>The chi-square statistic summarizes the differences between observed and expected frequencies.</p>
-
-    <p>A larger chi-square statistic indicates greater overall differences between the observed and expected frequencies.</p>
-
-    <p>A smaller chi-square statistic indicates that the observed frequencies are relatively close to the expected frequencies.</p>
-
-    <p>However, the chi-square statistic alone does not tell us whether the results are statistically significant. We also need to examine the p-value.</p>
-  </div>
-
-  <div class="card">
-    <h3>Understanding the P-Value</h3>
-
-    <p>Like other inferential statistical tests, the Chi-Square Test of Independence produces a p-value.</p>
-
-    <p>The p-value helps determine whether the observed association provides sufficient evidence to reject the null hypothesis.</p>
-
-    <p>Throughout this course, we will use an alpha level of .05.</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Result</th>
-          <th>Interpretation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>p &lt; .05</td>
-          <td>Statistically significant. Reject the null hypothesis. Support the alternate hypothesis.</td>
-        </tr>
-        <tr>
-          <td>p ≥ .05</td>
-          <td>Not statistically significant. Fail to reject the null hypothesis.</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>Example 1: Statistically Significant</h3>
-
-    <p><strong>p = .012</strong></p>
-
-    <p>Because .012 is less than .05, the results are statistically significant. We reject the null hypothesis and conclude that there is evidence of an association between department and remote work arrangement.</p>
-
-    <h3>Example 2: Not Statistically Significant</h3>
-
-    <p><strong>p = .234</strong></p>
-
-    <p>Because .234 is greater than .05, the results are not statistically significant. We fail to reject the null hypothesis. There is insufficient evidence to conclude that department and remote work arrangement are associated.</p>
-
+    <p>
+     For our example:
+    </p>
+    <p>
+     <strong>
+      df = (4 &minus; 1) &times; (3 &minus; 1) = 6
+     </strong>
+    </p>
+    <h3>
+     3. P-Value
+    </h3>
+    <p>
+     The p-value determines whether the observed association is statistically significant.
+    </p>
+    <p>
+     Compare the p-value to your alpha level of .05 to determine whether to reject or fail to reject the null hypothesis.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     14. Step 7: Interpret the Statistical Results
+    </h2>
+    <p>
+     Once the test is conducted, interpret the p-value.
+    </p>
+    <p>
+     For example, suppose the results are:
+    </p>
+    <ul>
+     <li>
+      &chi;&sup2; = 14.20
+     </li>
+     <li>
+      df = 6
+     </li>
+     <li>
+      p = .027
+     </li>
+    </ul>
+    <p>
+     Because the p-value (.027) is less than .05, the results are statistically significant.
+    </p>
+    <p>
+     Therefore:
+    </p>
+    <ul>
+     <li>
+      Reject the null hypothesis.
+     </li>
+     <li>
+      Support the alternate hypothesis.
+     </li>
+     <li>
+      Conclude that there is evidence of an association between employee department and remote work arrangement.
+     </li>
+    </ul>
+    <p>
+     If the p-value had been greater than or equal to .05, we would fail to reject the null hypothesis.
+    </p>
     <div class="highlight">
-      <p>Remember: A statistically significant result does not automatically mean the association is strong or meaningful. We must also examine the effect size.</p>
+     <p>
+      Importantly, the test tells us whether an association exists, but it does not independently identify which specific departments or work arrangements account for that association. To explore the pattern, examine the contingency table and compare the observed and expected frequencies.
+     </p>
     </div>
-  </div>
-
-  <div class="card">
-    <h3>Understanding Effect Size: Cramér's V</h3>
-
-    <p>The Chi-Square Test of Independence tells us whether there is evidence of an association, but it does not tell us how strong that association is.</p>
-
-    <p>To evaluate the strength of the association, we calculate an effect size called <strong>Cramér's V</strong>.</p>
-
-    <p>Cramér's V ranges from 0 to 1.</p>
-
+   </div>
+   <div class="card">
+    <h2>
+     15. Step 8: Calculate and Interpret Cram&eacute;r's V
+    </h2>
+    <p>
+     After determining whether the association is statistically significant, calculate Cram&eacute;r's V to evaluate its strength.
+    </p>
+    <p>
+     Suppose the results are:
+    </p>
     <ul>
-      <li>A value closer to 0 indicates a weaker association.</li>
-      <li>A value closer to 1 indicates a stronger association.</li>
+     <li>
+      Cram&eacute;r's V = .27
+     </li>
     </ul>
-
-    <p>The following values can serve as general introductory guidelines:</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Cramér's V</th>
-          <th>General Interpretation</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>.00–.09</td>
-          <td>Very weak</td>
-        </tr>
-        <tr>
-          <td>.10–.29</td>
-          <td>Weak</td>
-        </tr>
-        <tr>
-          <td>.30–.49</td>
-          <td>Moderate</td>
-        </tr>
-        <tr>
-          <td>.50–1.00</td>
-          <td>Strong</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>These are approximate guidelines rather than universal cutoffs. Effect-size interpretation can depend on the dimensions of the contingency table and the research context.</p>
-
-    <p><strong>Example:</strong></p>
-
-    <p>Suppose a Chi-Square Test of Independence produces the following results:</p>
-
+    <p>
+     Using our general introductory guidelines, this indicates a weak association.
+    </p>
+    <p>
+     We can now interpret both results together:
+    </p>
     <ul>
-      <li>p = .012</li>
-      <li>Cramér's V = .38</li>
+     <li>
+      The p-value tells us whether the association is statistically significant.
+     </li>
+     <li>
+      Cram&eacute;r's V tells us how strong the association is.
+     </li>
     </ul>
-
-    <p>The p-value indicates that the association is statistically significant.</p>
-
-    <p>The Cramér's V indicates that the association is moderate according to the general guidelines above.</p>
-
-    <p>Together, these results suggest that department and remote work arrangement are statistically significantly associated, with a moderate association.</p>
-  </div>
-
-  <!-- PART 2 -->
-
-  <h2>Part 2: Working Through a Chi-Square Test of Independence</h2>
-
-  <p>Now that you understand the purpose of the test, we can walk through the process of conducting and interpreting one.</p>
-
-  <p>We will continue using the organizational research scenario involving employee department and remote work arrangement.</p>
-
-  <div class="card">
-    <h3>Step 1: Identify Your Variables and Research Question</h3>
-
-    <p>Before conducting any statistical test, identify the two variables in your research question.</p>
-
-    <p><strong>Research Question:</strong></p>
-
-    <p>Is there an association between employee department and remote work arrangement?</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Variable</th>
-          <th>Type</th>
-          <th>Categories</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Department</td>
-          <td>Categorical</td>
-          <td>IT, HR, Finance, Security</td>
-        </tr>
-        <tr>
-          <td>Remote Work</td>
-          <td>Categorical</td>
-          <td>Remote, In-Person, Hybrid</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>Both variables are categorical, making the Chi-Square Test of Independence an appropriate test to consider.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 2: Establish Your Hypotheses</h3>
-
-    <p>Write the null and alternate hypotheses before examining the statistical results.</p>
-
-    <p><strong>H₀:</strong> There is no association between employee department and remote work arrangement.</p>
-
-    <p><strong>H₁:</strong> There is an association between employee department and remote work arrangement.</p>
-
-    <p>Remember that the null hypothesis assumes independence, while the alternate hypothesis proposes an association.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 3: Check the Assumptions</h3>
-
-    <p>Before interpreting the results of a Chi-Square Test of Independence, you must evaluate whether your data meet the assumptions of the test.</p>
-
-    <p>There are four important considerations.</p>
-
-    <h3>Assumption 1: Independence of Observations</h3>
-
-    <p>Each participant should contribute only one observation to the analysis.</p>
-
-    <p>For example, if you are examining 100 employees, each employee should appear only once in the dataset.</p>
-
-    <p>The observations should not be repeated measurements of the same employees or multiple records from the same participant.</p>
-
-    <p>Ask yourself:</p>
-
-    <ul>
-      <li>Is each employee represented only once?</li>
-      <li>Are the observations independent of one another?</li>
-    </ul>
-
-    <h3>Assumption 2: Categorical Variables</h3>
-
-    <p>Both variables must be categorical.</p>
-
-    <p>For example:</p>
-
-    <ul>
-      <li>Department: IT, HR, Finance, Security.</li>
-      <li>Remote Work: Remote, In-Person, Hybrid.</li>
-    </ul>
-
-    <p>These variables represent categories rather than continuous measurements.</p>
-
-    <p>Ask yourself:</p>
-
-    <ul>
-      <li>Are both variables categorical?</li>
-      <li>Does each variable contain distinct categories rather than continuous numerical measurements?</li>
-    </ul>
-
-    <h3>Assumption 3: Expected Frequencies</h3>
-
-    <p>The Chi-Square Test of Independence requires sufficiently large expected frequencies.</p>
-
-    <p>Two guidelines should be evaluated:</p>
-
+    <p>
+     These statistics answer different questions, and both are important when interpreting the findings.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     16. Step 9: Visualize the Results
+    </h2>
+    <p>
+     A bar chart can help communicate the distribution of work arrangements across departments.
+    </p>
+    <p>
+     For example, a grouped or stacked bar chart can display the number of employees in each work arrangement within each department.
+    </p>
+    <p>
+     This makes it easier to visually examine differences in the distribution of categories.
+    </p>
+    <div class="highlight">
+     <p>
+      Remember that a chart is a descriptive visualization. It does not replace the inferential statistical test or determine whether the association is statistically significant.
+     </p>
+    </div>
+   </div>
+   <div class="card">
+    <h2>
+     17. Putting It All Together: Reporting Your Results
+    </h2>
+    <p>
+     When reporting a Chi-Square Test of Independence, include:
+    </p>
     <ol>
-      <li>No expected cell frequency should be less than 1.</li>
-      <li>At least 80% of expected cell frequencies should be 5 or greater.</li>
+     <li>
+      The two categorical variables examined.
+     </li>
+     <li>
+      The chi-square statistic.
+     </li>
+     <li>
+      The degrees of freedom.
+     </li>
+     <li>
+      The p-value.
+     </li>
+     <li>
+      Whether the results were statistically significant.
+     </li>
+     <li>
+      Cram&eacute;r's V and its interpretation.
+     </li>
     </ol>
-
-    <p>Expected frequencies are calculated using the row totals, column totals, and overall sample size.</p>
-
-    <p>It is important to distinguish between observed and expected frequencies. The assumption concerns expected frequencies, not whether every observed cell contains at least one participant.</p>
-
-    <p>If these requirements are not met, an alternative statistical test may be necessary. For a 2 × 2 contingency table, Fisher's Exact Test is one possible alternative.</p>
-
-    <h3>Assumption 4: Mutually Exclusive Categories</h3>
-
-    <p>Each participant must belong to only one category within each variable.</p>
-
-    <p>For example, an employee cannot simultaneously be classified as both IT and HR within the same department variable.</p>
-
-    <p>Similarly, an employee should have one recorded work arrangement: Remote, In-Person, or Hybrid.</p>
-
-    <p>Categories must be clearly defined so that participants are not counted in multiple categories within the same variable.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 4: Organize the Observed Frequencies</h3>
-
-    <p>Once you have established that the data are appropriate for the analysis, organize the two categorical variables into a contingency table.</p>
-
-    <p>A contingency table displays the number of observations within each combination of categories.</p>
-
-    <p>For our example, the table might look like this:</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Department</th>
-          <th>Remote</th>
-          <th>In-Person</th>
-          <th>Hybrid</th>
-          <th>Total</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>IT</td>
-          <td>15</td>
-          <td>5</td>
-          <td>5</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>HR</td>
-          <td>5</td>
-          <td>15</td>
-          <td>5</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>Finance</td>
-          <td>5</td>
-          <td>10</td>
-          <td>10</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <td>Security</td>
-          <td>10</td>
-          <td>5</td>
-          <td>10</td>
-          <td>25</td>
-        </tr>
-        <tr>
-          <th>Total</th>
-          <th>35</th>
-          <th>35</th>
-          <th>30</th>
-          <th>100</th>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>This table contains the observed frequencies.</p>
-
-    <p>Notice that each row represents a department and each column represents a work arrangement.</p>
-
-    <p>The table allows us to see how employees are distributed across the combinations of the two categorical variables.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 5: Calculate and Examine Expected Frequencies</h3>
-
-    <p>Next, calculate the expected frequency for each cell.</p>
-
-    <p>Remember:</p>
-
+    <p>
+     <strong>
+      Example Results Statement:
+     </strong>
+    </p>
     <div class="highlight">
-      <p><strong>Expected Frequency = (Row Total × Column Total) / Grand Total</strong></p>
+     <p>
+      A Chi-Square Test of Independence was conducted to examine the association between employee department and remote work arrangement. The results indicated a statistically significant association between the two variables, &chi;&sup2;(6) = 14.20, p = .027. Cram&eacute;r's V = .27, indicating a weak association.
+     </p>
     </div>
-
-    <p>For the IT and Remote cell:</p>
-
-    <p><strong>Expected Frequency = (25 × 35) / 100 = 8.75</strong></p>
-
-    <p>Repeat this calculation for every cell in the contingency table.</p>
-
-    <p>For our example, the expected frequencies would be:</p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Department</th>
-          <th>Remote</th>
-          <th>In-Person</th>
-          <th>Hybrid</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>IT</td>
-          <td>8.75</td>
-          <td>8.75</td>
-          <td>7.50</td>
-        </tr>
-        <tr>
-          <td>HR</td>
-          <td>8.75</td>
-          <td>8.75</td>
-          <td>7.50</td>
-        </tr>
-        <tr>
-          <td>Finance</td>
-          <td>8.75</td>
-          <td>8.75</td>
-          <td>7.50</td>
-        </tr>
-        <tr>
-          <td>Security</td>
-          <td>8.75</td>
-          <td>8.75</td>
-          <td>7.50</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <p>Now evaluate the expected frequencies:</p>
-
+    <p>
+     <strong>
+      How to interpret this statement:
+     </strong>
+    </p>
+    <p>
+     The statistical test found evidence that employee department and remote work arrangement were associated. The effect size indicated that the strength of this association was relatively weak.
+    </p>
+    <p>
+     The findings do not demonstrate that department causes employees to work remotely. They demonstrate that the distribution of work arrangements differs across departments in a way that is statistically significant.
+    </p>
+   </div>
+   <div class="card">
+    <h2>
+     Key Takeaway
+    </h2>
     <ul>
-      <li>Are any expected frequencies below 1?</li>
-      <li>Are at least 80% of expected frequencies 5 or greater?</li>
+     <li>
+      The Chi-Square Test of Independence examines whether two categorical variables are associated.
+     </li>
+     <li>
+      The null hypothesis states that there is no association between the variables.
+     </li>
+     <li>
+      The alternate hypothesis states that an association exists.
+     </li>
+     <li>
+      Observed frequencies represent actual counts, while expected frequencies represent counts anticipated under the assumption of independence.
+     </li>
+     <li>
+      Expected frequencies must meet the requirements of the test.
+     </li>
+     <li>
+      A p-value below .05 indicates a statistically significant association.
+     </li>
+     <li>
+      Cram&eacute;r's V measures the strength of the association.
+     </li>
+     <li>
+      A statistically significant association does not establish causation.
+     </li>
     </ul>
-
-    <p>In this example, all expected frequencies are greater than 5, so the expected frequency assumption is satisfied.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 6: Conduct the Chi-Square Test of Independence</h3>
-
-    <p>After confirming that the assumptions are satisfied, conduct the statistical test.</p>
-
-    <p>The test compares the observed frequencies with the expected frequencies across all cells in the contingency table.</p>
-
-    <p>The statistical output will provide three important results:</p>
-
-    <h3>1. Chi-Square Statistic (χ²)</h3>
-
-    <p>This represents the overall difference between the observed and expected frequencies.</p>
-
-    <h3>2. Degrees of Freedom (df)</h3>
-
-    <p>Degrees of freedom are determined by the number of rows and columns in the contingency table.</p>
-
     <div class="highlight">
-      <p><strong>Degrees of Freedom = (Number of Rows − 1) × (Number of Columns − 1)</strong></p>
+     <p>
+      <strong>
+       The most important distinction to remember:
+      </strong>
+      The Chi-Square Test of Independence tells you whether two categorical variables are associated, the p-value tells you whether that association is statistically significant, and Cram&eacute;r's V tells you how strong the association is.
+     </p>
     </div>
-
-    <p>For our example:</p>
-
-    <p><strong>df = (4 − 1) × (3 − 1) = 6</strong></p>
-
-    <h3>3. P-Value</h3>
-
-    <p>The p-value determines whether the observed association is statistically significant.</p>
-
-    <p>Compare the p-value to your alpha level of .05 to determine whether to reject or fail to reject the null hypothesis.</p>
+   </div>
   </div>
-
-  <div class="card">
-    <h3>Step 7: Interpret the Statistical Results</h3>
-
-    <p>Once the test is conducted, interpret the p-value.</p>
-
-    <p>For example, suppose the results are:</p>
-
-    <ul>
-      <li>χ² = 14.20</li>
-      <li>df = 6</li>
-      <li>p = .027</li>
-    </ul>
-
-    <p>Because the p-value (.027) is less than .05, the results are statistically significant.</p>
-
-    <p>Therefore:</p>
-
-    <ul>
-      <li>Reject the null hypothesis.</li>
-      <li>Support the alternate hypothesis.</li>
-      <li>Conclude that there is evidence of an association between employee department and remote work arrangement.</li>
-    </ul>
-
-    <p>If the p-value had been greater than or equal to .05, we would fail to reject the null hypothesis.</p>
-
-    <div class="highlight">
-      <p>Importantly, the test tells us whether an association exists, but it does not independently identify which specific departments or work arrangements account for that association. To explore the pattern, examine the contingency table and compare the observed and expected frequencies.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Step 8: Calculate and Interpret Cramér's V</h3>
-
-    <p>After determining whether the association is statistically significant, calculate Cramér's V to evaluate its strength.</p>
-
-    <p>Suppose the results are:</p>
-
-    <ul>
-      <li>Cramér's V = .27</li>
-    </ul>
-
-    <p>Using our general introductory guidelines, this indicates a weak association.</p>
-
-    <p>We can now interpret both results together:</p>
-
-    <ul>
-      <li>The p-value tells us whether the association is statistically significant.</li>
-      <li>Cramér's V tells us how strong the association is.</li>
-    </ul>
-
-    <p>These statistics answer different questions, and both are important when interpreting the findings.</p>
-  </div>
-
-  <div class="card">
-    <h3>Step 9: Visualize the Results</h3>
-
-    <p>A bar chart can help communicate the distribution of work arrangements across departments.</p>
-
-    <p>For example, a grouped or stacked bar chart can display the number of employees in each work arrangement within each department.</p>
-
-    <p>This makes it easier to visually examine differences in the distribution of categories.</p>
-
-    <div class="highlight">
-      <p>Remember that a chart is a descriptive visualization. It does not replace the inferential statistical test or determine whether the association is statistically significant.</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <h3>Putting It All Together: Reporting Your Results</h3>
-
-    <p>When reporting a Chi-Square Test of Independence, include:</p>
-
-    <ol>
-      <li>The two categorical variables examined.</li>
-      <li>The chi-square statistic.</li>
-      <li>The degrees of freedom.</li>
-      <li>The p-value.</li>
-      <li>Whether the results were statistically significant.</li>
-      <li>Cramér's V and its interpretation.</li>
-    </ol>
-
-    <p><strong>Example Results Statement:</strong></p>
-
-    <div class="highlight">
-      <p>A Chi-Square Test of Independence was conducted to examine the association between employee department and remote work arrangement. The results indicated a statistically significant association between the two variables, χ²(6) = 14.20, p = .027. Cramér's V = .27, indicating a weak association.</p>
-    </div>
-
-    <p><strong>How to interpret this statement:</strong></p>
-
-    <p>The statistical test found evidence that employee department and remote work arrangement were associated. The effect size indicated that the strength of this association was relatively weak.</p>
-
-    <p>The findings do not demonstrate that department causes employees to work remotely. They demonstrate that the distribution of work arrangements differs across departments in a way that is statistically significant.</p>
-  </div>
-
-  <div class="card">
-    <h2>Key Takeaways</h2>
-
-    <ul>
-      <li>The Chi-Square Test of Independence examines whether two categorical variables are associated.</li>
-      <li>The null hypothesis states that there is no association between the variables.</li>
-      <li>The alternate hypothesis states that an association exists.</li>
-      <li>Observed frequencies represent actual counts, while expected frequencies represent counts anticipated under the assumption of independence.</li>
-      <li>Expected frequencies must meet the requirements of the test.</li>
-      <li>A p-value below .05 indicates a statistically significant association.</li>
-      <li>Cramér's V measures the strength of the association.</li>
-      <li>A statistically significant association does not establish causation.</li>
-    </ul>
-
-    <div class="highlight">
-      <p><strong>The most important distinction to remember:</strong> The Chi-Square Test of Independence tells you whether two categorical variables are associated, the p-value tells you whether that association is statistically significant, and Cramér's V tells you how strong the association is.</p>
-    </div>
-  </div>
-
-</div>
-</body>
+ </body>
 </html>
