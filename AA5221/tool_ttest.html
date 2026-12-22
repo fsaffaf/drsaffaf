@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Conducting and Interpreting Independent and Dependent t-Tests</title>
+  <link href="../assets/article.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="container">
+  <!-- ARTICLE TITLE -->
+  <h1>Conducting and Interpreting Independent and Dependent t-Tests</h1>
+  <!-- LEARNING OBJECTIVES -->
+  <div class="learning-objectives">
+    <h2>Learning Objectives</h2>
+    <p>By the end of this lesson, you should be able to:</p>
+    <ul>
+      <li>Explain the difference between an independent-samples t-test and a dependent-samples t-test.</li>
+      <li>Identify when each test is appropriate based on the relationship between observations.</li>
+      <li>Write research questions and hypotheses for both tests.</li>
+      <li>Identify and evaluate the assumptions of each test.</li>
+      <li>Determine when to use a nonparametric alternative.</li>
+      <li>Interpret statistical significance and effect sizes.</li>
+    </ul>
+  </div>
+  <!-- SECTION 1 -->
+  <div class="card">
+    <h2>1. Introduction to t-Tests</h2>
+    <p>A t-test is used to determine whether there is a statistically significant difference between two means.</p>
+    <p>There are two common types of t-tests:</p>
+    <ul>
+      <li><strong>Independent-samples t-test:</strong> Compares the means of two separate groups.</li>
+      <li><strong>Dependent-samples t-test:</strong> Compares two related measurements, often collected from the same participants at different times.</li>
+    </ul>
+    <p>The most important question when choosing between these tests is whether the observations are <strong>independent or related</strong>.</p>
+    <p>For example:</p>
+    <ul>
+      <li>Comparing assessment scores between employees who completed guided training and employees who completed self-paced training requires an independent-samples t-test.</li>
+      <li>Comparing employees' stress levels before and after training requires a dependent-samples t-test.</li>
+    </ul>
+    <p>Both tests examine differences in average scores, but they are designed for different research situations.</p>
+  </div>
+  <!-- SECTION 2 -->
+  <div class="card">
+    <h2>2. Independent-Samples t-Test</h2>
+    <p>An independent-samples t-test compares the mean scores of two separate groups.</p>
+    <p>Each participant belongs to only one group. The participants in one group are different from the participants in the other group.</p>
+    <p>For example, imagine a company wants to determine whether employees who complete guided training earn higher assessment scores than employees who complete self-paced training.</p>
+    <p>The two groups are:</p>
+    <ul>
+      <li>Group 1: Employees who completed guided training.</li>
+      <li>Group 2: Employees who completed self-paced training.</li>
+    </ul>
+    <p>Because each employee participates in only one training group, the observations are independent.</p>
+    <p>The independent-samples t-test determines whether the average assessment scores differ between the two groups.</p>
+    <p>Importantly, finding a difference between groups does not automatically establish that group membership caused the difference. That conclusion depends on the research design.</p>
+    <h3>Research Questions and Hypotheses</h3>
+    <p>An independent-samples t-test addresses questions about differences between two separate groups.</p>
+    <p><strong>General Research Question:</strong></p>
+    <p>Is there a difference in the mean of Variable 1 between Group 1 and Group 2?</p>
+    <p><strong>Example Research Question:</strong></p>
+    <p>Is there a difference in mean assessment scores between employees who completed guided training and employees who completed self-paced training?</p>
+    <p>The hypotheses would be:</p>
+    <ul>
+      <li><strong>Null Hypothesis (H₀):</strong> There is no difference in mean assessment scores between the two training groups.</li>
+      <li><strong>Alternate Hypothesis (H₁):</strong> There is a difference in mean assessment scores between the two training groups.</li>
+    </ul>
+    <p>If the research hypothesis predicts a specific direction, the alternate hypothesis can also state that guided-training employees will earn higher scores than self-paced-training employees.</p>
+    <h3>Assumptions of the Independent-Samples t-Test</h3>
+    <p>Before conducting an independent-samples t-test, evaluate the following assumptions.</p>
+    <h3>1. Independence of Observations</h3>
+    <p>Each participant must appear in only one group and be measured once.</p>
+    <p>For example, an employee cannot belong to both the guided-training and self-paced-training groups.</p>
+    <h3>2. Variable Type</h3>
+    <p>The independent variable must be categorical and contain exactly two groups.</p>
+    <p>The dependent variable must be continuous (numerical).</p>
+    <p>For example:</p>
+    <table><thead><tr><th>Variable</th><th>Type</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Training Format</td><td>Categorical</td><td>Guided, Self-Paced</td></tr>
+      <tr><td>Assessment Score</td><td>Continuous</td><td>0–100</td></tr>
+    </tbody></table>
+    <h3>3. Normality</h3>
+    <p>The dependent variable should be approximately normally distributed within each group.</p>
+    <p>You can evaluate normality by examining:</p>
+    <ul><li>Histograms for each group.</li><li>Shapiro-Wilk tests for each group.</li></ul>
+    <p>The Shapiro-Wilk test evaluates whether a distribution significantly deviates from normality. A p-value greater than .05 indicates that the test did not identify a statistically significant departure from normality.</p>
+    <h3>4. Outliers</h3>
+    <p>Check for extreme values in the dependent variable within each group.</p>
+    <p>Boxplots can help identify potential outliers.</p>
+    <p>For example, create a boxplot showing assessment scores separately for guided-training and self-paced-training employees.</p>
+    <h3>What If the Data Do Not Meet the Normality Assumption?</h3>
+    <p>If the dependent variable does not meet the normality assumption, consider using the <strong>Mann-Whitney U test</strong> as a nonparametric alternative.</p>
+    <p>The Mann-Whitney U test:</p>
+    <ul>
+      <li>Does not require normality.</li>
+      <li>Can be used with ordinal, interval, or ratio outcome variables.</li>
+      <li>Still requires independent observations.</li>
+      <li>Still requires the outcome variable to be evaluated for extreme outliers.</li>
+    </ul>
+    <p>The Mann-Whitney U test evaluates differences in the distributions or ranks of two independent groups. It should not automatically be interpreted as a test of differences in means.</p>
+    <h3>Conducting and Interpreting an Independent-Samples t-Test</h3>
+    <p>Once you have evaluated the assumptions, select the appropriate test.</p>
+    <p>For an independent-samples t-test, Welch's t-test is a useful approach because it does not require the two groups to have equal variances.</p>
+    <p>After conducting the test, examine:</p>
+    <ul>
+      <li><strong>t-statistic:</strong> Represents the difference between the group means relative to the variability in the data.</li>
+      <li><strong>p-value:</strong> Indicates whether the observed difference is statistically significant.</li>
+      <li><strong>Cohen's d:</strong> Measures the standardized size of the difference between the two groups.</li>
+    </ul>
+    <p>A p-value below .05 indicates a statistically significant difference at the .05 significance level.</p>
+    <p>Cohen's d helps explain the magnitude of the difference:</p>
+    <table><thead><tr><th>Cohen's d</th><th>General Interpretation</th></tr></thead><tbody>
+      <tr><td>0.20</td><td>Small effect</td></tr><tr><td>0.50</td><td>Moderate effect</td></tr><tr><td>0.80 or greater</td><td>Large effect</td></tr>
+    </tbody></table>
+    <p>For example, suppose the independent-samples t-test produces:</p>
+    <ul><li>t = 4.678</li><li>p = .000 (reported as p &lt; .001)</li><li>Cohen's d = 0.936</li></ul>
+    <p>The p-value indicates that the difference between the two training groups is statistically significant.</p>
+    <p>The Cohen's d indicates a large effect. This suggests that the difference in assessment scores between the guided-training and self-paced-training groups is substantial.</p>
+    <p>Together, these results provide evidence that the two groups differ in their average assessment performance.</p>
+  </div>
+  <!-- SECTION 3 -->
+  <div class="card">
+    <h2>3. Dependent-Samples t-Test</h2>
+    <p>A dependent-samples t-test, also called a paired-samples t-test, compares the mean scores of two related measurements.</p>
+    <p>The same participants are measured twice, or observations are collected from matched pairs.</p>
+    <p>For example, imagine a company wants to determine whether employee stress levels decrease after participating in a training program.</p>
+    <p>The company measures each employee's stress level before training and again after training.</p>
+    <p>The two measurements are related because they come from the same employees.</p>
+    <p>The dependent-samples t-test determines whether the average score differs between the two measurements.</p>
+    <p>The independent variable is time, condition, or another repeated-measures factor. The dependent variable is a continuous outcome measured twice.</p>
+    <p>As with the independent-samples t-test, a statistically significant difference does not automatically establish that the intervention caused the change. That conclusion depends on the research design.</p>
+    <h3>Research Questions and Hypotheses</h3>
+    <p>A dependent-samples t-test addresses questions about differences between two related measurements.</p>
+    <p><strong>General Research Question:</strong></p>
+    <p>Is there a difference in the mean of Variable 1 between Measurement 1 and Measurement 2?</p>
+    <p><strong>Example Research Question:</strong></p>
+    <p>Is there a difference in mean stress scores before and after a wellness program?</p>
+    <p>The hypotheses would be:</p>
+    <ul>
+      <li><strong>Null Hypothesis (H₀):</strong> There is no difference in mean stress scores before and after the wellness program.</li>
+      <li><strong>Alternate Hypothesis (H₁):</strong> There is a difference in mean stress scores before and after the wellness program.</li>
+    </ul>
+    <p>If the research hypothesis predicts a specific direction, the alternate hypothesis can state that employees will report lower stress after the wellness program than before the program.</p>
+    <h3>Assumptions of the Dependent-Samples t-Test</h3>
+    <p>Before conducting a dependent-samples t-test, evaluate the following assumptions.</p>
+    <h3>1. Paired Measurements</h3>
+    <p>Each participant must have two related measurements.</p>
+    <p>For example:</p>
+    <ul><li>Stress before training and stress after training.</li><li>Confidence before mentoring and confidence after mentoring.</li></ul>
+    <p>Each participant's first measurement must be connected to their second measurement.</p>
+    <h3>2. Variable Type</h3>
+    <p>The grouping variable is categorical, such as before versus after.</p>
+    <p>The outcome variable must be continuous (numerical).</p>
+    <p>For example:</p>
+    <table><thead><tr><th>Variable</th><th>Type</th><th>Example</th></tr></thead><tbody>
+      <tr><td>Measurement Period</td><td>Categorical</td><td>Before, After</td></tr>
+      <tr><td>Stress Score</td><td>Continuous</td><td>1–100</td></tr>
+    </tbody></table>
+    <h3>3. Outliers</h3>
+    <p>Check for extreme outliers in the difference scores using a boxplot.</p>
+    <p>A difference score represents the change between the two measurements for each participant.</p>
+    <p>For example:</p>
+    <div class="highlight"><p>Difference Score = Post-Training Stress − Pre-Training Stress</p></div>
+    <p>For a paired-samples t-test, examine the difference scores rather than checking each measurement separately.</p>
+    <p>This is important because the paired-samples t-test analyzes the differences between each participant's two measurements.</p>
+    <h3>4. Normality of Difference Scores</h3>
+    <p>The difference scores should be approximately normally distributed.</p>
+    <p>You can evaluate this assumption by examining:</p>
+    <ul><li>A histogram of the difference scores.</li><li>A Shapiro-Wilk test of the difference scores.</li></ul>
+    <p>The normality assumption applies to the distribution of the differences, not to the separate before-and-after measurements.</p>
+    <h3>What If the Data Do Not Meet the Normality Assumption?</h3>
+    <p>If the difference scores do not meet the normality assumption, consider using the <strong>Wilcoxon Signed-Rank test</strong> as a nonparametric alternative.</p>
+    <p>The Wilcoxon Signed-Rank test:</p>
+    <ul>
+      <li>Does not require normality.</li>
+      <li>Still requires paired measurements.</li>
+      <li>Still requires the appropriate variable types.</li>
+      <li>Still requires the difference scores to be evaluated for extreme outliers.</li>
+    </ul>
+    <p>The Wilcoxon Signed-Rank test evaluates whether there is a systematic difference between two related measurements.</p>
+    <h3>Conducting and Interpreting a Dependent-Samples t-Test</h3>
+    <p>Once you have evaluated the assumptions, select the appropriate test.</p>
+    <p>After conducting the dependent-samples t-test, examine:</p>
+    <ul>
+      <li><strong>t-statistic:</strong> Represents the average difference relative to the variability in the difference scores.</li>
+      <li><strong>p-value:</strong> Indicates whether the average difference is statistically significant.</li>
+      <li><strong>Cohen's d:</strong> Measures the standardized size of the difference between the paired measurements.</li>
+    </ul>
+    <p>A p-value below .05 indicates a statistically significant difference at the .05 significance level.</p>
+    <p>Cohen's d helps explain the magnitude of the change:</p>
+    <table><thead><tr><th>Cohen's d</th><th>General Interpretation</th></tr></thead><tbody>
+      <tr><td>0.20</td><td>Small effect</td></tr><tr><td>0.50</td><td>Moderate effect</td></tr><tr><td>0.80 or greater</td><td>Large effect</td></tr>
+    </tbody></table>
+    <p>For example, suppose a paired-samples t-test comparing employee stress before and after training produces:</p>
+    <ul><li>t = 19.386</li><li>p &lt; .001</li><li>Cohen's d = 1.939</li></ul>
+    <p>The p-value indicates that employee stress levels differed significantly between the two measurements.</p>
+    <p>The effect size indicates a large difference between pre-training and post-training stress levels.</p>
+    <p>Because the research hypothesis predicted that employees would report lower stress after training, you would also examine the direction of the mean difference to determine whether the results support the hypothesis.</p>
+  </div>
+  <!-- SECTION 4 -->
+  <div class="card">
+    <h2>4. Choosing Between an Independent and Dependent t-Test</h2>
+    <p>The primary difference between these tests is the relationship between the observations.</p>
+    <table><thead><tr><th>Independent-Samples t-Test</th><th>Dependent-Samples t-Test</th></tr></thead><tbody>
+      <tr><td>Compares two separate groups.</td><td>Compares two related measurements.</td></tr>
+      <tr><td>Each participant belongs to one group.</td><td>The same participant is measured twice, or observations are matched.</td></tr>
+      <tr><td>Examines differences between group means.</td><td>Examines differences between paired measurements.</td></tr>
+      <tr><td>Checks normality within each group.</td><td>Checks normality of the difference scores.</td></tr>
+      <tr><td>Uses Mann-Whitney U as a nonparametric alternative.</td><td>Uses Wilcoxon Signed-Rank as a nonparametric alternative.</td></tr>
+    </tbody></table>
+    <p>Consider the following examples:</p>
+    <h3>Example 1: Guided Training vs. Self-Paced Training</h3>
+    <p>A company wants to determine whether employees who complete guided training earn higher assessment scores than employees who complete self-paced training.</p>
+    <p>Each employee completes only one training format.</p>
+    <p>Use an independent-samples t-test.</p>
+    <h3>Example 2: Remote vs. In-Office Employees</h3>
+    <p>A company wants to determine whether customer satisfaction ratings differ between remote employees and in-office employees.</p>
+    <p>Each employee belongs to only one work-location group.</p>
+    <p>Use an independent-samples t-test.</p>
+    <h3>Example 3: Stress Before and After Training</h3>
+    <p>A company measures employee stress levels before and after a training program.</p>
+    <p>The same employees provide both measurements.</p>
+    <p>Use a dependent-samples t-test.</p>
+    <h3>Example 4: Confidence Before and After Mentoring</h3>
+    <p>A company measures employee confidence before and after participation in a mentoring program.</p>
+    <p>The same employees provide both measurements.</p>
+    <p>Use a dependent-samples t-test.</p>
+  </div>
+  <!-- KEY TAKEAWAYS -->
+  <div class="card">
+    <h2>Key Takeaways</h2>
+    <p>Both independent-samples and dependent-samples t-tests examine differences between two means. However, selecting the correct test depends on the relationship between the observations.</p>
+    <ul>
+      <li>Use an <strong>independent-samples t-test</strong> when comparing two separate groups.</li>
+      <li>Use a <strong>dependent-samples t-test</strong> when comparing two related measurements.</li>
+      <li>Use the <strong>Mann-Whitney U test</strong> as a nonparametric alternative to the independent-samples t-test.</li>
+      <li>Use the <strong>Wilcoxon Signed-Rank test</strong> as a nonparametric alternative to the dependent-samples t-test.</li>
+      <li>Evaluate assumptions before selecting the statistical test.</li>
+      <li>Interpret both statistical significance and effect size when evaluating results.</li>
+    </ul>
+    <div class="highlight"><p>The most important first step is to determine whether the observations are independent or related. This determines which statistical test is appropriate.</p></div>
+  </div>
+</div>
+</body>
+</html>
