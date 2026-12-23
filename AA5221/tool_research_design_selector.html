@@ -4,479 +4,243 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Research Design Selector</title>
-
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #f4f6f9;
-  color: #222222;
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root {
+  --blue: #174a73;
+  --bright-blue: #0e68b3;
+  --navy: #142b40;
+  --background: #f4f7fa;
+  --white: #ffffff;
+  --text: #344454;
+  --muted: #718096;
+  --line: #e2e8f0;
+  --light-blue: #eaf3fa;
+  --orange: #e67e22;
 }
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   min-height: 100vh;
-  position: relative;
+  padding: 40px 20px 70px;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
 }
-
-body::before,
-body::after {
-  content: none;
-}
-
-.design-wrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-}
-
+.design-wrapper { width: 100%; }
 .glass {
-  width: 100%;
-  max-width: 720px;
-  padding: 2.5rem;
-  box-sizing: border-box;
-
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  width: 100%; max-width: 900px; margin: 0 auto; padding: 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
 }
-
-.glass h2 {
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  color: #0e68b3;
+.header { margin-bottom: 30px; }
+.eyebrow {
+  margin-bottom: 12px; color: var(--bright-blue); font-size: 11px;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
 }
-
-.glass p {
-  margin: 0 0 2rem;
-  text-align: center;
-  color: #444444;
-  font-size: 1.05rem;
-  line-height: 1.8;
+h1 {
+  margin: 0 0 12px; color: var(--navy); font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 4vw, 38px); font-weight: 800; letter-spacing: -1.2px;
 }
-
-/* QUESTION ROWS */
-
-.question-row {
-  margin-bottom: 1.5rem;
-  animation: fadeIn 0.3s ease;
+.subtitle { max-width: 760px; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.intro {
+  margin-bottom: 32px; padding: 20px 23px; background: var(--white);
+  border: 1px solid var(--line); border-left: 4px solid var(--bright-blue); border-radius: 8px;
 }
-
-.question-row.hidden {
-  display: none;
+.intro strong {
+  display: block; margin-bottom: 7px; color: var(--navy);
+  font-family: 'Manrope', sans-serif; font-size: 15px;
 }
-
+.intro p { margin: 0; color: var(--text); font-size: 13px; line-height: 1.75; }
+.section-heading {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 15px; margin-bottom: 14px;
+}
+.section-heading h2 {
+  margin: 0; color: var(--navy); font-family: 'Manrope', sans-serif;
+  font-size: 19px; font-weight: 700;
+}
+.section-label {
+  color: var(--muted); font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.question-panel {
+  margin-bottom: 28px; padding: 24px; background: var(--white);
+  border: 1px solid var(--line); border-radius: 10px;
+}
+.question-row { animation: fadeIn .3s ease; }
+.question-panel-conditional { display: none; }
+.question-panel-conditional:has(.question-row:not(.hidden)) { display: block; }
+.section-heading:has(+ #question2Panel .question-row.hidden),
+.section-heading:has(+ #question3Panel .question-row.hidden) { display: none; }
+.question-row.hidden { display: none; }
 .question-title {
-  margin-bottom: 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: #0e68b3;
+  margin-bottom: 17px; color: var(--navy); font-family: 'Manrope', sans-serif;
+  font-size: 16px; font-weight: 700; line-height: 1.6;
 }
-
 .question-number {
-  color: #0e68b3;
-  margin-right: 0.4rem;
+  display: inline-flex; width: 27px; height: 27px; align-items: center;
+  justify-content: center; margin-right: 8px; border-radius: 5px;
+  background: var(--light-blue); color: var(--bright-blue);
+  font-family: 'Manrope', sans-serif; font-size: 12px; font-weight: 800; vertical-align: middle;
 }
-
-/* OPTIONS */
-
-.feature-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
+.feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .feature-option {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1rem 1.15rem;
-  border-radius: 12px;
-
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  color: #222222;
-
-  cursor: pointer;
-  transition: 0.25s ease;
+  display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 17px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--white);
+  color: var(--text); cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
-
-.feature-option:hover {
-  background: #f0f7fc;
-  border-color: #0e68b3;
-  transform: translateY(-1px);
+.feature-option:hover { background: #f7fbfe; border-color: #a8c7df; transform: translateY(-2px); }
+.feature-option:has(input:checked) {
+  background: var(--light-blue); border-color: var(--bright-blue);
+  box-shadow: inset 0 0 0 1px var(--bright-blue);
 }
-
 .feature-option input {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: #0e68b3;
-  cursor: pointer;
-  flex-shrink: 0;
+  width: 16px; height: 16px; margin: 3px 0 0; flex-shrink: 0;
+  accent-color: var(--bright-blue); cursor: pointer;
 }
-
+.feature-option input:focus-visible { outline: 2px solid var(--bright-blue); outline-offset: 3px; }
 .feature-title {
-  font-weight: 600;
-  color: #0e68b3;
+  display: block; color: var(--blue); font-family: 'Manrope', sans-serif;
+  font-size: 14px; font-weight: 700; line-height: 1.5;
 }
-
-.feature-subtitle {
-  font-size: 0.85rem;
-  color: #555555;
-  margin-top: 0.15rem;
-}
-
-/* ERROR MESSAGE */
-
+.feature-subtitle { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .error-message {
-  display: none;
-  margin-top: 1rem;
-  padding: 1rem 1.15rem;
-
-  border-radius: 10px;
-  border: 1px solid #e5a4a4;
-  background: #fff1f1;
-
-  color: #9b1c1c;
-  line-height: 1.5;
-
-  animation: fadeIn 0.2s ease;
+  display: none; margin-top: 18px; padding: 15px 17px; border: 1px solid #efc5c5;
+  border-left: 4px solid #c65b5b; border-radius: 7px; background: #fff7f7;
+  color: #8f3030; font-size: 13px; line-height: 1.7; animation: fadeIn .2s ease;
 }
-
-.error-message.show {
-  display: block;
-}
-
-/* RESULT PANEL */
-
+.error-message.show { display: block; }
 .result-panel {
-  display: none;
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-
-  border-radius: 12px;
-  border: 1px solid #b9d8ef;
-  background: #f0f7fc;
-
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-  animation: fadeIn 0.3s ease;
+  display: none; margin-top: 28px; padding: 25px 27px; border: 1px solid #c8ddeb;
+  border-left: 4px solid var(--bright-blue); border-radius: 9px; background: #edf4f9;
+  animation: fadeIn .3s ease;
 }
-
-.result-panel.correlation {
-  border-color: #d9e2ec;
-  background: #f4f6f9;
-}
-
-.result-panel.quasi {
-  border-color: #f0c58a;
-  background: #fff4e6;
-}
-
-.result-panel.true {
-  border-color: #b9d8ef;
-  background: #f0f7fc;
-}
-
+.result-panel.correlation { border-color: var(--line); border-left-color: var(--blue); background: #f7f9fb; }
+.result-panel.quasi { border-color: #f0d3ad; border-left-color: var(--orange); background: #fff8ef; }
+.result-panel.true { border-color: #c8ddeb; border-left-color: var(--bright-blue); background: #edf4f9; }
 .result-label {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #555555;
-  margin-bottom: 0.4rem;
+  margin-bottom: 9px; color: var(--bright-blue); font-size: 10px;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
 }
-
 .result-title {
-  margin: 0;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 650;
-  color: #0e68b3;
+  margin: 0; color: var(--navy); font-family: 'Manrope', sans-serif;
+  font-size: clamp(21px, 3vw, 27px); font-weight: 800; line-height: 1.4;
 }
-
-.result-description {
-  margin-top: 0.75rem;
-  color: #333333;
-  line-height: 1.8;
-}
-
-/* RESET BUTTON */
-
+.result-description { margin-top: 12px; color: var(--text); font-size: 13px; line-height: 1.8; }
 .reset-button {
-  display: none;
-  width: 100%;
-  margin-top: 1rem;
-
-  border: 1px solid #0e68b3;
-  border-radius: 999px;
-  padding: 0.9rem 1.25rem;
-
-  background: #0e68b3;
-  color: #ffffff;
-
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: 0.25s ease;
+  display: none; width: 100%; margin-top: 18px; padding: 13px 18px;
+  border: 1px solid var(--blue); border-radius: 5px; background: var(--blue);
+  color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 13px;
+  font-weight: 700; cursor: pointer; transition: background .2s ease, transform .2s ease;
 }
-
-.reset-button:hover {
-  background: #2b6cb0;
-  border-color: #2b6cb0;
-  transform: translateY(-1px);
+.reset-button:hover { background: var(--bright-blue); border-color: var(--bright-blue); transform: translateY(-1px); }
+.reset-button:focus-visible { outline: 3px solid rgba(14,104,179,.25); outline-offset: 3px; }
+.footer { margin-top: 35px; color: #94a3b8; font-size: 11px; text-align: center; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 750px) { body { padding: 30px 16px 50px; } .section-heading { align-items: flex-start; flex-direction: column; gap: 7px; } }
+@media (max-width: 550px) {
+  body { padding: 25px 13px 45px; } .question-panel { padding: 17px; }
+  .feature-list { grid-template-columns: 1fr; } .result-panel { padding: 20px; }
+  .feature-option { padding: 14px; }
 }
-
-/* ANIMATION */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-  .design-wrapper {
-    padding: 1rem;
-  }
-
-  .glass {
-    padding: 1.5rem;
-  }
-
-  .feature-list {
-    grid-template-columns: 1fr;
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 </style>
-  
 </head>
-
 <body>
-
 <div class="design-wrapper">
+  <main class="glass">
+    <header class="header">
+      <div class="eyebrow">AA 5221 · Applied Analytics and Research Methods I</div>
+      <h1>Research Design Selector</h1>
+      <p class="subtitle">Answer each question to identify the research design that best describes your study.</p>
+    </header>
 
-  <div class="glass">
+    <section class="intro">
+      <strong>Identifying a Research Design</strong>
+      <p>Research designs differ in how participants are grouped, whether participants are randomly assigned, and how much control the researcher has over other factors. Answer the questions below to determine whether a study is correlational, quasi-experimental, or a true experiment.</p>
+    </section>
 
-    <h2>Research Design Selector</h2>
-
-    <p>
-      Answer each question to determine the research design.
-    </p>
-
-
-    <!-- ========================================= -->
-    <!-- QUESTION 1 -->
-    <!-- ========================================= -->
-
-    <div class="question-row" id="question1">
-
-      <div class="question-title">
-        <span class="question-number">1.</span>
-        Does the study have distinct groups?
-      </div>
-
-      <div class="feature-list">
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="groups"
-            id="groups"
-            onchange="handleGroups()"
-          >
-
-          <span>
-            <span class="feature-title">Yes</span>
-            <br>
-            <span class="feature-subtitle">
-              The research includes two or more distinct groups.
-            </span>
-          </span>
-        </label>
-
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="groups"
-            id="noGroups"
-            onchange="handleGroups()"
-          >
-
-          <span>
-            <span class="feature-title">No</span>
-            <br>
-            <span class="feature-subtitle">
-              The research does not include distinct groups.
-            </span>
-          </span>
-        </label>
-
-      </div>
+    <div class="section-heading">
+      <h2>01. Identify Your Study Structure</h2>
+      <span class="section-label">Groups and Assignment</span>
     </div>
-
-
-    <!-- ========================================= -->
-    <!-- QUESTION 2 -->
-    <!-- ========================================= -->
-
-    <div class="question-row hidden" id="question2">
-
-      <div class="question-title">
-        <span class="question-number">2.</span>
-        Were participants randomly assigned to groups?
+    <section class="question-panel">
+      <div class="question-row" id="question1">
+        <div class="question-title"><span class="question-number">1</span>Does the study have distinct groups?</div>
+        <div class="feature-list">
+          <label class="feature-option">
+            <input type="radio" name="groups" id="groups" onchange="handleGroups()">
+            <span><span class="feature-title">Yes</span><span class="feature-subtitle">The research includes two or more distinct groups.</span></span>
+          </label>
+          <label class="feature-option">
+            <input type="radio" name="groups" id="noGroups" onchange="handleGroups()">
+            <span><span class="feature-title">No</span><span class="feature-subtitle">The research does not include distinct groups.</span></span>
+          </label>
+        </div>
       </div>
+    </section>
 
-      <div class="feature-list">
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="assignment"
-            id="random"
-            onchange="handleAssignment()"
-          >
-
-          <span>
-            <span class="feature-title">Yes</span>
-            <br>
-            <span class="feature-subtitle">
-              The researcher randomly assigned participants to groups.
-            </span>
-          </span>
-        </label>
-
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="assignment"
-            id="noRandom"
-            onchange="handleAssignment()"
-          >
-
-          <span>
-            <span class="feature-title">No</span>
-            <br>
-            <span class="feature-subtitle">
-              Participants were not randomly assigned to groups.
-            </span>
-          </span>
-        </label>
-
-      </div>
-
-      <div id="assignmentError" class="error-message">
-        <strong>This combination is not possible.</strong><br>
-        Random assignment requires participants to be assigned to
-        distinct groups. Because you selected <strong>No Groups</strong>
-        in Question 1, select <strong>No</strong> for random assignment.
-      </div>
-
+    <div class="section-heading">
+      <h2>02. Examine Participant Assignment</h2>
+      <span class="section-label">Random Assignment</span>
     </div>
-
-
-    <!-- ========================================= -->
-    <!-- QUESTION 3 -->
-    <!-- ========================================= -->
-
-    <div class="question-row hidden" id="question3">
-
-      <div class="question-title">
-        <span class="question-number">3.</span>
-        Does the study have strong research control?
+    <section class="question-panel question-panel-conditional" id="question2Panel">
+      <div class="question-row hidden" id="question2">
+        <div class="question-title"><span class="question-number">2</span>Were participants randomly assigned to groups?</div>
+        <div class="feature-list">
+          <label class="feature-option">
+            <input type="radio" name="assignment" id="random" onchange="handleAssignment()">
+            <span><span class="feature-title">Yes</span><span class="feature-subtitle">The researcher randomly assigned participants to groups.</span></span>
+          </label>
+          <label class="feature-option">
+            <input type="radio" name="assignment" id="noRandom" onchange="handleAssignment()">
+            <span><span class="feature-title">No</span><span class="feature-subtitle">Participants were not randomly assigned to groups.</span></span>
+          </label>
+        </div>
+        <div id="assignmentError" class="error-message">
+          <strong>This combination is not possible.</strong><br>
+          Random assignment requires participants to be assigned to distinct groups. Because you selected <strong>No Groups</strong> in Question 1, select <strong>No</strong> for random assignment.
+        </div>
       </div>
+    </section>
 
-      <div class="feature-list">
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="control"
-            id="control"
-            onchange="handleControl()"
-          >
-
-          <span>
-            <span class="feature-title">Yes</span>
-            <br>
-            <span class="feature-subtitle">
-              Besides the independent variable, the researcher keep other factors as similar as possible between the groups.
-            </span>
-          </span>
-        </label>
-
-
-        <label class="feature-option">
-          <input
-            type="radio"
-            name="control"
-            id="noControl"
-            onchange="handleControl()"
-          >
-
-          <span>
-            <span class="feature-title">No</span>
-            <br>
-            <span class="feature-subtitle">
-              The researcher does not keep both groups similar as possible (besides the independent variable).
-            </span>
-          </span>
-        </label>
-
-      </div>
-
+    <div class="section-heading">
+      <h2>03. Evaluate Research Control</h2>
+      <span class="section-label">Control of Other Factors</span>
     </div>
-
-
-    <!-- ========================================= -->
-    <!-- RESULT -->
-    <!-- ========================================= -->
-
-    <div id="resultPanel" class="result-panel">
-
-      <div class="result-label">
-        Research Design
+    <section class="question-panel question-panel-conditional" id="question3Panel">
+      <div class="question-row hidden" id="question3">
+        <div class="question-title"><span class="question-number">3</span>Does the study have strong research control?</div>
+        <div class="feature-list">
+          <label class="feature-option">
+            <input type="radio" name="control" id="control" onchange="handleControl()">
+            <span><span class="feature-title">Yes</span><span class="feature-subtitle">Besides the independent variable, the researcher keeps other factors as similar as possible between the groups.</span></span>
+          </label>
+          <label class="feature-option">
+            <input type="radio" name="control" id="noControl" onchange="handleControl()">
+            <span><span class="feature-title">No</span><span class="feature-subtitle">The researcher does not keep the groups as similar as possible, apart from the independent variable.</span></span>
+          </label>
+        </div>
       </div>
+    </section>
 
-      <h3 id="result" class="result-title"></h3>
-
+    <div id="resultPanel" class="result-panel" aria-live="polite">
+      <div class="result-label">Research Design</div>
+      <h2 id="result" class="result-title"></h2>
       <div id="resultDescription" class="result-description"></div>
-
     </div>
 
-
-    <!-- RESET -->
-
-    <button
-      id="resetButton"
-      class="reset-button"
-      onclick="resetSelector()"
-    >
-      Start Over
-    </button>
-
-  </div>
+    <button type="button" id="resetButton" class="reset-button" onclick="resetSelector()">Start Over</button>
+    <footer class="footer">AA 5221 · Applied Analytics and Research Methods I</footer>
+  </main>
 </div>
-
-
 <script>
+
 
 /* =========================================
    QUESTION 1
@@ -820,7 +584,7 @@ function resetSelector() {
   });
 }
 
-</script>
 
+</script>
 </body>
 </html>
