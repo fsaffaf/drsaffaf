@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,135 +6,809 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="AA 5221 Applied Analytics and Research Methods I — articles and interactive learning tools.">
 <title>AA 5221 | Learning Library</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --blue:#174a73; --bright-blue:#0e68b3; --navy:#142b40;
-  --light:#f4f7fa; --white:#fff; --text:#273746;
-  --muted:#718096; --line:#e3e9ef; --orange:#e67e22;
-  --pale-blue:#eaf2f8; --shadow:0 14px 34px rgba(20,43,64,.08);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--text);background:#fff;line-height:1.65}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-.navbar{min-height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);background:#fff}
-.brand{display:flex;align-items:center;gap:13px;flex-shrink:0}
-.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700;letter-spacing:-1px}
-.brand-name{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--navy)}
-.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase}
-.nav-links{display:flex;align-items:center;gap:28px;font-size:11px;font-weight:700;letter-spacing:.5px}
-.nav-links a{transition:color .2s}
-.nav-links a:hover{color:var(--bright-blue)}
-.canvas-link{background:var(--blue);color:#fff;padding:11px 17px}
-.hero{display:grid;grid-template-columns:1.08fr .92fr;min-height:430px;background:var(--light)}
-.hero-content{padding:75px 9% 70px 13%;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.2px;color:var(--bright-blue);font-weight:700;margin-bottom:18px}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,5vw,62px);font-weight:500;line-height:1.12;color:var(--navy);max-width:600px}
-.hero h1 span{color:var(--bright-blue)}
-.hero-description{font-size:14px;color:#647587;max-width:470px;margin:22px 0 28px;line-height:1.9}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.primary-button,.secondary-button{display:inline-block;padding:13px 20px;font-size:11px;font-weight:700;letter-spacing:.3px}
-.primary-button{background:var(--blue);color:#fff}
-.secondary-button{border:1px solid #bdcbd7;color:var(--blue)}
-.hero-visual{position:relative;min-height:430px;background:linear-gradient(135deg,rgba(20,43,64,.92),rgba(23,74,115,.78)),url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85') center/cover;overflow:hidden}
-.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%}
-.hero-visual:before{width:440px;height:440px;right:-80px;top:-130px}
-.hero-visual:after{width:300px;height:300px;right:5px;top:-60px}
-.visual-label{position:absolute;left:12%;bottom:13%;color:#fff;z-index:1}
-.visual-label strong{display:block;font-family:'Playfair Display',serif;font-size:36px;font-weight:500}
-.visual-label span{font-size:10px;letter-spacing:2px;color:#c8dbea;text-transform:uppercase}
-.quickbar{display:grid;grid-template-columns:repeat(3,1fr);padding:22px 9%;border-bottom:1px solid var(--line);background:#fff}
-.quick-item{padding:5px 22px;border-right:1px solid var(--line)}
-.quick-item:last-child{border:0}
-.quick-label{font-size:9px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:4px}
-.quick-value{font-size:13px;font-weight:700;color:var(--navy)}
-.section{padding:76px 9%}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px}
-.section-head h2{font-family:'Playfair Display',serif;font-size:36px;font-weight:500;color:var(--navy);line-height:1.2}
-.section-head p{max-width:420px;font-size:12px;color:var(--muted);line-height:1.8}
-.intro{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
-.intro-copy h2{font-family:'Playfair Display',serif;font-size:34px;line-height:1.25;color:var(--navy);font-weight:500;margin-bottom:17px}
-.intro-copy p{font-size:13px;color:#667788;line-height:1.95;margin-bottom:13px;max-width:650px}
-.note-panel{background:var(--blue);color:#fff;padding:34px;min-height:220px;position:relative;overflow:hidden}
-.note-panel:after{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(255,255,255,.2);border-radius:50%;right:-75px;bottom:-105px}
-.note-number{font-family:'Playfair Display',serif;font-size:58px;color:rgba(255,255,255,.28);line-height:1}
-.note-panel h3{font-size:18px;margin:15px 0 8px;max-width:280px}
-.note-panel p{font-size:11px;line-height:1.8;color:#d6e5f0;max-width:290px}
-.library-section{background:var(--light)}
-.toolbar{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:0 0 24px}
-.search-wrap{position:relative;flex:1;max-width:390px}
-.search-wrap input{width:100%;border:1px solid var(--line);background:#fff;padding:12px 14px 12px 40px;outline:none;font-size:12px;color:var(--text)}
-.search-wrap input:focus{border-color:var(--bright-blue);box-shadow:0 0 0 3px rgba(14,104,179,.1)}
-.search-icon{position:absolute;left:14px;top:9px;color:var(--muted);font-size:17px}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter{border:1px solid #d7e0e8;background:#fff;color:var(--blue);padding:8px 12px;font-size:10px;font-weight:700;cursor:pointer}
-.filter.active,.filter:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);padding:23px;min-height:230px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
-.card-index{font-family:'Playfair Display',serif;font-size:27px;color:#aabac8}
-.card-tag{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--bright-blue);background:#eef5fa;padding:5px 8px}
-.card h3{font-size:16px;color:var(--navy);margin-bottom:8px;line-height:1.35}
-.card p{font-size:11px;line-height:1.8;color:var(--muted);margin-bottom:18px}
-.card-link{margin-top:auto;font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--bright-blue)}
-.empty-state{display:none;padding:35px;text-align:center;color:var(--muted);font-size:13px;background:#fff;border:1px solid var(--line)}
-.tools-section{background:#fff}
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.tool-card{border:1px solid var(--line);padding:25px;min-height:220px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:#fff}
-.tool-card:before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--bright-blue)}
-.tool-icon{width:39px;height:39px;display:grid;place-items:center;background:var(--pale-blue);color:var(--blue);font-size:18px;margin-bottom:18px}
-.tool-card h3{font-size:16px;color:var(--navy);margin-bottom:8px}
-.tool-card p{font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:18px}
-.tool-card a{margin-top:auto;color:var(--bright-blue);font-size:10px;font-weight:700;letter-spacing:.4px}
-.callout{background:var(--navy);color:#fff;padding:45px 9%;display:flex;justify-content:space-between;align-items:center;gap:30px}
-.callout h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:500;margin-bottom:8px}
-.callout p{font-size:12px;color:#c0d0de;max-width:600px;line-height:1.8}
-.callout .primary-button{background:#fff;color:var(--blue);white-space:nowrap}
-.footer{background:#10283d;color:#fff;padding:38px 9%;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.footer h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin-bottom:5px}
-.footer p{font-size:10px;color:#aabac8}
-.footer-links{display:flex;gap:20px;font-size:10px;color:#d5e0e9}
-@media(max-width:850px){
- .navbar{padding:15px 5%;align-items:flex-start}.nav-links{gap:12px;flex-wrap:wrap;justify-content:flex-end}
- .hero{grid-template-columns:1fr}.hero-content{padding:65px 8%}.hero-visual{min-height:260px}
- .intro{grid-template-columns:1fr;gap:28px}.cards,.tools-grid{grid-template-columns:repeat(2,1fr)}
- .section{padding:65px 7%}.quickbar{padding:20px 5%}
-}
-@media(max-width:560px){
- .navbar{flex-direction:column}.nav-links{justify-content:flex-start}.nav-links a{font-size:9px}
- .hero h1{font-size:42px}.quickbar{grid-template-columns:1fr;gap:12px}
- .quick-item{border:0;padding:4px 0}.section-head,.toolbar{align-items:flex-start;flex-direction:column}
- .cards,.tools-grid{grid-template-columns:1fr}.search-wrap{max-width:none;width:100%}
- .callout,.footer{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}
+  --blue: #174a73;
+  --bright-blue: #0e68b3;
+  --navy: #142b40;
+  --light: #f4f7fa;
+  --white: #fff;
+  --text: #273746;
+  --muted: #718096;
+  --line: #e3e9ef;
+  --orange: #e67e22;
+  --pale-blue: #eaf2f8;
 }
 
-/* Simplified student orientation */
-.how-section{padding-top:58px;padding-bottom:62px}
-.how-heading{max-width:650px;margin-bottom:28px}
-.how-heading h2{font-family:'Playfair Display',serif;font-size:34px;font-weight:500;line-height:1.2;color:var(--navy);margin-bottom:10px}
-.how-intro{font-size:13px;color:var(--muted);line-height:1.85;max-width:570px}
-.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.how-item{display:flex;gap:18px;padding:24px 25px;background:var(--light);border:1px solid var(--line);min-height:170px}
-.how-number{font-family:'Playfair Display',serif;font-size:29px;color:var(--bright-blue);line-height:1.1}
-.how-item h3{font-size:15px;color:var(--navy);margin-bottom:7px}
-.how-item p{font-size:11px;line-height:1.8;color:var(--muted);margin-bottom:13px}
-.how-item a{font-size:10px;font-weight:700;letter-spacing:.35px;color:var(--bright-blue)}
-@media(max-width:850px){.how-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.how-section{padding-top:48px;padding-bottom:48px}.how-heading h2{font-size:30px}.how-item{padding:20px}}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #fff;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+
+.navbar {
+  min-height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.brand-name {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--navy);
+}
+
+.brand-sub {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.nav-links a:hover {
+  color: var(--bright-blue);
+}
+
+.canvas-link {
+  background: var(--blue);
+  color: #fff !important;
+  padding: 11px 17px;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  min-height: 420px;
+  background: var(--light);
+}
+
+.hero-content {
+  padding: 75px 9% 70px 13%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
+  color: var(--bright-blue);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 62px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--navy);
+  max-width: 600px;
+}
+
+.hero h1 span {
+  color: var(--bright-blue);
+}
+
+.hero-description {
+  font-size: 14px;
+  color: #647587;
+  max-width: 470px;
+  margin: 22px 0 28px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 13px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  transition: .2s;
+}
+
+.primary-button {
+  background: var(--blue);
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: var(--bright-blue);
+}
+
+.secondary-button {
+  border: 1px solid #bdcbd7;
+  color: var(--blue);
+}
+
+.secondary-button:hover {
+  background: #fff;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 420px;
+  background:
+    linear-gradient(135deg,rgba(20,43,64,.92),rgba(23,74,115,.78)),
+    url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85')
+    center/cover;
+  overflow: hidden;
+}
+
+.hero-visual:before,
+.hero-visual:after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+}
+
+.hero-visual:before {
+  width: 440px;
+  height: 440px;
+  right: -80px;
+  top: -130px;
+}
+
+.hero-visual:after {
+  width: 300px;
+  height: 300px;
+  right: 5px;
+  top: -60px;
+}
+
+.visual-label {
+  position: absolute;
+  left: 12%;
+  bottom: 13%;
+  color: #fff;
+  z-index: 1;
+}
+
+.visual-label strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.visual-label span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #c8dbea;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+   ========================================= */
+
+.section {
+  padding: 72px 9%;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.section-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.section-head p {
+  max-width: 420px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* =========================================
+   START HERE
+   ========================================= */
+
+.how-section {
+  padding-top: 62px;
+  padding-bottom: 65px;
+}
+
+.how-heading {
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.how-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.how-intro {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 570px;
+}
+
+.how-list {
+  border-top: 1px solid var(--line);
+}
+
+.how-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.how-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--bright-blue);
+  line-height: 1.2;
+  min-width: 34px;
+}
+
+.how-content {
+  flex: 1;
+}
+
+.how-item h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.how-item p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.how-item a {
+  display: inline-block;
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  color: var(--bright-blue);
+}
+
+.how-item a:hover {
+  color: var(--orange);
+}
+
+/* =========================================
+   ARTICLE SECTION
+   ========================================= */
+
+.library-section {
+  background: var(--light);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 22px;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 390px;
+}
+
+.search-wrap input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 12px 14px 12px 40px;
+  outline: none;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.search-wrap input:focus {
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 0 3px rgba(14,104,179,.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.filters {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  border: 1px solid #d7e0e8;
+  background: #fff;
+  color: var(--blue);
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* ARTICLE LIST */
+
+.resource-list {
+  border-top: 1px solid #dce4eb;
+}
+
+.resource-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 115px 95px;
+  align-items: center;
+  gap: 20px;
+  padding: 21px 12px;
+  border-bottom: 1px solid #dce4eb;
+  transition: background .2s, padding .2s;
+}
+
+.resource-row:hover {
+  background: #fff;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.resource-index {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #aabac8;
+}
+
+.resource-info {
+  min-width: 0;
+}
+
+.resource-info h3 {
+  font-size: 15px;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.resource-info p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.resource-category {
+  justify-self: start;
+  font-size: 9px;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--bright-blue);
+  background: #eaf2f8;
+  padding: 5px 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.resource-link {
+  justify-self: end;
+  font-size: 10px;
+  color: var(--bright-blue);
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+.resource-link span {
+  display: inline-block;
+  transition: transform .2s;
+}
+
+.resource-row:hover .resource-link span {
+  transform: translateX(4px);
+}
+
+.empty-state {
+  display: none;
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+/* =========================================
+   INTERACTIVE TOOLS
+   ========================================= */
+
+.tools-section {
+  background: #fff;
+}
+
+.tools-section .resource-list {
+  border-top: 1px solid var(--line);
+}
+
+.tool-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0,1fr) 115px;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 12px;
+  border-bottom: 1px solid var(--line);
+  transition: background .2s, padding .2s;
+}
+
+.tool-row:hover {
+  background: var(--light);
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.tool-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--pale-blue);
+  color: var(--blue);
+  font-size: 19px;
+}
+
+.tool-info {
+  min-width: 0;
+}
+
+.tool-info h3 {
+  font-size: 15px;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.tool-info p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.tool-link {
+  justify-self: end;
+  font-size: 10px;
+  color: var(--bright-blue);
+  font-weight: 700;
+  letter-spacing: .3px;
+  white-space: nowrap;
+}
+
+.tool-row:hover .tool-link {
+  color: var(--orange);
+}
+
+/* =========================================
+   CANVAS CALLOUT
+   ========================================= */
+
+.callout {
+  background: var(--navy);
+  color: #fff;
+  padding: 45px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.callout h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.callout p {
+  font-size: 12px;
+  color: #c0d0de;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+.callout .primary-button {
+  background: #fff;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+  background: #10283d;
+  color: #fff;
+  padding: 38px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.footer p {
+  font-size: 10px;
+  color: #aabac8;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  font-size: 10px;
+  color: #d5e0e9;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media(max-width:850px) {
+  .navbar {
+    padding: 15px 5%;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 60px 8%;
+  }
+
+  .hero-visual {
+    min-height: 260px;
+  }
+
+  .section {
+    padding: 60px 7%;
+  }
+
+  .resource-row {
+    grid-template-columns: 38px minmax(0,1fr) 95px;
+    gap: 14px;
+  }
+
+  .resource-category {
+    display: none;
+  }
+
+  .tool-row {
+    grid-template-columns: 42px minmax(0,1fr) 95px;
+    gap: 14px;
+  }
+
+  .how-item {
+    gap: 18px;
+  }
+}
+
+@media(max-width:560px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .section-head,
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .search-wrap {
+    max-width: none;
+    width: 100%;
+  }
+
+  .resource-row {
+    grid-template-columns: 30px minmax(0,1fr);
+    gap: 12px;
+    padding: 18px 5px;
+  }
+
+  .resource-index {
+    font-size: 21px;
+  }
+
+  .resource-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -5px;
+  }
+
+  .resource-info h3,
+  .tool-info h3 {
+    font-size: 14px;
+  }
+
+  .tool-row {
+    grid-template-columns: 38px minmax(0,1fr);
+    gap: 12px;
+    padding: 18px 5px;
+  }
+
+  .tool-link {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: -5px;
+  }
+
+  .how-item {
+    padding: 20px 5px;
+    gap: 14px;
+  }
+
+  .how-heading h2 {
+    font-size: 30px;
+  }
+
+  .callout,
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+  }
+
+  .visual-label strong {
+    font-size: 29px;
+  }
+}
 </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
+
 <nav class="navbar">
   <a href="#" class="brand" aria-label="AA 5221 Learning Library home">
     <div class="brand-mark">AA</div>
-    <div><div class="brand-name">APPLIED ANALYTICS</div><div class="brand-sub">Saint Louis University</div></div>
+    <div>
+      <div class="brand-name">APPLIED ANALYTICS</div>
+      <div class="brand-sub">Saint Louis University</div>
+    </div>
   </a>
+
   <div class="nav-links">
     <a href="#about">ABOUT THIS SITE</a>
     <a href="#articles">ARTICLES</a>
@@ -142,172 +817,556 @@ button,input{font:inherit}
   </div>
 </nav>
 
+
+<!-- HERO -->
+
 <header class="hero">
   <div class="hero-content">
     <div class="eyebrow">AA 5221 · APPLIED ANALYTICS &amp; RESEARCH METHODS I</div>
+
     <h1>Your course <span>learning library.</span></h1>
-    <p class="hero-description">Find short articles that explain important course concepts and interactive tools that help you practice using them.</p>
+
+    <p class="hero-description">
+      Find short articles that explain important course concepts
+      and interactive tools that help you practice using them.
+    </p>
+
     <div class="hero-actions">
       <a href="#articles" class="primary-button">BROWSE ARTICLES →</a>
       <a href="#tools" class="secondary-button">EXPLORE INTERACTIVE TOOLS →</a>
     </div>
   </div>
+
   <div class="hero-visual">
-    <div class="visual-label"><strong>Understand the concepts.</strong><span>Read · Explore · Practice</span></div>
+    <div class="visual-label">
+      <strong>Understand the concepts.</strong>
+      <span>Read · Explore · Practice</span>
+    </div>
   </div>
 </header>
 
+
+<!-- ABOUT THIS SITE -->
+
 <section class="section how-section" id="about">
+
   <div class="how-heading">
     <div class="eyebrow">01 / START HERE</div>
     <h2>What will you find here?</h2>
-    <p class="how-intro">Use this site when you want another explanation, an example, or a chance to practice a concept from class.</p>
+    <p class="how-intro">
+      Use this site when you want another explanation, an example,
+      or a chance to practice a concept from class.
+    </p>
   </div>
-  <div class="how-grid">
+
+  <div class="how-list">
+
     <div class="how-item">
-      <span class="how-number">A</span>
-      <div>
+      <span class="how-number">01</span>
+
+      <div class="how-content">
         <h3>Use this website to learn and practice.</h3>
-        <p>Read the course articles and try the interactive tools to review research methods and statistical concepts.</p>
+        <p>
+          Read the course articles and try the interactive tools
+          to review research methods and statistical concepts.
+        </p>
         <a href="#articles">VIEW LEARNING RESOURCES →</a>
       </div>
     </div>
+
     <div class="how-item">
-      <span class="how-number">B</span>
-      <div>
+      <span class="how-number">02</span>
+
+      <div class="how-content">
         <h3>Use Canvas for your coursework.</h3>
-        <p>Find weekly instructions, assignments, due dates, announcements, grades, and submission links in SLU Canvas.</p>
+        <p>
+          Find weekly instructions, assignments, due dates,
+          announcements, grades, and submission links in SLU Canvas.
+        </p>
         <a href="https://slu.instructure.com/">GO TO CANVAS →</a>
       </div>
     </div>
+
   </div>
 </section>
 
+
+<!-- ARTICLES -->
+
 <section class="section library-section" id="articles">
+
   <div class="section-head">
-    <div><div class="eyebrow">02 / READ &amp; REVIEW</div><h2>Articles &amp; explanations.</h2></div>
-    <p>Explore core ideas in scientific research, descriptive and inferential statistics, and the methods used to examine relationships and differences.</p>
+    <div>
+      <div class="eyebrow">02 / READ &amp; REVIEW</div>
+      <h2>Articles &amp; explanations.</h2>
+    </div>
+
+    <p>
+      Explore core ideas in scientific research, descriptive and
+      inferential statistics, and the methods used to examine
+      relationships and differences.
+    </p>
   </div>
+
+  <!-- SEARCH AND FILTERS -->
+
   <div class="toolbar">
-    <div class="search-wrap"><span class="search-icon">⌕</span><input id="articleSearch" type="search" placeholder="Search articles..." aria-label="Search articles"></div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input
+        id="articleSearch"
+        type="search"
+        placeholder="Search articles..."
+        aria-label="Search articles">
+    </div>
+
     <div class="filters" aria-label="Filter articles">
       <button class="filter active" data-filter="all">ALL ARTICLES</button>
       <button class="filter" data-filter="foundations">FOUNDATIONS</button>
       <button class="filter" data-filter="statistics">STATISTICS</button>
       <button class="filter" data-filter="analysis">ANALYSIS</button>
     </div>
+
   </div>
-  <div class="cards" id="articleCards">
-    <a class="card article-card" data-category="foundations" href="article_defining_science.html">
-      <div class="card-top"><span class="card-index">01</span><span class="card-tag">FOUNDATIONS</span></div>
-      <h3>Scientific Research</h3><p>Research questions, scientific inquiry, variables, evidence, and the logic of research design.</p><span class="card-link">READ ARTICLE →</span>
+
+  <!-- ARTICLE LIST -->
+
+  <div class="resource-list" id="articleCards">
+
+    <a class="resource-row article-card"
+       data-category="foundations"
+       href="article_defining_science.html">
+
+      <span class="resource-index">01</span>
+
+      <div class="resource-info">
+        <h3>Scientific Research</h3>
+        <p>
+          Research questions, scientific inquiry, variables,
+          evidence, and the logic of research design.
+        </p>
+      </div>
+
+      <span class="resource-category">Foundations</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-     <a class="card article-card" data-category="foundations" href="article_research_designs.html">
-      <div class="card-top"><span class="card-index">02</span><span class="card-tag">FOUNDATIONS</span></div>
-      <h3>Research Designs</h3><p>Insert sentence here.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="foundations"
+       href="article_research_designs.html">
+
+      <span class="resource-index">02</span>
+
+      <div class="resource-info">
+        <h3>Research Designs</h3>
+        <p>Explore different approaches to designing research studies.</p>
+      </div>
+
+      <span class="resource-category">Foundations</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="foundations" href=" article_data_types.html">
-      <div class="card-top"><span class="card-index">03</span><span class="card-tag">FOUNDATIONS</span></div>
-      <h3>Data Types</h3><p>Insert sentence here.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="foundations"
+       href="article_data_types.html">
+
+      <span class="resource-index">03</span>
+
+      <div class="resource-info">
+        <h3>Data Types</h3>
+        <p>Learn about different types of data and how variables are measured.</p>
+      </div>
+
+      <span class="resource-category">Foundations</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="foundations" href="article_data_cleaning.html">
-      <div class="card-top"><span class="card-index">04</span><span class="card-tag">STATISTICS</span></div>
-      <h3>Data Cleaning</h3><p>Insert sentence here.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="statistics"
+       href="article_data_cleaning.html">
+
+      <span class="resource-index">04</span>
+
+      <div class="resource-info">
+        <h3>Data Cleaning</h3>
+        <p>Understand how to identify and address data quality issues before analysis.</p>
+      </div>
+
+      <span class="resource-category">Statistics</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="statistics" href="article_descriptive_statistics.html">
-      <div class="card-top"><span class="card-index">05</span><span class="card-tag">STATISTICS</span></div>
-      <h3>Descriptive Statistics</h3><p>Understand distributions, central tendency, variability, and how to summarize a dataset.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="statistics"
+       href="article_descriptive_statistics.html">
+
+      <span class="resource-index">05</span>
+
+      <div class="resource-info">
+        <h3>Descriptive Statistics</h3>
+        <p>
+          Understand distributions, central tendency, variability,
+          and how to summarize a dataset.
+        </p>
+      </div>
+
+      <span class="resource-category">Statistics</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="statistics" href="article_inferentials.html">
-      <div class="card-top"><span class="card-index">06</span><span class="card-tag">STATISTICS</span></div>
-      <h3>Inferential Statistics</h3><p>Learn how samples inform conclusions about populations, including hypothesis testing and confidence intervals.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="statistics"
+       href="article_inferentials.html">
+
+      <span class="resource-index">06</span>
+
+      <div class="resource-info">
+        <h3>Inferential Statistics</h3>
+        <p>
+          Learn how samples inform conclusions about populations,
+          including hypothesis testing and confidence intervals.
+        </p>
+      </div>
+
+      <span class="resource-category">Statistics</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="analysis" href="test_chi.html">
-      <div class="card-top"><span class="card-index">07</span><span class="card-tag">ANALYSIS</span></div>
-      <h3>Chi-Squared Tests</h3><p>Examine associations between categorical variables using observed and expected frequencies.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="analysis"
+       href="test_chi.html">
+
+      <span class="resource-index">07</span>
+
+      <div class="resource-info">
+        <h3>Chi-Squared Tests</h3>
+        <p>
+          Examine associations between categorical variables
+          using observed and expected frequencies.
+        </p>
+      </div>
+
+      <span class="resource-category">Analysis</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="analysis" href="articles/correlations.html">
-      <div class="card-top"><span class="card-index">08</span><span class="card-tag">ANALYSIS</span></div>
-      <h3>Correlations</h3><p>Explore the direction and strength of relationships between variables—and what correlation cannot tell us.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="analysis"
+       href="articles/correlations.html">
+
+      <span class="resource-index">08</span>
+
+      <div class="resource-info">
+        <h3>Correlations</h3>
+        <p>
+          Explore the direction and strength of relationships
+          between variables—and what correlation cannot tell us.
+        </p>
+      </div>
+
+      <span class="resource-category">Analysis</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-    <a class="card article-card" data-category="analysis" href="test_ttest.html">
-      <div class="card-top"><span class="card-index">09</span><span class="card-tag">ANALYSIS</span></div>
-      <h3>T-Tests</h3><p>Understand comparisons between means, independent and paired designs, assumptions, and effect sizes.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="analysis"
+       href="test_ttest.html">
+
+      <span class="resource-index">09</span>
+
+      <div class="resource-info">
+        <h3>T-Tests</h3>
+        <p>
+          Understand comparisons between means, independent
+          and paired designs, assumptions, and effect sizes.
+        </p>
+      </div>
+
+      <span class="resource-category">Analysis</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
-        <a class="card article-card" data-category="analysis" href="articles/correlations.html">
-      <div class="card-top"><span class="card-index">10</span><span class="card-tag">ANALYSIS</span></div>
-      <h3>Regression</h3><p>Insert sentence here.</p><span class="card-link">READ ARTICLE →</span>
+
+
+    <a class="resource-row article-card"
+       data-category="analysis"
+       href="articles/correlations.html">
+
+      <span class="resource-index">10</span>
+
+      <div class="resource-info">
+        <h3>Regression</h3>
+        <p>
+          Explore how regression examines relationships between
+          predictors and an outcome variable.
+        </p>
+      </div>
+
+      <span class="resource-category">Analysis</span>
+      <span class="resource-link">READ ARTICLE <span>→</span></span>
     </a>
+
   </div>
-  <div class="empty-state" id="emptyState">No articles match your search. Try another keyword or category.</div>
+
+  <div class="empty-state" id="emptyState">
+    No articles match your search. Try another keyword or category.
+  </div>
+
 </section>
+
+
+<!-- INTERACTIVE TOOLS -->
 
 <section class="section tools-section" id="tools">
+
   <div class="section-head">
-    <div><div class="eyebrow">03 / LEARN BY DOING</div><h2>Interactive tools.</h2></div>
-    <p>Use these guided resources to explore research decisions, understand statistical results, and practice interpreting evidence.</p>
+    <div>
+      <div class="eyebrow">03 / LEARN BY DOING</div>
+      <h2>Interactive tools.</h2>
+    </div>
+
+    <p>
+      Use these guided resources to explore research decisions,
+      understand statistical results, and practice interpreting evidence.
+    </p>
   </div>
-  <div class="tools-grid">
-    <article class="tool-card">
-      <div class="tool-icon">⌕</div><h3>Hypothesis Writer</h3><p>Work through the components of a focused, researchable question and identify the variables involved.</p><a href="tool_hypothesis_writer.html">OPEN TOOL →</a>
-    </article>
-        <article class="tool-card">
-      <div class="tool-icon">±</div><h3>Descriptive Statistics Visualizer</h3><p>Insert sentence here.</p><a href="tool_descriptives_visualizer.html">OPEN TOOL →</a>
-    </article>
-    <article class="tool-card">
-      <div class="tool-icon">▥</div><h3>Variables &amp; Measurement Guide</h3><p>Explore variable types, levels of measurement, and how these choices shape an analysis.</p><a href="tool_data_type_identifier.html">OPEN TOOL →</a>
-    </article>
-    <article class="tool-card">
-      <div class="tool-icon">⌘</div><h3>Statistical Test Selector</h3><p>Use the research question, variable types, and study design to identify a suitable statistical test.</p><a href="tool_stat_selector.html">OPEN TOOL →</a>
-    </article>
-    <article class="tool-card">
-      <div class="tool-icon">▤</div><h3>Research Design Selector</h3><p>Insert sentence here.</p><a href="tool_research_design_selector.html">OPEN TOOL →</a>
-    </article>
-    <article class="tool-card">
-      <div class="tool-icon">∿</div><h3>Correlation Explorer</h3><p>Visualize positive, negative, and near-zero relationships and practice interpreting correlation coefficients.</p><a href="tool_correlation.html">OPEN TOOL →</a>
-    </article>
-    <article class="tool-card">
-      <div class="tool-icon">±</div><h3>Statistical Results Interpreter</h3><p>Practice translating statistical output into clear, accurate language about findings and uncertainty.</p><a href="tool_pvalue_interpreter.html">OPEN TOOL →</a>
-    </article>
+
+
+  <div class="resource-list">
+
+    <a class="tool-row" href="tool_hypothesis_writer.html">
+
+      <span class="tool-icon">⌕</span>
+
+      <div class="tool-info">
+        <h3>Hypothesis Writer</h3>
+        <p>
+          Work through the components of a focused, researchable
+          question and identify the variables involved.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_descriptives_visualizer.html">
+
+      <span class="tool-icon">±</span>
+
+      <div class="tool-info">
+        <h3>Descriptive Statistics Visualizer</h3>
+        <p>
+          Explore how mean, median, mode, range, and standard
+          deviation describe different datasets.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_data_type_identifier.html">
+
+      <span class="tool-icon">▥</span>
+
+      <div class="tool-info">
+        <h3>Variables &amp; Measurement Guide</h3>
+        <p>
+          Explore variable types, levels of measurement,
+          and how these choices shape an analysis.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_stat_selector.html">
+
+      <span class="tool-icon">⌘</span>
+
+      <div class="tool-info">
+        <h3>Statistical Test Selector</h3>
+        <p>
+          Use the research question, variable types, and study
+          design to identify a suitable statistical test.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_research_design_selector.html">
+
+      <span class="tool-icon">▤</span>
+
+      <div class="tool-info">
+        <h3>Research Design Selector</h3>
+        <p>
+          Explore research design options and identify
+          an appropriate approach for a study.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_correlation.html">
+
+      <span class="tool-icon">∿</span>
+
+      <div class="tool-info">
+        <h3>Correlation Explorer</h3>
+        <p>
+          Visualize positive, negative, and near-zero relationships
+          and practice interpreting correlation coefficients.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
+
+    <a class="tool-row" href="tool_pvalue_interpreter.html">
+
+      <span class="tool-icon">±</span>
+
+      <div class="tool-info">
+        <h3>Statistical Results Interpreter</h3>
+        <p>
+          Practice translating statistical output into clear,
+          accurate language about findings and uncertainty.
+        </p>
+      </div>
+
+      <span class="tool-link">OPEN TOOL →</span>
+    </a>
+
   </div>
+
 </section>
+
+
+<!-- CANVAS CALLOUT -->
 
 <section class="callout">
-  <div><h2>Ready to work on your course?</h2><p>Weekly learning instructions, assignment details, due dates, grades, and submissions are located in SLU Canvas.</p></div>
-  <a class="primary-button" href="https://slu.instructure.com/">GO TO CANVAS ↗</a>
+
+  <div>
+    <h2>Ready to work on your course?</h2>
+
+    <p>
+      Weekly learning instructions, assignment details, due dates,
+      grades, and submissions are located in SLU Canvas.
+    </p>
+  </div>
+
+  <a class="primary-button" href="https://slu.instructure.com/">
+    GO TO CANVAS ↗
+  </a>
+
 </section>
 
+
+<!-- FOOTER -->
+
 <footer class="footer">
-  <div><h3>AA 5221 · Applied Analytics &amp; Research Methods I</h3><p>Saint Louis University · School for Professional Studies</p></div>
-  <div class="footer-links"><a href="#about">ABOUT</a><a href="#articles">ARTICLES</a><a href="#tools">TOOLS</a><a href="https://slu.instructure.com/">CANVAS ↗</a></div>
+
+  <div>
+    <h3>AA 5221 · Applied Analytics &amp; Research Methods I</h3>
+    <p>Saint Louis University · School for Professional Studies</p>
+  </div>
+
+  <div class="footer-links">
+    <a href="#about">ABOUT</a>
+    <a href="#articles">ARTICLES</a>
+    <a href="#tools">TOOLS</a>
+    <a href="https://slu.instructure.com/">CANVAS ↗</a>
+  </div>
+
 </footer>
 
+
+<!-- ARTICLE SEARCH AND FILTER FUNCTIONALITY -->
+
 <script>
+
 const searchInput = document.getElementById('articleSearch');
-const filters = [...document.querySelectorAll('.filter')];
-const articleCards = [...document.querySelectorAll('.article-card')];
+
+const filters = [
+  ...document.querySelectorAll('.filter')
+];
+
+const articleRows = [
+  ...document.querySelectorAll('.article-card')
+];
+
 const emptyState = document.getElementById('emptyState');
+
 let activeFilter = 'all';
 
+
 function updateArticles() {
+
   const term = searchInput.value.trim().toLowerCase();
+
   let visible = 0;
-  articleCards.forEach(card => {
-    const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
-    const textMatch = card.innerText.toLowerCase().includes(term);
+
+  articleRows.forEach(row => {
+
+    const categoryMatch =
+      activeFilter === 'all' ||
+      row.dataset.category === activeFilter;
+
+    const textMatch =
+      row.innerText.toLowerCase().includes(term);
+
     const show = categoryMatch && textMatch;
-    card.style.display = show ? 'flex' : 'none';
+
+    row.style.display = show ? 'grid' : 'none';
+
     if (show) visible++;
+
   });
-  emptyState.style.display = visible ? 'none' : 'block';
+
+  emptyState.style.display =
+    visible ? 'none' : 'block';
+
 }
-filters.forEach(button => button.addEventListener('click', () => {
-  filters.forEach(item => item.classList.remove('active'));
-  button.classList.add('active');
-  activeFilter = button.dataset.filter;
-  updateArticles();
-}));
+
+
+filters.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    filters.forEach(item =>
+      item.classList.remove('active')
+    );
+
+    button.classList.add('active');
+
+    activeFilter = button.dataset.filter;
+
+    updateArticles();
+
+  });
+
+});
+
+
 searchInput.addEventListener('input', updateArticles);
+
 </script>
+
 </body>
 </html>
