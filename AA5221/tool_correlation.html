@@ -1,0 +1,2170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Understanding Correlations</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   GENERAL
+========================================= */
+
+:root {
+    --blue: #174a73;
+    --bright-blue: #0e68b3;
+    --navy: #142b40;
+
+    --background: #f4f7fa;
+    --white: #ffffff;
+    --light-blue: #edf5fb;
+    --pale-blue: #f4f9fe;
+
+    --text: #344454;
+    --muted: #718096;
+    --line: #dce5ed;
+
+    --orange: #e67e22;
+    --green: #23845b;
+    --red: #b84a4a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.page-container {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--navy);
+    line-height: 1.3;
+}
+
+p {
+    margin-top: 8px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    padding: 48px 0 36px;
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--bright-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+header h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    font-weight: 800;
+    margin: 0 0 14px;
+    letter-spacing: -1.3px;
+}
+
+header p {
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.intro-section {
+    padding: 30px;
+    margin: 30px 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.intro-label {
+    color: var(--bright-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.intro-section h2 {
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.intro-section p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   SECTION STRUCTURE
+========================================= */
+
+.content-section {
+    margin: 44px 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.section-number {
+    min-width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light-blue);
+    color: var(--blue);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    border-radius: 9px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+    margin: 0 0 4px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* =========================================
+   CARDS AND WORKSPACES
+========================================= */
+
+.workspace {
+    background: var(--light-blue);
+    border: 1px solid #d7e6f1;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.card-label {
+    color: var(--bright-blue);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.card h3 {
+    font-size: 17px;
+    margin: 0 0 8px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.control-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd8e3;
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    cursor: pointer;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: var(--bright-blue);
+    cursor: pointer;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.range-current {
+    color: var(--bright-blue);
+    font-weight: 800;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.primary-button {
+    background: var(--blue);
+    color: white;
+}
+
+.primary-button:hover {
+    background: var(--bright-blue);
+}
+
+.secondary-button {
+    background: white;
+    color: var(--blue);
+    border: 1px solid #cbd8e3;
+}
+
+.secondary-button:hover {
+    background: #f1f6fa;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   SCATTERPLOT
+========================================= */
+
+.plot-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.plot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.plot-header h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.plot-subtitle {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+#scatterplot {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bright-blue);
+}
+
+.legend-line {
+    width: 19px;
+    height: 3px;
+    background: var(--orange);
+}
+
+
+/* =========================================
+   CORRELATION RESULT
+========================================= */
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.result-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.result-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 800;
+    color: var(--muted);
+}
+
+.result-value {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 6px 0;
+}
+
+.result-description {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.interpretation-panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--bright-blue);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.interpretation-panel h3 {
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.interpretation-panel p {
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* =========================================
+   REFERENCE GUIDE
+========================================= */
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.reference-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 18px;
+}
+
+.reference-card h3 {
+    font-size: 16px;
+    margin: 0 0 5px;
+}
+
+.reference-card .coefficient {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--blue);
+}
+
+.reference-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   PRACTICE SECTION
+========================================= */
+
+.practice-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 18px;
+}
+
+.practice-question {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.practice-question:last-of-type {
+    border-bottom: none;
+}
+
+.practice-question h3 {
+    font-size: 15px;
+    margin: 0 0 8px;
+}
+
+.practice-question p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 9px 0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.answer-option input {
+    margin-top: 4px;
+    accent-color: var(--bright-blue);
+}
+
+.feedback {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 8px;
+    display: none;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #edf7f1;
+    border: 1px solid #c7e5d3;
+}
+
+.feedback.incorrect-feedback {
+    display: block;
+    background: #fbf2ee;
+    border: 1px solid #ead3c9;
+}
+
+.feedback h3 {
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.feedback p {
+    font-size: 13px;
+    margin: 7px 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    border-top: 1px solid var(--line);
+    margin-top: 55px;
+    padding: 25px 0 35px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .page-container {
+        width: calc(100% - 28px);
+    }
+
+    header {
+        padding-top: 32px;
+    }
+
+    .intro-section {
+        padding: 21px;
+    }
+
+    .workspace {
+        padding: 16px;
+    }
+
+    .control-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reference-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .plot-card {
+        padding: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="page-container">
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+
+    <div class="eyebrow">
+        AA 5221 · Applied Analytics and Research Methods I
+    </div>
+
+    <h1>Understanding Correlations</h1>
+
+    <p>
+        Explore how two variables are related. Visualize positive,
+        negative, and near-zero relationships, examine correlation
+        coefficients, and practice interpreting what correlations
+        tell us about data.
+    </p>
+
+</header>
+
+
+<!-- =====================================
+     INTRODUCTION
+===================================== -->
+
+<section class="intro-section">
+
+    <div class="intro-label">Start with the big picture</div>
+
+    <h2>What is a correlation?</h2>
+
+    <p>
+        A correlation describes the direction and strength of the
+        relationship between two variables. A scatterplot allows
+        us to see how observations are distributed, while the
+        correlation coefficient summarizes the direction and
+        strength of their linear relationship.
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     SECTION 01: EXPLORE RELATIONSHIPS
+===================================== -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+
+        <div class="section-number">01</div>
+
+        <div>
+            <h2>Explore a Relationship</h2>
+            <p>
+                Change the relationship and strength to see how
+                the pattern of observations changes.
+            </p>
+        </div>
+
+    </div>
+
+
+    <div class="workspace">
+
+        <div class="control-grid">
+
+            <div class="control-group">
+
+                <label for="relationship">
+                    Select a relationship
+                </label>
+
+                <select id="relationship">
+
+                    <option value="positive">
+                        Positive Correlation
+                    </option>
+
+                    <option value="negative">
+                        Negative Correlation
+                    </option>
+
+                    <option value="zero">
+                        Near-Zero Correlation
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="control-group">
+
+                <label for="strength">
+                    Relationship strength:
+                    <span class="range-current" id="strengthValue">
+                        0.80
+                    </span>
+                </label>
+
+                <input
+                    type="range"
+                    id="strength"
+                    min="0.10"
+                    max="0.95"
+                    step="0.05"
+                    value="0.80"
+                >
+
+                <div class="range-labels">
+                    <span>Weaker</span>
+                    <span>Stronger</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="button-row">
+
+            <button
+                class="primary-button"
+                id="generateButton"
+                type="button">
+                Generate New Data
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SCATTERPLOT -->
+
+    <div class="plot-card" style="margin-top:18px;">
+
+        <div class="plot-header">
+
+            <h3>Scatterplot</h3>
+
+            <span class="plot-subtitle">
+                Each point represents one observation
+            </span>
+
+        </div>
+
+
+        <svg
+            id="scatterplot"
+            viewBox="0 0 600 410"
+            role="img"
+            aria-label="Scatterplot showing the relationship between Variable X and Variable Y">
+
+            <g id="grid"></g>
+            <g id="axes"></g>
+            <g id="trendline"></g>
+            <g id="points"></g>
+
+        </svg>
+
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <span class="legend-dot"></span>
+                Individual observations
+            </div>
+
+            <div class="legend-item">
+                <span class="legend-line"></span>
+                Line of best fit
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CORRELATION RESULTS -->
+
+    <div class="result-grid">
+
+        <div class="result-card">
+
+            <div class="result-label">
+                Pearson correlation
+            </div>
+
+            <div class="result-value" id="correlationValue">
+                0.80
+            </div>
+
+            <div class="result-description">
+                The correlation coefficient (r)
+            </div>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <div class="result-label">
+                Direction
+            </div>
+
+            <div class="result-value" id="directionResult">
+                Positive
+            </div>
+
+            <div class="result-description">
+                How the variables move together
+            </div>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <div class="result-label">
+                Strength
+            </div>
+
+            <div class="result-value" id="strengthResult">
+                Strong
+            </div>
+
+            <div class="result-description">
+                How closely the observations follow a linear pattern
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="interpretation-panel">
+
+        <h3>What does this relationship show?</h3>
+
+        <p id="relationshipDescription" aria-live="polite">
+            There is a strong positive relationship between the variables.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SECTION 02: INTERPRETATION GUIDE
+===================================== -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+
+        <div class="section-number">02</div>
+
+        <div>
+            <h2>Understand the Correlation Coefficient</h2>
+
+            <p>
+                The correlation coefficient, represented by r,
+                ranges from -1.00 to +1.00.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="workspace">
+
+        <div class="reference-grid">
+
+            <div class="reference-card">
+
+                <div class="card-label">Positive relationship</div>
+
+                <h3>Positive Correlation</h3>
+
+                <div class="coefficient">r = +1.00</div>
+
+                <p>
+                    As one variable increases, the other variable
+                    tends to increase.
+                </p>
+
+            </div>
+
+
+            <div class="reference-card">
+
+                <div class="card-label">Negative relationship</div>
+
+                <h3>Negative Correlation</h3>
+
+                <div class="coefficient">r = -1.00</div>
+
+                <p>
+                    As one variable increases, the other variable
+                    tends to decrease.
+                </p>
+
+            </div>
+
+
+            <div class="reference-card">
+
+                <div class="card-label">No linear relationship</div>
+
+                <h3>Near-Zero Correlation</h3>
+
+                <div class="coefficient">r = 0.00</div>
+
+                <p>
+                    There is little to no linear relationship
+                    between the two variables.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card" style="margin-top:18px;">
+
+        <div class="card-label">Interpreting strength</div>
+
+        <h3>How strong is the relationship?</h3>
+
+        <p>
+            The absolute value of the correlation coefficient
+            indicates the strength of the linear relationship.
+            The sign indicates its direction.
+        </p>
+
+        <table style="width:100%; border-collapse:collapse; margin-top:15px; font-size:13px;">
+
+            <thead>
+
+                <tr style="background:#edf5fb; text-align:left;">
+
+                    <th style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Absolute value of r
+                    </th>
+
+                    <th style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Strength
+                    </th>
+
+                    <th style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Interpretation
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        0.00–0.29
+                    </td>
+
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Weak
+                    </td>
+
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Little linear association
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        0.30–0.69
+                    </td>
+
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Moderate
+                    </td>
+
+                    <td style="padding:11px; border-bottom:1px solid #dce5ed;">
+                        Somewhat consistent linear pattern
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding:11px;">
+                        0.70–1.00
+                    </td>
+
+                    <td style="padding:11px;">
+                        Strong
+                    </td>
+
+                    <td style="padding:11px;">
+                        Observations follow a relatively consistent linear pattern
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <p style="font-size:12px; color:#718096; margin-top:12px;">
+            These categories are general instructional guidelines.
+            Strength interpretations can vary depending on the
+            research context and field of study.
+        </p>
+
+    </div>
+
+
+    <div class="interpretation-panel">
+
+        <h3>Important: Correlation does not mean causation.</h3>
+
+        <p>
+            A correlation indicates that two variables are related.
+            It does not establish that one variable causes changes
+            in the other. Other variables may explain the observed
+            relationship, or the relationship may be coincidental.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SECTION 03: PRACTICE
+===================================== -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+
+        <div class="section-number">03</div>
+
+        <div>
+            <h2>Practice Interpreting Correlations</h2>
+
+            <p>
+                Use the scatterplot and correlation coefficient
+                to evaluate the relationship between two variables.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="workspace">
+
+        <div class="plot-card">
+
+            <div class="plot-header">
+
+                <h3>Practice Scatterplot</h3>
+
+                <span class="plot-subtitle">
+                    Examine the relationship before answering
+                </span>
+
+            </div>
+
+
+            <svg
+                id="practicePlot"
+                viewBox="0 0 600 410"
+                role="img"
+                aria-label="Practice scatterplot">
+
+                <g id="practiceGrid"></g>
+                <g id="practiceAxes"></g>
+                <g id="practiceTrendline"></g>
+                <g id="practicePoints"></g>
+
+            </svg>
+
+
+            <div class="result-grid" style="margin-top:10px;">
+
+                <div class="result-card">
+
+                    <div class="result-label">
+                        Correlation coefficient
+                    </div>
+
+                    <div class="result-value" id="practiceR">
+                        0.82
+                    </div>
+
+                </div>
+
+                <div class="result-card">
+
+                    <div class="result-label">
+                        Observations
+                    </div>
+
+                    <div class="result-value">
+                        40
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="button-row" style="margin-top:18px;">
+
+            <button
+                class="primary-button"
+                id="newQuestionButton"
+                type="button">
+                Generate New Question
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUESTIONS -->
+
+    <div class="practice-card">
+
+        <div class="card-label">Your turn</div>
+
+        <h3>Question 1: Direction</h3>
+
+        <p>
+            What is the direction of the relationship?
+        </p>
+
+        <label class="answer-option">
+            <input type="radio" name="directionAnswer" value="positive">
+            Positive
+        </label>
+
+        <label class="answer-option">
+            <input type="radio" name="directionAnswer" value="negative">
+            Negative
+        </label>
+
+        <label class="answer-option">
+            <input type="radio" name="directionAnswer" value="near-zero">
+            Near-zero
+        </label>
+
+
+        <div class="practice-question">
+
+            <h3>Question 2: Strength</h3>
+
+            <p>
+                How would you describe the strength of the relationship?
+            </p>
+
+            <label class="answer-option">
+                <input type="radio" name="strengthAnswer" value="weak">
+                Weak
+            </label>
+
+            <label class="answer-option">
+                <input type="radio" name="strengthAnswer" value="moderate">
+                Moderate
+            </label>
+
+            <label class="answer-option">
+                <input type="radio" name="strengthAnswer" value="strong">
+                Strong
+            </label>
+
+        </div>
+
+
+        <div class="practice-question">
+
+            <h3>Question 3: Interpretation</h3>
+
+            <p>
+                Which statement best describes this relationship?
+            </p>
+
+            <label class="answer-option">
+                <input type="radio" name="interpretationAnswer" value="a">
+                As Variable X increases, Variable Y tends to increase.
+            </label>
+
+            <label class="answer-option">
+                <input type="radio" name="interpretationAnswer" value="b">
+                As Variable X increases, Variable Y tends to decrease.
+            </label>
+
+            <label class="answer-option">
+                <input type="radio" name="interpretationAnswer" value="c">
+                There is little to no linear relationship between the variables.
+            </label>
+
+            <label class="answer-option">
+                <input type="radio" name="interpretationAnswer" value="d">
+                Variable X causes changes in Variable Y.
+            </label>
+
+        </div>
+
+
+        <div class="button-row" style="margin-top:20px;">
+
+            <button
+                class="primary-button"
+                id="checkAnswersButton"
+                type="button">
+                Check Answers
+            </button>
+
+            <button
+                class="secondary-button"
+                id="resetAnswersButton"
+                type="button">
+                Reset Answers
+            </button>
+
+        </div>
+
+
+        <div
+            id="feedback"
+            class="feedback"
+            aria-live="polite">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     SECTION 04: KEY TAKEAWAYS
+===================================== -->
+
+<section class="content-section">
+
+    <div class="section-heading">
+
+        <div class="section-number">04</div>
+
+        <div>
+            <h2>Key Takeaways</h2>
+
+            <p>
+                Keep these principles in mind when interpreting
+                correlations.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="workspace">
+
+        <div class="card" style="margin-bottom:12px;">
+
+            <div class="card-label">01 · Direction</div>
+
+            <h3>The sign tells you the direction.</h3>
+
+            <p>
+                A positive coefficient indicates that the variables
+                tend to increase together. A negative coefficient
+                indicates that one tends to decrease as the other increases.
+            </p>
+
+        </div>
+
+
+        <div class="card" style="margin-bottom:12px;">
+
+            <div class="card-label">02 · Strength</div>
+
+            <h3>The absolute value tells you the strength.</h3>
+
+            <p>
+                Values closer to -1 or +1 indicate stronger linear
+                relationships. Values closer to zero indicate weaker
+                linear relationships.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-label">03 · Interpretation</div>
+
+            <h3>Correlation does not establish causation.</h3>
+
+            <p>
+                Even when two variables are strongly correlated,
+                we cannot conclude that one causes the other based
+                on correlation alone.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    AA 5221 · Applied Analytics and Research Methods I
+</footer>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+// =====================================
+// GENERAL VARIABLES
+// =====================================
+
+const relationshipSelect =
+    document.getElementById("relationship");
+
+const strengthSlider =
+    document.getElementById("strength");
+
+const strengthValue =
+    document.getElementById("strengthValue");
+
+let currentData = [];
+let currentR = 0;
+
+let practiceData = [];
+let practiceR = 0;
+let practiceDirection = "";
+let practiceStrength = "";
+
+
+// =====================================
+// SVG HELPERS
+// =====================================
+
+function createSVGElement(tag, attributes) {
+
+    const element = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        tag
+    );
+
+    for (const key in attributes) {
+        element.setAttribute(key, attributes[key]);
+    }
+
+    return element;
+
+}
+
+
+// =====================================
+// DRAW GRID AND AXES
+// =====================================
+
+function drawAxes(gridId, axesId) {
+
+    const grid = document.getElementById(gridId);
+    const axes = document.getElementById(axesId);
+
+    grid.innerHTML = "";
+    axes.innerHTML = "";
+
+    const left = 65;
+    const right = 565;
+    const top = 35;
+    const bottom = 340;
+
+    // Horizontal grid lines
+
+    for (let i = 0; i <= 5; i++) {
+
+        const y = top + i * (bottom - top) / 5;
+
+        grid.appendChild(
+            createSVGElement("line", {
+                x1: left,
+                y1: y,
+                x2: right,
+                y2: y,
+                stroke: "#e2eaf0",
+                "stroke-width": 1
+            })
+        );
+
+        const label = createSVGElement("text", {
+            x: 48,
+            y: y + 4,
+            "text-anchor": "end",
+            "font-size": 11,
+            fill: "#718096"
+        });
+
+        label.textContent = i * 20;
+
+        axes.appendChild(label);
+
+    }
+
+
+    // Vertical grid lines
+
+    for (let i = 0; i <= 5; i++) {
+
+        const x = left + i * (right - left) / 5;
+
+        grid.appendChild(
+            createSVGElement("line", {
+                x1: x,
+                y1: top,
+                x2: x,
+                y2: bottom,
+                stroke: "#e2eaf0",
+                "stroke-width": 1
+            })
+        );
+
+        const label = createSVGElement("text", {
+            x: x,
+            y: 360,
+            "text-anchor": "middle",
+            "font-size": 11,
+            fill: "#718096"
+        });
+
+        label.textContent = i * 20;
+
+        axes.appendChild(label);
+
+    }
+
+
+    // X axis
+
+    axes.appendChild(
+        createSVGElement("line", {
+            x1: left,
+            y1: bottom,
+            x2: right,
+            y2: bottom,
+            stroke: "#174a73",
+            "stroke-width": 1.5
+        })
+    );
+
+
+    // Y axis
+
+    axes.appendChild(
+        createSVGElement("line", {
+            x1: left,
+            y1: top,
+            x2: left,
+            y2: bottom,
+            stroke: "#174a73",
+            "stroke-width": 1.5
+        })
+    );
+
+
+    // X axis title
+
+    const xTitle = createSVGElement("text", {
+        x: 315,
+        y: 400,
+        "text-anchor": "middle",
+        "font-size": 13,
+        "font-weight": 700,
+        fill: "#344454"
+    });
+
+    xTitle.textContent = "Variable X";
+
+    axes.appendChild(xTitle);
+
+
+    // Y axis title
+
+    const yTitle = createSVGElement("text", {
+        x: 17,
+        y: 190,
+        transform: "rotate(-90 17 190)",
+        "text-anchor": "middle",
+        "font-size": 13,
+        "font-weight": 700,
+        fill: "#344454"
+    });
+
+    yTitle.textContent = "Variable Y";
+
+    axes.appendChild(yTitle);
+
+}
+
+
+// =====================================
+// GENERATE DATA
+// =====================================
+
+function generateData(targetR) {
+
+    const n = 40;
+
+    let x = [];
+
+    for (let i = 0; i < n; i++) {
+        x.push(i + 1);
+    }
+
+    // Center X values
+
+    const meanX = x.reduce(
+        (a, b) => a + b, 0
+    ) / n;
+
+    x = x.map(v => v - meanX);
+
+
+    // Standardize X
+
+    const normX = Math.sqrt(
+        x.reduce((sum, v) => sum + v * v, 0)
+    );
+
+    x = x.map(v => v / normX);
+
+
+    // Generate random noise
+
+    let z = [];
+
+    for (let i = 0; i < n; i++) {
+        z.push(Math.random() - 0.5);
+    }
+
+
+    // Center noise
+
+    const meanZ = z.reduce(
+        (a, b) => a + b, 0
+    ) / n;
+
+    z = z.map(v => v - meanZ);
+
+
+    // Remove the component of noise associated with X
+
+    const projection = z.reduce(
+        (sum, v, i) => sum + v * x[i], 0
+    );
+
+    z = z.map((v, i) =>
+        v - projection * x[i]
+    );
+
+
+    // Standardize noise
+
+    const normZ = Math.sqrt(
+        z.reduce((sum, v) => sum + v * v, 0)
+    );
+
+    z = z.map(v => v / normZ);
+
+
+    // Create Y with the requested correlation
+
+    const y = x.map((v, i) =>
+
+        targetR * v +
+        Math.sqrt(1 - targetR * targetR) * z[i]
+
+    );
+
+
+    // Rescale both variables to 0–100
+
+    function rescale(values) {
+
+        const min = Math.min(...values);
+        const max = Math.max(...values);
+
+        return values.map(v =>
+            10 + ((v - min) / (max - min)) * 80
+        );
+
+    }
+
+    const scaledX = rescale(x);
+    const scaledY = rescale(y);
+
+    return scaledX.map((value, i) => ({
+        x: value,
+        y: scaledY[i]
+    }));
+
+}
+
+
+// =====================================
+// CALCULATE PEARSON CORRELATION
+// =====================================
+
+function calculateCorrelation(data) {
+
+    const n = data.length;
+
+    const meanX = data.reduce(
+        (sum, p) => sum + p.x, 0
+    ) / n;
+
+    const meanY = data.reduce(
+        (sum, p) => sum + p.y, 0
+    ) / n;
+
+    let numerator = 0;
+    let denominatorX = 0;
+    let denominatorY = 0;
+
+    data.forEach(p => {
+
+        const dx = p.x - meanX;
+        const dy = p.y - meanY;
+
+        numerator += dx * dy;
+        denominatorX += dx * dx;
+        denominatorY += dy * dy;
+
+    });
+
+    return numerator /
+        Math.sqrt(denominatorX * denominatorY);
+
+}
+
+
+// =====================================
+// DETERMINE STRENGTH
+// =====================================
+
+function getStrength(r) {
+
+    const absoluteR = Math.abs(r);
+
+    if (absoluteR < 0.30) {
+        return "weak";
+    }
+
+    if (absoluteR < 0.70) {
+        return "moderate";
+    }
+
+    return "strong";
+
+}
+
+
+// =====================================
+// DETERMINE DIRECTION
+// =====================================
+
+function getDirection(r) {
+
+    if (Math.abs(r) < 0.10) {
+        return "near-zero";
+    }
+
+    return r > 0 ? "positive" : "negative";
+
+}
+
+
+// =====================================
+// DRAW SCATTERPLOT
+// =====================================
+
+function drawScatterplot(
+    data,
+    pointsId,
+    trendlineId
+) {
+
+    const pointsGroup = document.getElementById(pointsId);
+
+    const trendlineGroup =
+        document.getElementById(trendlineId);
+
+    pointsGroup.innerHTML = "";
+    trendlineGroup.innerHTML = "";
+
+    const left = 65;
+    const right = 565;
+    const top = 35;
+    const bottom = 340;
+
+
+    function scaleX(value) {
+        return left + (value / 100) * (right - left);
+    }
+
+    function scaleY(value) {
+        return bottom - (value / 100) * (bottom - top);
+    }
+
+
+    // Draw observations
+
+    data.forEach(p => {
+
+        const circle = createSVGElement("circle", {
+            cx: scaleX(p.x),
+            cy: scaleY(p.y),
+            r: 5,
+            fill: "#0e68b3",
+            opacity: 0.78
+        });
+
+        pointsGroup.appendChild(circle);
+
+    });
+
+
+    // Calculate regression line
+
+    const meanX = data.reduce(
+        (sum, p) => sum + p.x, 0
+    ) / data.length;
+
+    const meanY = data.reduce(
+        (sum, p) => sum + p.y, 0
+    ) / data.length;
+
+    let numerator = 0;
+    let denominator = 0;
+
+    data.forEach(p => {
+
+        numerator +=
+            (p.x - meanX) * (p.y - meanY);
+
+        denominator +=
+            (p.x - meanX) ** 2;
+
+    });
+
+    const slope = numerator / denominator;
+
+    const intercept = meanY - slope * meanX;
+
+    const y1 = intercept;
+    const y2 = intercept + slope * 100;
+
+    const line = createSVGElement("line", {
+        x1: scaleX(0),
+        y1: scaleY(y1),
+        x2: scaleX(100),
+        y2: scaleY(y2),
+        stroke: "#e67e22",
+        "stroke-width": 2.5,
+        "stroke-linecap": "round"
+    });
+
+    trendlineGroup.appendChild(line);
+
+}
+
+
+// =====================================
+// UPDATE MAIN VISUALIZER
+// =====================================
+
+function updateVisualizer() {
+
+    const relationship = relationshipSelect.value;
+
+    const strength = parseFloat(strengthSlider.value);
+
+    strengthValue.textContent = strength.toFixed(2);
+
+    let targetR;
+
+    if (relationship === "positive") {
+        targetR = strength;
+    }
+
+    else if (relationship === "negative") {
+        targetR = -strength;
+    }
+
+    else {
+        targetR = 0.03;
+    }
+
+    strengthSlider.disabled = relationship === "zero";
+
+    currentData = generateData(targetR);
+
+    currentR = calculateCorrelation(currentData);
+
+    drawScatterplot(
+        currentData,
+        "points",
+        "trendline"
+    );
+
+    updateInterpretation();
+
+}
+
+
+// =====================================
+// UPDATE INTERPRETATION
+// =====================================
+
+function updateInterpretation() {
+
+    const direction = getDirection(currentR);
+
+    const strength = getStrength(currentR);
+
+    document.getElementById("correlationValue")
+        .textContent = currentR.toFixed(2);
+
+    document.getElementById("directionResult")
+        .textContent =
+            direction === "near-zero"
+                ? "Near-Zero"
+                : direction.charAt(0).toUpperCase() + direction.slice(1);
+
+    document.getElementById("strengthResult")
+        .textContent =
+            direction === "near-zero"
+                ? "Weak"
+                : strength.charAt(0).toUpperCase() + strength.slice(1);
+
+
+    let description = "";
+
+    if (direction === "positive") {
+
+        description =
+            "There is a " + strength +
+            " positive linear relationship between the variables. " +
+            "As Variable X increases, Variable Y tends to increase.";
+
+    }
+
+    else if (direction === "negative") {
+
+        description =
+            "There is a " + strength +
+            " negative linear relationship between the variables. " +
+            "As Variable X increases, Variable Y tends to decrease.";
+
+    }
+
+    else {
+
+        description =
+            "There is little to no linear relationship between the variables. " +
+            "Changes in Variable X do not consistently correspond to changes in Variable Y.";
+
+    }
+
+    document.getElementById("relationshipDescription")
+        .textContent = description;
+
+}
+
+
+// =====================================
+// MAIN VISUALIZER EVENTS
+// =====================================
+
+relationshipSelect.addEventListener(
+    "change",
+    updateVisualizer
+);
+
+strengthSlider.addEventListener(
+    "input",
+    updateVisualizer
+);
+
+document.getElementById("generateButton")
+    .addEventListener("click", updateVisualizer);
+
+
+// =====================================
+// GENERATE PRACTICE QUESTION
+// =====================================
+
+function generatePracticeQuestion() {
+
+    const options = [
+
+        { r: 0.82 },
+        { r: 0.48 },
+        { r: 0.18 },
+        { r: -0.91 },
+        { r: -0.55 },
+        { r: -0.15 },
+        { r: 0.03 }
+
+    ];
+
+    const selected = options[
+        Math.floor(Math.random() * options.length)
+    ];
+
+    practiceData = generateData(selected.r);
+
+    practiceR = calculateCorrelation(practiceData);
+
+    practiceDirection = getDirection(practiceR);
+
+    practiceStrength = getStrength(practiceR);
+
+
+    drawScatterplot(
+        practiceData,
+        "practicePoints",
+        "practiceTrendline"
+    );
+
+    document.getElementById("practiceR")
+        .textContent = practiceR.toFixed(2);
+
+    resetAnswers();
+
+}
+
+
+// =====================================
+// CHECK ANSWERS
+// =====================================
+
+function checkAnswers() {
+
+    const directionAnswer = document.querySelector(
+        'input[name="directionAnswer"]:checked'
+    );
+
+    const strengthAnswer = document.querySelector(
+        'input[name="strengthAnswer"]:checked'
+    );
+
+    const interpretationAnswer = document.querySelector(
+        'input[name="interpretationAnswer"]:checked'
+    );
+
+    const feedback = document.getElementById("feedback");
+
+
+    if (
+        !directionAnswer ||
+        !strengthAnswer ||
+        !interpretationAnswer
+    ) {
+
+        feedback.className = "feedback incorrect-feedback";
+
+        feedback.innerHTML =
+            "<h3>Complete all three questions.</h3>" +
+            "<p>Select an answer for each question before checking your work.</p>";
+
+        return;
+
+    }
+
+
+    let score = 0;
+
+    let results = "";
+
+
+    // Direction
+
+    if (directionAnswer.value === practiceDirection) {
+
+        score++;
+
+        results +=
+            "<p><strong>Direction: Correct.</strong> " +
+            "The coefficient indicates a " +
+            practiceDirection + " relationship.</p>";
+
+    }
+
+    else {
+
+        results +=
+            "<p><strong>Direction: Incorrect.</strong> " +
+            "The correct answer is " +
+            practiceDirection + ".</p>";
+
+    }
+
+
+    // Strength
+
+    if (strengthAnswer.value === practiceStrength) {
+
+        score++;
+
+        results +=
+            "<p><strong>Strength: Correct.</strong> " +
+            "The absolute value of r indicates a " +
+            practiceStrength + " relationship.</p>";
+
+    }
+
+    else {
+
+        results +=
+            "<p><strong>Strength: Incorrect.</strong> " +
+            "The correct answer is " +
+            practiceStrength + ".</p>";
+
+    }
+
+
+    // Interpretation
+
+    let correctInterpretation;
+
+    if (practiceDirection === "positive") {
+        correctInterpretation = "a";
+    }
+
+    else if (practiceDirection === "negative") {
+        correctInterpretation = "b";
+    }
+
+    else {
+        correctInterpretation = "c";
+    }
+
+
+    if (interpretationAnswer.value === correctInterpretation) {
+
+        score++;
+
+        results +=
+            "<p><strong>Interpretation: Correct.</strong> " +
+            "You correctly described the relationship.</p>";
+
+    }
+
+    else {
+
+        results +=
+            "<p><strong>Interpretation: Incorrect.</strong> " +
+            "The correct answer is option " +
+            correctInterpretation.toUpperCase() + ".</p>";
+
+    }
+
+
+    // Display results
+
+    feedback.className = "feedback " +
+        (score === 3
+            ? "correct-feedback"
+            : "incorrect-feedback");
+
+    feedback.innerHTML =
+
+        "<h3>Your Score: " + score + " / 3</h3>" +
+
+        results +
+
+        "<p><strong>Actual correlation coefficient:</strong> r = " +
+        practiceR.toFixed(2) + "</p>" +
+
+        "<p>Remember: The sign of r indicates direction, while its " +
+        "absolute value indicates strength. Correlation does not " +
+        "establish causation.</p>";
+
+}
+
+
+// =====================================
+// RESET ANSWERS
+// =====================================
+
+function resetAnswers() {
+
+    document.querySelectorAll(
+        'input[name="directionAnswer"], ' +
+        'input[name="strengthAnswer"], ' +
+        'input[name="interpretationAnswer"]'
+    ).forEach(input => {
+
+        input.checked = false;
+
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.className = "feedback";
+    feedback.innerHTML = "";
+
+}
+
+
+// =====================================
+// PRACTICE EVENTS
+// =====================================
+
+document.getElementById("newQuestionButton")
+    .addEventListener("click", generatePracticeQuestion);
+
+document.getElementById("checkAnswersButton")
+    .addEventListener("click", checkAnswers);
+
+document.getElementById("resetAnswersButton")
+    .addEventListener("click", resetAnswers);
+
+
+// =====================================
+// INITIALIZE
+// =====================================
+
+drawAxes("grid", "axes");
+
+drawAxes("practiceGrid", "practiceAxes");
+
+updateVisualizer();
+
+generatePracticeQuestion();
+
+</script>
+
+</body>
+</html>
