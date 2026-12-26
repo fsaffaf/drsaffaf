@@ -3,583 +3,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Level of Measurement Converter</title>
-
+<meta name="description" content="An interactive guide to nominal, ordinal, interval, and ratio levels of measurement.">
+<title>Level of Measurement | AA 5221</title>
 <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  min-height: 100%;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-  background: #f4f6f9;
-  color: #222222;
+:root {
+  --blue:#0e68b3; --blue-dark:#174a73; --blue-pale:#f0f7fc;
+  --ink:#263442; --muted:#5d6b78; --line:#d9e2ec; --surface:#fff;
+  --page:#f4f8fb; --accent:#e67e22; --success:#287a54;
 }
-
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
 body {
-  min-height: 100vh;
-  overflow-x: hidden;
+  margin:0; background:var(--page); color:var(--ink);
+  font-family:"DM Sans",Arial,Helvetica,sans-serif; line-height:1.6;
 }
-
-.measurement-wrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  box-sizing: border-box;
+button,input,select { font:inherit; }
+.wrapper { width:min(1080px,calc(100% - 36px)); margin:0 auto; padding:38px 0 56px; }
+.hero { margin-bottom:25px; }
+.eyebrow { color:var(--blue); font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; margin:0 0 8px; }
+h1 { color:var(--blue-dark); font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; letter-spacing:-.04em; margin:0 0 12px; font-weight:750; }
+.intro { color:var(--muted); max-width:790px; margin:0; font-size:1rem; }
+.notice { margin-top:17px; padding:13px 16px; border-left:4px solid var(--accent); background:#fff8f1; border-radius:7px; color:#59432e; font-size:.92rem; }
+.section { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:25px; margin-top:20px; box-shadow:0 3px 12px rgba(25,55,80,.035); }
+.section-heading { display:flex; align-items:flex-start; gap:13px; margin-bottom:18px; }
+.section-number { flex:0 0 34px; height:34px; display:grid; place-items:center; border-radius:9px; color:var(--blue); background:var(--blue-pale); font-weight:800; }
+h2 { color:var(--blue-dark); font-size:1.28rem; line-height:1.3; margin:2px 0 4px; }
+.section-subtitle { color:var(--muted); margin:0; font-size:.91rem; }
+.lookup-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.panel { min-width:0; padding:19px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+.panel.output { background:var(--blue-pale); border-color:#b9d8ef; }
+label { display:block; font-size:.88rem; font-weight:700; margin-bottom:7px; color:var(--blue-dark); }
+input[type="search"], input[type="text"], select {
+  display:block; width:100%; min-width:0; padding:11px 12px; border:1px solid #cbd7e2;
+  border-radius:8px; background:#fff; color:var(--ink); outline:none;
 }
-
-.glass {
-  width: 100%;
-  max-width: 900px;
-  padding: 2.5rem;
-  box-sizing: border-box;
-  background: #ffffff;
-  border: 1px solid #d9e2ec;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+input:focus,select:focus,button:focus-visible { border-color:var(--blue); box-shadow:0 0 0 3px rgba(14,104,179,.14); outline:none; }
+.field-note { color:var(--muted); font-size:.81rem; margin:7px 0 13px; }
+.result-label { color:var(--muted); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+.result-level { color:var(--blue); font-size:clamp(2rem,5vw,2.7rem); font-weight:800; line-height:1.2; margin:7px 0 10px; }
+.result-description { margin:0; font-size:.92rem; }
+.example-tag { display:inline-block; margin-top:12px; padding:4px 9px; border-radius:999px; background:#fff; border:1px solid #c8deee; color:var(--blue-dark); font-size:.78rem; }
+.placeholder { color:#7a8794; font-size:1rem; font-weight:500; }
+.button-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:15px; }
+button { border:1px solid var(--blue); border-radius:999px; padding:9px 16px; cursor:pointer; font-weight:700; font-size:.88rem; }
+.primary { background:var(--blue); color:#fff; }
+.primary:hover { background:var(--blue-dark); }
+.secondary { background:#fff; color:var(--blue); }
+.secondary:hover { background:var(--blue-pale); }
+.custom-box { margin-top:17px; padding-top:17px; border-top:1px solid var(--line); }
+.custom-box h3 { color:var(--blue-dark); font-size:1rem; margin:0 0 5px; }
+.custom-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+.guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.guide-step { padding:16px; border:1px solid var(--line); border-radius:10px; background:#fff; }
+.step-title { color:var(--blue-dark); font-weight:750; margin:0 0 9px; }
+.option-list { display:grid; gap:8px; }
+.option { display:flex; gap:9px; align-items:flex-start; font-size:.9rem; font-weight:500; color:var(--ink); margin:0; cursor:pointer; }
+.option input { margin-top:5px; accent-color:var(--blue); }
+.guide-result { margin-top:15px; padding:17px; border-radius:10px; background:var(--blue-pale); border:1px solid #b9d8ef; }
+.guide-result strong { color:var(--blue); }
+.guide-result p { margin:5px 0 0; font-size:.91rem; }
+.reference-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:620px; font-size:.88rem; }
+th,td { padding:11px 12px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--blue-dark); background:#f5f9fc; font-weight:800; }
+td:first-child { color:var(--blue); font-weight:800; white-space:nowrap; }
+.examples { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
+.example-card { border:1px solid var(--line); border-radius:10px; padding:14px; }
+.example-card h3 { margin:0 0 7px; font-size:.95rem; color:var(--blue-dark); }
+.example-card p { margin:4px 0; font-size:.87rem; }
+.pill { display:inline-block; border-radius:999px; padding:3px 8px; background:var(--blue-pale); color:var(--blue); font-size:.76rem; font-weight:800; }
+.footer-note { color:var(--muted); font-size:.84rem; margin:15px 0 0; }
+@media(max-width:700px) {
+ .wrapper { width:min(100% - 24px,1080px); padding-top:25px; }
+ .section { padding:18px; }
+ .lookup-grid,.guide-grid,.custom-grid,.examples { grid-template-columns:1fr; }
 }
-
-.glass h2 {
-  margin: 0 0 1.5rem;
-  text-align: center;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  color: #0e68b3;
-}
-
-.measurement-note {
-  max-width: 700px;
-  margin: -0.5rem auto 1.5rem;
-  color: #555555;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  text-align: center;
-}
-
-.converter-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: stretch;
-}
-
-.converter-panel {
-  min-width: 0;
-  padding: 1.5rem;
-  box-sizing: border-box;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  background: #ffffff;
-}
-
-.converter-panel.output-panel {
-  background: #f0f7fc;
-  border-color: #b9d8ef;
-}
-
-.panel-title {
-  margin: 0 0 1rem;
-  color: #0e68b3;
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.5;
-}
-
-.input-group select {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  padding: 0.9rem;
-  border: 1px solid #d9e2ec;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #222222;
-  font-family: inherit;
-  font-size: 1rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color 0.2s ease,
-              box-shadow 0.2s ease;
-}
-
-.input-group select:focus {
-  border-color: #0e68b3;
-  box-shadow: 0 0 0 3px rgba(14, 104, 179, 0.12);
-}
-
-.answer-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 150px;
-  text-align: center;
-}
-
-.answer-label {
-  margin-bottom: 0.5rem;
-  color: #444444;
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.answer-number {
-  color: #0e68b3;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 650;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
-.definition-box {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 1.25rem;
-  padding: 1rem;
-  border: 1px solid #b9d8ef;
-  border-radius: 10px;
-  background: #ffffff;
-  text-align: left;
-}
-
-.definition-heading {
-  margin: 0 0 0.4rem;
-  color: #0e68b3;
-  font-size: 0.95rem;
-  font-weight: 700;
-}
-
-.answer-description {
-  margin: 0;
-  color: #444444;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.answer-placeholder {
-  color: #7a8794;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.6;
-}
-
-.reset-btn {
-  display: block;
-  width: 100%;
-  margin-top: 1.5rem;
-  padding: 0.9rem 1rem;
-  box-sizing: border-box;
-  border: 1px solid #0e68b3;
-  border-radius: 999px;
-  background: #0e68b3;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 650;
-  cursor: pointer;
-  transition: background 0.2s ease,
-              border-color 0.2s ease,
-              transform 0.2s ease;
-}
-
-.reset-btn:hover {
-  background: #2b6cb0;
-  border-color: #2b6cb0;
-  transform: translateY(-1px);
-}
-
-.reset-btn:focus-visible {
-  outline: 3px solid rgba(14, 104, 179, 0.3);
-  outline-offset: 3px;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.answer-area.updated {
-  animation: fadeIn 0.25s ease;
-}
-
-@media (max-width: 600px) {
-  .measurement-wrapper {
-    padding: 1rem;
-    align-items: flex-start;
-  }
-
-  .glass {
-    padding: 1.25rem;
-  }
-
-  .converter-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .converter-panel {
-    padding: 1.25rem;
-  }
-
-  .answer-area {
-    min-height: 120px;
-  }
-}
+@media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
 </style>
 </head>
-
 <body>
+<main class="wrapper">
+  <header class="hero">
+    <p class="eyebrow">AA 5221 · Interactive Learning Tool</p>
+    <h1>Level of Measurement</h1>
+    <p class="intro">Use this tool to identify whether a variable is nominal, ordinal, interval, or ratio. Explore common examples, practice the decision process, and review how measurement levels differ.</p>
+    <div class="notice"><strong>Important:</strong> A variable's name or numeric coding does not determine its measurement level. The level depends on what the variable represents and how it is defined and recorded.</div>
+  </header>
 
-<div class="measurement-wrapper">
-  <main class="glass">
-
-    <h2>Level of Measurement Converter</h2>
-
-    <p class="measurement-note">
-      These classifications are common examples. The correct level of measurement
-      depends on how a variable is defined and recorded in your study.
-    </p>
-
-    <div class="converter-grid">
-
-      <!-- LEFT: VARIABLE DROPDOWN -->
-
-      <section class="converter-panel">
-
-        <h3 class="panel-title">Select a Variable</h3>
-
-        <div class="input-group">
-          <select
-            id="variableSelect"
-            onchange="updateAnswer()"
-            aria-label="Select a variable">
-
-            <option value="">Select a variable...</option>
-
-            <option value="ACT_Score">ACT Score</option>
-            <option value="Blood_Type">Blood Type</option>
-            <option value="Calendar_Year">Calendar Year</option>
-            <option value="Centimeters">Centimeters</option>
-            <option value="City">City</option>
-            <option value="Class_Rank">Class Rank</option>
-            <option value="Country">Country</option>
-            <option value="Days">Days</option>
-            <option value="Department">Department</option>
-            <option value="Education_Level">Education Level</option>
-            <option value="Employee_ID">Employee ID</option>
-            <option value="Employment_Status">Employment Status</option>
-            <option value="Ethnicity">Ethnicity</option>
-            <option value="Eye_Color">Eye Color</option>
-            <option value="Frequency_Category">Frequency Category</option>
-            <option value="Gallons">Gallons</option>
-            <option value="Gender">Gender</option>
-            <option value="Grams">Grams</option>
-            <option value="Hair_Color">Hair Color</option>
-            <option value="Hours">Hours</option>
-            <option value="Income_Bracket">Income Bracket</option>
-            <option value="IQ_Score">IQ Score</option>
-            <option value="Inches">Inches</option>
-            <option value="Job_Title">Job Title</option>
-            <option value="Kilograms">Kilograms</option>
-            <option value="Kilometers">Kilometers</option>
-            <option value="Letter_Grade">Letter Grade</option>
-            <option value="Major">Major</option>
-            <option value="Marital_Status">Marital Status</option>
-            <option value="Miles">Miles</option>
-            <option value="Millimeters">Millimeters</option>
-            <option value="Minutes">Minutes</option>
-            <option value="Months">Months</option>
-            <option value="Multiple_Item_Scale_on_Agreement">Multiple-Item Scale on Agreement</option>
-            <option value="Multiple_Item_Scale_on_Satisfaction">Multiple-Item Scale on Satisfaction</option>
-            <option value="Multiple_Item_Scale_on_Stress">Multiple-Item Scale on Stress</option>
-            <option value="Nationality">Nationality</option>
-            <option value="Number_of_">Number of ...</option>
-            <option value="Ounces">Ounces</option>
-            <option value="Pain_Level">Pain Level</option>
-            <option value="Performance_Rating">Performance Rating</option>
-            <option value="Pounds">Pounds</option>
-            <option value="Political_Party">Political Party</option>
-            <option value="Priority_Level">Priority Level</option>
-            <option value="Product_Category">Product Category</option>
-            <option value="Race">Race</option>
-            <option value="Religion">Religion</option>
-            <option value="Research_Group">Research Group</option>
-            <option value="Risk_Level">Risk Level</option>
-            <option value="SAT_Score">SAT Score</option>
-            <option value="School">School</option>
-            <option value="Seconds">Seconds</option>
-            <option value="Single_Question_on_Agreement">Single Question on Agreement</option>
-            <option value="Single_Question_on_Satisfaction">Single Question on Satisfaction</option>
-            <option value="Single_Question_on_Stress">Single Question on Stress</option>
-            <option value="Socioeconomic_Status">Socioeconomic Status</option>
-            <option value="Standardized_Test_Score">Standardized Test Score</option>
-            <option value="State">State</option>
-            <option value="Stress_Level">Stress Level</option>
-            <option value="Student_ID">Student ID</option>
-            <option value="Temperature_Celsius">Temperature (Celsius)</option>
-            <option value="Temperature_Fahrenheit">Temperature (Fahrenheit)</option>
-            <option value="TShirt_Size">T-shirt Size</option>
-            <option value="University">University</option>
-            <option value="USD">USD</option>
-            <option value="Weeks">Weeks</option>
-            <option value="Yards">Yards</option>
-            <option value="Years">Years</option>
-            <option value="Yes_or_No">Yes or No</option>
-
-          </select>
-        </div>
-
-        <button
-          type="button"
-          class="reset-btn"
-          onclick="resetConverter()">
-          Reset
-        </button>
-
-      </section>
-
-      <!-- RIGHT: ANSWER -->
-
-      <section
-        class="converter-panel output-panel"
-        aria-live="polite"
-        aria-atomic="true">
-
-        <h3 class="panel-title">Level of Measurement</h3>
-
-        <div class="answer-area" id="answerArea">
-
-          <div
-            class="answer-number answer-placeholder"
-            id="answerNumber">
-            —
-          </div>
-
-          <div class="definition-box" id="definitionBox">
-            <div class="definition-heading">Definition</div>
-            <p class="answer-description" id="answerDescription">
-              Select a variable to see why it belongs to its level of measurement.
-            </p>
-          </div>
-
-        </div>
-
-      </section>
-
+  <section class="section" aria-labelledby="lookup-title">
+    <div class="section-heading">
+      <div class="section-number">01</div>
+      <div><h2 id="lookup-title">Variable Lookup Tool</h2><p class="section-subtitle">Search for a common variable or select one from the list to see its typical measurement level and explanation.</p></div>
     </div>
-  </main>
-</div>
+    <div class="lookup-grid">
+      <div class="panel">
+        <label for="variableSearch">Search variables</label>
+        <input id="variableSearch" type="search" placeholder="Start typing, e.g., income or hours..." autocomplete="off">
+        <p class="field-note">Search filters the variable list below.</p>
+        <label for="variableSelect">Select a variable</label>
+        <select id="variableSelect">
+          <option value="">Select a variable...</option>
+        </select>
+        <div class="button-row"><button type="button" class="secondary" id="resetLookup">Reset selection</button></div>
+        <div class="custom-box">
+          <h3>Have a different variable?</h3>
+          <p class="field-note">Enter its name, then use the decision guide below to classify how it is recorded. The tool will not guess a measurement level from the name alone.</p>
+          <label for="customVariable">Your variable</label>
+          <input type="text" id="customVariable" placeholder="e.g., Number of security incidents">
+          <button type="button" class="primary" id="useCustom" style="margin-top:10px">Use in decision guide</button>
+        </div>
+      </div>
+      <div class="panel output" aria-live="polite" aria-atomic="true">
+        <div class="result-label">Level of measurement</div>
+        <div class="result-level placeholder" id="resultLevel">—</div>
+        <p class="result-description" id="resultDescription">Select a variable to see its typical classification and why it belongs to that level.</p>
+        <span class="example-tag" id="resultCaveat" hidden></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="guide-title">
+    <div class="section-heading">
+      <div class="section-number">02</div>
+      <div><h2 id="guide-title">Measurement Level Self-Assessment Tool</h2><p class="section-subtitle">A tool to practice independently identifying a variable's level of measurement. To use this tool, work through the questions in order.</p></div>
+    </div>
+    <p id="guideVariableLabel" class="field-note" aria-live="polite">Classify a variable using the questions below. If you entered a custom variable above, its name will appear here.</p>
+    <div class="guide-grid">
+      <div class="guide-step">
+        <p class="step-title">1. What do the values represent?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="kind" value="categorical"> Categories or group labels</label>
+          <label class="option"><input type="radio" name="kind" value="numeric"> A numerical quantity or measurement</label>
+        </div>
+      </div>
+      <div class="guide-step" id="categoryStep">
+        <p class="step-title">2A. If categories, is there a meaningful order?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="order" value="no"> No; categories are labels only</label>
+          <label class="option"><input type="radio" name="order" value="yes"> Yes; categories can be ranked</label>
+        </div>
+      </div>
+      <div class="guide-step" id="numericStep">
+        <p class="step-title">2B. If numerical, do equal differences represent equal amounts?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="equal" value="yes"> Yes</label>
+          <label class="option"><input type="radio" name="equal" value="no"> No / not established</label>
+        </div>
+      </div>
+      <div class="guide-step" id="zeroStep">
+        <p class="step-title">3. If equal intervals, does zero mean none of the quantity?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="zero" value="yes"> Yes; zero represents an absence</label>
+          <label class="option"><input type="radio" name="zero" value="no"> No; zero is an arbitrary or relative point</label>
+        </div>
+      </div>
+    </div>
+    <div class="guide-result" id="guideResult" aria-live="polite">
+      <strong>Your result will appear here.</strong>
+      <p>Answer the applicable questions to identify the measurement level.</p>
+    </div>
+    <div class="button-row"><button type="button" class="secondary" id="resetGuide">Reset decision guide</button></div>
+  </section>
+
+  <section class="section" aria-labelledby="reference-title">
+    <div class="section-heading">
+      <div class="section-number">03</div>
+      <div><h2 id="reference-title">Reference Guide 1</h2><p class="section-subtitle">Compare the defining properties of the four levels.</p></div>
+    </div>
+    <div class="reference-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Categories</th><th>Meaningful order</th><th>Equal intervals</th><th>True zero</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Nominal</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>Department, blood type</td></tr>
+          <tr><td>Ordinal</td><td>Yes</td><td>Yes</td><td>Not established</td><td>No</td><td>Income bracket, single Likert item</td></tr>
+          <tr><td>Interval</td><td>No</td><td>Yes</td><td>Yes</td><td>No</td><td>Temperature in Celsius, calendar year</td></tr>
+          <tr><td>Ratio</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Hours worked, number of incidents</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="examples">
+      <div class="example-card"><h3>Nominal vs. numeric codes</h3><p>Department recorded as IT, HR, and Finance is nominal. Coding those departments as 1, 2, and 3 does not change the level: the numbers are labels, not quantities.</p></div>
+      <div class="example-card"><h3>Ordinal vs. interval-like scores</h3><p>A single 1–5 agreement question is ordinal. A coherent multi-item composite is often treated as approximately interval, depending on its construction and evidence.</p></div>
+      <div class="example-card"><h3>Exact amount vs. bracket</h3><p>Annual income recorded in exact dollars is ratio. Income grouped into ordered brackets is ordinal.</p></div>
+      <div class="example-card"><h3>Elapsed time vs. clock/calendar labels</h3><p>Elapsed hours are ratio. Calendar years are interval. Named months and days of the week are nominal categories.</p></div>
+    </div>
+    <p class="footer-note"><strong>Remember:</strong> Discrete and continuous describe the possible values of numerical variables; they are not additional levels of measurement. A count is usually discrete and ratio. A measured duration can be continuous and ratio.</p>
+  </section>
+
+  <section class="section" aria-labelledby="analysis-title">
+    <div class="section-heading">
+      <div class="section-number">04</div>
+      <div><h2 id="analysis-title">Reference Guide 2</h2><p class="section-subtitle">Measurement level helps guide analysis, but it does not select a statistical test by itself.</p></div>
+    </div>
+    <div class="reference-wrap">
+      <table>
+        <thead><tr><th>Level</th><th>Common summaries</th><th>Possible analyses</th></tr></thead>
+        <tbody>
+          <tr><td>Nominal</td><td>Counts, proportions, percentages, mode</td><td>Chi-square tests; other categorical-data methods</td></tr>
+          <tr><td>Ordinal</td><td>Counts, percentages, median, mode</td><td>Rank-based methods; ordinal models; sometimes other methods depending on design</td></tr>
+          <tr><td>Interval</td><td>Mean, median, standard deviation, range</td><td>Correlation, t-tests, regression, and other methods when assumptions and design support them</td></tr>
+          <tr><td>Ratio</td><td>Mean, median, standard deviation, range</td><td>Correlation, t-tests, regression, count models, and other methods when assumptions and design support them</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footer-note">The appropriate analysis also depends on the research question, whether variables are predictors or outcomes, the study design, sample size, distribution, and statistical assumptions. Do not choose a test based on measurement level alone.</p>
+  </section>
+</main>
 
 <script>
-const answerKey = {
-  // Ratio
-  Seconds: "Ratio",
-  Minutes: "Ratio",
-  Hours: "Ratio",
-  Days: "Ratio",
-  Weeks: "Ratio",
-  Months: "Ratio",
-  Years: "Ratio",
-  Inches: "Ratio",
-  Yards: "Ratio",
-  Miles: "Ratio",
-  Ounces: "Ratio",
-  Gallons: "Ratio",
-  Pounds: "Ratio",
-  Millimeters: "Ratio",
-  Centimeters: "Ratio",
-  Kilograms: "Ratio",
-  Kilometers: "Ratio",
-  Grams: "Ratio",
-  Number_of_: "Ratio",
-  USD: "Ratio",
+"use strict";
 
-  // Nominal
-  Gender: "Nominal",
-  Race: "Nominal",
-  Ethnicity: "Nominal",
-  Nationality: "Nominal",
-  Religion: "Nominal",
-  Political_Party: "Nominal",
-  Marital_Status: "Nominal",
-  Employment_Status: "Nominal",
-  Department: "Nominal",
-  Major: "Nominal",
-  Job_Title: "Nominal",
-  School: "Nominal",
-  University: "Nominal",
-  Country: "Nominal",
-  State: "Nominal",
-  City: "Nominal",
-  Eye_Color: "Nominal",
-  Hair_Color: "Nominal",
-  Blood_Type: "Nominal",
-  Yes_or_No: "Nominal",
-  Student_ID: "Nominal",
-  Employee_ID: "Nominal",
-  Product_Category: "Nominal",
-  Research_Group: "Nominal",
+const variables = [
+  ["ACT Score","Interval","ACT scores are commonly treated as approximately interval because score differences are designed to be interpretable. A score twice as large does not mean twice the ability.","Commonly treated as approximately interval."],
+  ["Annual Income (exact amount)","Ratio","An exact dollar amount is ratio: $0 means no income during the defined period, and differences and ratios of amounts are meaningful.","Income brackets, in contrast, are ordinal."],
+  ["Blood Type","Nominal","Blood types such as A, B, AB, and O are categories without a meaningful ranking."],
+  ["Calendar Year","Interval","Differences between calendar years are meaningful and equally spaced, but year zero does not represent an absence of time.","Elapsed years are ratio."],
+  ["Centimeters","Ratio","Length in centimeters is ratio because zero means no length and equal differences represent equal amounts."],
+  ["City","Nominal","City names identify categories and do not have an inherent order."],
+  ["Class Rank","Ordinal","Class rank indicates order, but the differences between ranks do not represent equal amounts of performance."],
+  ["Country","Nominal","Country names identify categories without a natural ranking."],
+  ["Days (elapsed)","Ratio","A count or duration of elapsed days is ratio because zero means no elapsed days and equal differences represent equal durations.","Days of the week are nominal."],
+  ["Department","Nominal","Department names identify groups. Assigning numeric codes to departments does not make the variable quantitative."],
+  ["Education Level","Ordinal","Education categories such as high school, bachelor's, master's, and doctorate have a meaningful order, but the gaps are not equal units."],
+  ["Employee ID","Nominal","An employee ID identifies a person. Differences between ID numbers are not meaningful measurements."],
+  ["Employment Status","Nominal","Categories such as employed, unemployed, and retired are labels rather than ranked levels."],
+  ["Ethnicity","Nominal","Ethnicity is nominal when recorded as categories; the categories are not ranked measurement values."],
+  ["Eye Color","Nominal","Eye-color categories identify types and do not have a natural ranking."],
+  ["Frequency Category","Ordinal","Categories such as never, rarely, sometimes, often, and always are ordered, but the gaps are not necessarily equal.","A numerical event count is ratio."],
+  ["Gallons","Ratio","Volume in gallons is ratio because zero means no volume and equal differences represent equal amounts."],
+  ["Gender","Nominal","Gender responses recorded as categories are nominal; category labels do not have a required numerical order."],
+  ["Grams","Ratio","Mass in grams is ratio because zero means no mass and equal differences represent equal amounts."],
+  ["Hair Color","Nominal","Hair-color categories identify types without an inherent ranking."],
+  ["Hours (elapsed)","Ratio","Elapsed hours are ratio because zero means no elapsed time and equal differences represent equal durations.","Clock time, such as 2:00 p.m., is not elapsed hours."],
+  ["Income Bracket","Ordinal","Income brackets are ordered from lower to higher income, but each bracket represents a range rather than an exact amount."],
+  ["IQ Score","Interval","IQ scores are generally treated as interval because score differences are interpreted as comparable. A score twice as large does not mean twice the intelligence."],
+  ["Inches","Ratio","Length in inches is ratio because zero means no length and equal differences represent equal amounts."],
+  ["Job Title","Nominal","Job titles are category labels. If the variable is explicitly recorded as ordered job grades, its measurement level may differ."],
+  ["Kilograms","Ratio","Mass in kilograms is ratio because zero means no mass and equal differences represent equal amounts."],
+  ["Kilometers","Ratio","Distance in kilometers is ratio because zero means no distance and equal differences represent equal amounts."],
+  ["Letter Grade","Ordinal","Letter grades have a general order, but the differences between adjacent grades are not necessarily equal."],
+  ["Major","Nominal","Academic majors are categories without a natural ranking."],
+  ["Marital Status","Nominal","Categories such as single, married, and divorced do not form a single meaningful ranking."],
+  ["Miles","Ratio","Distance in miles is ratio because zero means no distance and equal differences represent equal amounts."],
+  ["Millimeters","Ratio","Length in millimeters is ratio because zero means no length and equal differences represent equal amounts."],
+  ["Minutes (elapsed)","Ratio","Elapsed minutes are ratio because zero means no elapsed time and equal differences represent equal durations."],
+  ["Months (elapsed)","Ratio","A duration measured in elapsed months is ratio because zero means no elapsed time.","Named calendar months such as January and February are nominal."],
+  ["Multiple-Item Agreement Scale","Approximately interval","A summed or averaged score across several coherent agreement items is often treated as approximately interval. This is an analytical convention, not a guarantee of perfectly equal intervals.","Requires a coherent scale and appropriate evidence."],
+  ["Multiple-Item Satisfaction Scale","Approximately interval","A summed or averaged score across several coherent satisfaction items is often treated as approximately interval. Classification depends on how the scale is constructed and evaluated.","Requires a coherent scale and appropriate evidence."],
+  ["Multiple-Item Stress Scale","Approximately interval","A summed or averaged score across several coherent stress items is often treated as approximately interval. Classification depends on how the scale is constructed and evaluated.","Requires a coherent scale and appropriate evidence."],
+  ["Nationality","Nominal","Nationality categories are labels without an inherent order."],
+  ["Number of Events / People / Items","Ratio","A count is ratio because zero means none and equal increments represent one additional event, person, or item.","Replace this example with the specific thing being counted."],
+  ["Ounces","Ratio","Ounces measuring mass or volume are ratio because zero means none of the measured quantity and equal differences represent equal amounts."],
+  ["Pain Level (categories)","Ordinal","Ordered categories such as no pain, mild, moderate, and severe have a meaningful order, but the gaps are not necessarily equal.","A 0–10 numeric pain rating needs careful interpretation; numeric coding alone does not establish interval measurement."],
+  ["Performance Rating","Ordinal","Ordered categories such as needs improvement, meets expectations, and exceeds expectations are ordinal."],
+  ["Pounds","Ratio","Mass or weight in pounds is ratio because zero means none of the measured quantity and equal differences represent equal amounts."],
+  ["Political Party","Nominal","Political-party labels are categories, not ranked measurement values."],
+  ["Priority Level","Ordinal","Categories such as low, medium, and high have a meaningful order, but the gaps are not necessarily equal."],
+  ["Product Category","Nominal","Product categories identify types of products without ranking them."],
+  ["Race","Nominal","Race recorded as categories is nominal; the categories are labels, not ranked levels."],
+  ["Religion","Nominal","Religious affiliations recorded as categories are nominal and do not have a natural ranking."],
+  ["Research Group","Nominal","Group labels such as control, treatment, and comparison identify membership; they are not ranked."],
+  ["Risk Level","Ordinal","Categories such as low, moderate, and high have a meaningful order, but the gaps are not necessarily equal."],
+  ["SAT Score","Approximately interval","SAT scores are commonly treated as approximately interval for many analyses because score differences are designed to be interpretable.","A score twice as large does not mean twice the ability."],
+  ["School / University","Nominal","Institution names identify categories. A separately defined institutional ranking would be ordinal."],
+  ["Seconds (elapsed)","Ratio","Elapsed seconds are ratio because zero means no elapsed time and equal differences represent equal durations."],
+  ["Single-Question Agreement","Ordinal","A single agreement item (for example, strongly disagree to strongly agree) is ordinal: responses are ordered, but equal spacing cannot be assumed."],
+  ["Single-Question Satisfaction","Ordinal","A single satisfaction item with ordered response choices is ordinal because the responses have a meaningful order, but gaps are not guaranteed equal."],
+  ["Single-Question Stress","Ordinal","A single stress-rating item with ordered response choices is ordinal because responses can be ranked, but gaps are not known to be equal."],
+  ["Socioeconomic Status (categories)","Ordinal","Categories such as low, middle, and high are ordered, but the distances between them are not equal units."],
+  ["Standardized Test Score","Approximately interval","A standardized score is often treated as approximately interval when score differences are designed to be comparable across the scale.","Check the score's measurement design and interpretation."],
+  ["State","Nominal","State names identify categories without an inherent order."],
+  ["Stress Level (categories)","Ordinal","Categories such as low, moderate, and high are ordered but do not represent equal numerical intervals."],
+  ["Student ID","Nominal","A student ID identifies a student. Differences between ID numbers are not meaningful measurements."],
+  ["Temperature (Celsius)","Interval","Equal differences represent equal temperature changes, but 0°C does not mean an absence of temperature. Ratios are not meaningful."],
+  ["Temperature (Fahrenheit)","Interval","Equal differences represent equal temperature changes, but 0°F does not mean an absence of temperature. Ratios are not meaningful."],
+  ["T-Shirt Size","Ordinal","Sizes such as XS, S, M, L, and XL have a natural order, but the differences are not equal numerical units."],
+  ["USD (amount of money)","Ratio","An amount of money in U.S. dollars is ratio because $0 means no money and differences and ratios of amounts are meaningful."],
+  ["Weeks (elapsed)","Ratio","Elapsed weeks are ratio because zero means no elapsed time and equal differences represent equal durations."],
+  ["Yards","Ratio","Length in yards is ratio because zero means no length and equal differences represent equal amounts."],
+  ["Years (elapsed)","Ratio","Elapsed years are ratio because zero means no elapsed time and equal differences represent equal durations.","Calendar years, such as 2024 and 2025, are interval."],
+  ["Yes or No","Nominal","A yes/no response is nominal when it represents two categories. Coding Yes as 1 and No as 0 does not make it a ratio variable."]
+];
 
-  // Ordinal
-  Single_Question_on_Agreement: "Ordinal",
-  Single_Question_on_Stress: "Ordinal",
-  Single_Question_on_Satisfaction: "Ordinal",
-  Education_Level: "Ordinal",
-  Class_Rank: "Ordinal",
-  Letter_Grade: "Ordinal",
-  Performance_Rating: "Ordinal",
-  Pain_Level: "Ordinal",
-  Stress_Level: "Ordinal",
-  Income_Bracket: "Ordinal",
-  Socioeconomic_Status: "Ordinal",
-  Frequency_Category: "Ordinal",
-  Risk_Level: "Ordinal",
-  Priority_Level: "Ordinal",
-  TShirt_Size: "Ordinal",
+const searchInput = document.getElementById("variableSearch");
+const variableSelect = document.getElementById("variableSelect");
+const resultLevel = document.getElementById("resultLevel");
+const resultDescription = document.getElementById("resultDescription");
+const resultCaveat = document.getElementById("resultCaveat");
+let customName = "";
 
-  // Interval
-  Multiple_Item_Scale_on_Agreement: "Interval",
-  Multiple_Item_Scale_on_Stress: "Interval",
-  Multiple_Item_Scale_on_Satisfaction: "Interval",
-  Temperature_Celsius: "Interval",
-  Temperature_Fahrenheit: "Interval",
-  Calendar_Year: "Interval",
-  IQ_Score: "Interval",
-  Standardized_Test_Score: "Interval",
-  SAT_Score: "Interval",
-  ACT_Score: "Interval"
-};
-
-const definitionKey = {
-  Seconds: "Zero means no elapsed time. The difference between each unit is equal.",
-  Minutes: "Zero means no elapsed time. The difference between each unit is equal.",
-  Hours: "Zero means no elapsed time. The difference between each unit is equal.",
-  Days: "Elapsed time measured in days is ratio because zero means no elapsed time and equal differences represent equal durations. Named days of the week are nominal.",
-  Weeks: "Zero means no elapsed time. The difference between each unit is equal.",
-  Years: "Elapsed time measured in years is ratio because zero means no elapsed time and equal differences represent equal durations. Calendar years, such as 2024 and 2025, are interval.",
-  Months: "Elapsed time measured in months is ratio when zero means no elapsed time and equal differences represent equal durations. Named calendar months (January, February, etc.) are nominal.",
-  
-  Millimeters: "Zero means no length. The difference between each unit is equal.",
-  Grams: "Mass in grams is ratio because zero means no mass and equal differences represent equal amounts of mass.",
-  Centimeters: "Zero means no length. The difference between each unit is equal.",
-  Inches: "Zero means no length. The difference between each unit is equal.",
-  Kilometers: "Zero means no distance. The difference between each unit is equal.",
-  Yards: "Zero means no distance. The difference between each unit is equal.",
-  Miles: "Zero means no distance. The difference between each unit is equal.",
-  
-  Pounds:  "Zero means no mass. The difference between each unit is equal.",
-  Ounces: "Ounces are ratio when they measure weight or mass because zero means none and equal differences represent equal amounts. Fluid ounces measure volume and are also ratio.",
-  Kilograms: "Zero means no mass. The difference between each unit is equal.",
-
-  Number_of_: "A count (for example, number of courses or number of employees) is ratio because zero means none and counts can be compared with meaningful ratios. Replace the example with the specific thing being counted.",
-  
-  USD: "An amount of money in U.S. dollars is ratio because $0 means no money and differences and ratios of amounts are meaningful.",
-  Gallons: "Volume in gallons is ratio because zero means no volume and equal differences represent equal amounts of volume.",
-  
-  Gender: "Gender (e.g., woman, man, nonbinary) is nominal when responses are recorded as categories. The categories identify groups but do not have a required numerical order.",
-  Race: "Race (e.g., Black, White, Asian) is nominal when recorded as categories because the categories are labels, not ranked levels.",
-  Ethnicity: "Ethnicity is nominal when recorded as categories because the categories identify groups rather than ranked levels.",
-  Country: "Country (e.g., United States, India, Zimbabwe) is nominal because country names are categories without an inherent order.",
-  Religion: "Religion (e.g., Christianity, Islam, Hinduism) is nominal when recorded as categories because the responses do not have a natural ranking.",
-  Political_Party: "Political party (e.g., Democrat, Republican, Independent) is nominal because party names are categories, not ordered levels.",
-  Marital_Status: "Marital status (e.g., single, married, divorced) is nominal when categories such as single, married, or divorced are used; these categories do not form a single meaningful ranking.",
-  Nationality: "Nationality (e.g., American, Indian, Zimbabwean) is nominal because nationality categories are labels without an inherent order.",
-  Employment_Status: "Employment status (e.g., employed, unemployed, retired) is nominal when categories such as employed, unemployed, or retired are used. The categories are labels rather than ranked levels.",
-  Department: "Department (e.g., Human Resources, Finance, Marketing) is nominal because department names identify groups and have no inherent order.",
-  Major: "Academic major (e.g., Psychology, Computer Science, Biology) is nominal because major names are categories without a natural ranking.",
-  Job_Title: "Job title (e.g., analyst, manager, director) is nominal when titles are treated as category labels. If the variable is explicitly coded as ordered job grades or ranks, its measurement level may differ.",
-  School: "School (e.g., School of Business, School of Education, School of Public Health) is nominal when it identifies a school by name or category; the names do not have a natural order.",
-  State: "State (e.g., Missouri, Illinois, California) is nominal when recorded as a state name because the names are categories without an inherent order.",
-  University: "University (e.g., Saint Louis University, University of Missouri, Washington University in St. Louis) is nominal when it identifies an institution by name or category, rather than measuring an ordered ranking.",
-  City: "City (e.g., St. Louis, Chicago, New York City) is nominal because city names are categories, not ordered values.",
-  Eye_Color: "Eye color (e.g., brown, blue, green) is nominal because the categories identify colors without a natural ranking.",
-  Hair_Color: "Hair color (e.g., brown, black, blonde, red) is nominal because the categories identify colors without a required numerical order.",
-  Blood_Type: "Blood type (e.g., A, B, AB, O) is nominal because categories such as A, B, AB, and O identify types but are not ranked.",
-  Yes_or_No: "A yes/no response is nominal when it represents two categories. Coding Yes as 1 and No as 0 does not by itself make it a ratio variable.",
-  Employee_ID: "Employee ID (e.g., E104, E105, E106) is nominal because it identifies a person. Differences between ID numbers are not meaningful measurements.",
-  Student_ID: "Student ID is nominal because it identifies a student. Differences between ID numbers are not meaningful measurements.",
-  Product_Category: "Product category (e.g., electronics, clothing, furniture) is nominal because category labels identify types of products without ranking them.",
-  Research_Group: "Research group (e.g., control group, treatment group, comparison group) is nominal when it labels the group a participant belongs to. The group labels themselves are not ranked.",
-  Single_Question_on_Agreement: "A single agreement item (for example, strongly disagree to strongly agree) is ordinal because responses have an order, but the distance between adjacent response options cannot be assumed equal.",
-  Single_Question_on_Stress: " A single stress-rating item (for example, very high stress to very low stress) with ordered response choices is ordinal because responses can be ranked from lower to higher stress, but the gaps between choices are not known to be equal.",
-  Single_Question_on_Satisfaction: "Examples: very dissatisfied, neutral, very satisfied. A single satisfaction item with ordered response choices is ordinal because responses have a meaningful order, but the spacing between response options is not guaranteed to be equal.",
-  Education_Level: "Examples: high school, bachelor's degree, master's degree, doctorate. Education level is ordinal when categories progress from lower to higher attainment (for example, high school, bachelor's, master's, doctorate). The gaps between categories are not equal units.",
-  Class_Rank: "Examples: first, second, third. Class rank is ordinal because it indicates order (first, second, third, and so on). The ranking does not tell you that the differences in performance between ranks are equal.",
-  Letter_Grade: "Examples: A, B, C, D, F. Letter grades are ordinal because A is generally higher than B, and B higher than C, but the difference between adjacent grades is not necessarily equal.",
-  Performance_Rating: "Examples: needs improvement, meets expectations, exceeds expectations. A performance rating is ordinal when categories such as needs improvement, meets expectations, and exceeds expectations are ordered but the gaps between them are not known to be equal.",
-  Pain_Level: "Examples: no pain, mild pain, moderate pain, severe pain. A pain rating using ordered categories is ordinal because one response indicates more pain than another, but the difference between levels is not necessarily equal.",
-  Stress_Level: "Examples: low, moderate, high. Stress level is ordinal when recorded as ordered categories (for example, low, moderate, high) because the categories have an order but not equal, measured intervals.",
-  Income_Bracket: "Examples: under $25,000, $25,000–$49,999, $50,000 or more. Income brackets are ordinal because the categories are ordered from lower to higher income, but each category represents a range rather than an exact income amount.",
-  Socioeconomic_Status: "Examples: low, middle, high. Socioeconomic status is ordinal when recorded in ranked categories such as low, middle, and high. The categories have an order, but the distances between them are not equal units.",
-  Frequency_Category: "Examples: never, rarely, sometimes, often, always. Frequency categories such as never, rarely, sometimes, often, and always are ordinal because they are ordered, but the differences between adjacent categories are not necessarily equal.",
-  Risk_Level: "Examples: low, moderate, high. Risk level is ordinal when categories such as low, moderate, and high have a clear order but do not represent equal numerical intervals.",
-  Priority_Level: "Examples: low, medium, high. Priority level is ordinal when categories such as low, medium, and high are ranked. The order is meaningful, but the gaps between levels are not necessarily equal.",
-  TShirt_Size: "Examples: XS, S, M, L, XL. T-shirt size is ordinal because sizes such as XS, S, M, L, and XL have a natural order, but the differences between sizes are not equal numerical units.",
-  Multiple_Item_Scale_on_Agreement: "Examples: a total agreement score of 12, 18, or 24 across several survey items. A summed or averaged score from multiple agreement items is often treated as approximately interval when the items form a coherent scale. This assumes the combined score behaves like equal steps; it is not automatically interval just because multiple items are used.",
-  Multiple_Item_Scale_on_Stress: "Examples: a total stress score of 8, 16, or 24 across several survey items. A summed or averaged score from multiple stress items is often treated as approximately interval when the items form a reliable, coherent scale. The classification depends on how the scale is constructed and validated.",
-  Multiple_Item_Scale_on_Satisfaction: "Examples: an average satisfaction score of 2.4, 3.6, or 4.8 across several survey items. A summed or averaged score from multiple satisfaction items is often treated as approximately interval when the items form a coherent scale. This is an analytical convention, not a guarantee that every score increment is exactly equal.",
-  Temperature_Celsius: "Examples: 0°C, 10°C, 20°C. Temperature in Celsius is interval because equal differences represent equal temperature changes, but 0°C does not mean there is no temperature. Therefore, ratios such as 20°C being twice as hot as 10°C are not meaningful.",
-  Temperature_Fahrenheit: "Examples: 32°F, 50°F, 68°F. Temperature in Fahrenheit is interval because equal differences represent equal temperature changes, but 0°F is not an absence of temperature. Ratios are not meaningful.",
-  Calendar_Year: "Examples: 2024, 2025, 2026. Calendar year is interval because differences between years are meaningful and equally spaced, but year zero is not a true absence of time, so ratios of calendar years are not meaningful.",
-  IQ_Score: "Examples: IQ scores of 85, 100, 120. IQ scores are generally treated as interval because score differences are interpreted as comparable across the scale. A score of 120 is not meaningfully twice the intelligence of a score of 60.",
-  Standardized_Test_Score: "Examples: scores of 40, 60, 80 on a standardized scale. A standardized test score is often treated as interval when score differences are designed to be comparable across the scale. A score of 80 is not necessarily twice the ability represented by a score of 40.",
-  SAT_Score: "Examples: SAT scores of 1000, 1200, 1400. SAT scores are commonly treated as approximately interval for many analyses because score differences are designed to have interpretable meaning across the scale. A score twice as large does not mean twice the ability.",
-  ACT_Score: "Examples: ACT scores of 18, 24, 30. ACT scores are commonly treated as approximately interval for many analyses because score differences are intended to be interpretable across the scale. A score twice as large does not mean twice the ability."
-};
-
-function updateAnswer() {
-  const selectedVariable = document.getElementById("variableSelect").value;
-  const answerNumber = document.getElementById("answerNumber");
-  const answerDescription = document.getElementById("answerDescription");
-  const answerArea = document.getElementById("answerArea");
-
-  // Restart the animation whenever the selection changes.
-  answerArea.classList.remove("updated");
-
-  if (!selectedVariable) {
-    answerNumber.textContent = "—";
-    answerNumber.classList.add("answer-placeholder");
-    answerDescription.textContent =
-      "Select a variable to see examples and why it belongs to its level of measurement.";
+function populateOptions(filter = "") {
+  const current = variableSelect.value;
+  const q = filter.trim().toLowerCase();
+  variableSelect.innerHTML = '<option value="">Select a variable...</option>';
+  variables.forEach((item, index) => {
+    if (!q || item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q)) {
+      const option = document.createElement("option");
+      option.value = String(index);
+      option.textContent = item[0];
+      variableSelect.appendChild(option);
+    }
+  });
+  if ([...variableSelect.options].some(o => o.value === current)) variableSelect.value = current;
+}
+function showLookup(item) {
+  if (!item) {
+    resultLevel.textContent = "—";
+    resultLevel.classList.add("placeholder");
+    resultDescription.textContent = "Select a variable to see its typical classification and why it belongs to that level.";
+    resultCaveat.hidden = true;
     return;
   }
-
-  const level = answerKey[selectedVariable];
-  const definition = definitionKey[selectedVariable];
-
-  if (!level) {
-    answerNumber.textContent = "Not found";
-    answerNumber.classList.add("answer-placeholder");
-    answerDescription.textContent =
-      "The measurement level is not available for this selection. Please check the answer key.";
+  resultLevel.textContent = item[1];
+  resultLevel.classList.remove("placeholder");
+  resultDescription.textContent = item[2];
+  resultCaveat.hidden = !item[3];
+  resultCaveat.textContent = item[3] || "";
+}
+searchInput.addEventListener("input", () => populateOptions(searchInput.value));
+variableSelect.addEventListener("change", () => {
+  const item = variableSelect.value === "" ? null : variables[Number(variableSelect.value)];
+  showLookup(item);
+});
+document.getElementById("resetLookup").addEventListener("click", () => {
+  searchInput.value = "";
+  populateOptions();
+  variableSelect.value = "";
+  showLookup(null);
+  document.getElementById("customVariable").value = "";
+  customName = "";
+  updateGuideLabel();
+});
+document.getElementById("useCustom").addEventListener("click", () => {
+  const value = document.getElementById("customVariable").value.trim();
+  if (!value) {
+    document.getElementById("customVariable").focus();
+    document.getElementById("customVariable").setCustomValidity("Enter a variable name first.");
+    document.getElementById("customVariable").reportValidity();
     return;
   }
+  document.getElementById("customVariable").setCustomValidity("");
+  customName = value;
+  updateGuideLabel();
+  document.getElementById("guide-title").scrollIntoView({behavior:"smooth",block:"start"});
+});
 
-  answerNumber.textContent = level;
-  answerNumber.classList.remove("answer-placeholder");
-
-  answerDescription.textContent = definition ||
-    "A definition has not yet been added for this variable.";
-
-  // Force a reflow so the fade-in animation can run again.
-  void answerArea.offsetWidth;
-  answerArea.classList.add("updated");
+function updateGuideLabel() {
+  document.getElementById("guideVariableLabel").textContent = customName
+    ? "Currently classifying: " + customName
+    : "Classify a variable using the questions below. If you enter a custom variable above, its name will appear here.";
 }
-function resetConverter() {
-  document.getElementById("variableSelect").selectedIndex = 0;
-  updateAnswer();
+function checked(name) {
+  return document.querySelector('input[name="' + name + '"]:checked')?.value || "";
 }
+function setGuideResult(title, detail) {
+  document.getElementById("guideResult").innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  const p = document.createElement("p");
+  p.textContent = detail;
+  document.getElementById("guideResult").append(strong,p);
+}
+function updateGuide() {
+  const kind = checked("kind"), order = checked("order"), equal = checked("equal"), zero = checked("zero");
+  const cat = document.getElementById("categoryStep"), num = document.getElementById("numericStep"), z = document.getElementById("zeroStep");
+  cat.style.opacity = kind === "numeric" ? ".45" : "1";
+  num.style.opacity = kind === "categorical" ? ".45" : "1";
+  z.style.opacity = kind === "categorical" || equal !== "yes" ? ".45" : "1";
+  if (!kind) return setGuideResult("Start with question 1.", "Decide whether the recorded values are categories or numerical quantities.");
+  if (kind === "categorical") {
+    if (!order) return setGuideResult("Next: determine whether categories have an order.", "Categories without a meaningful order are nominal. Ordered categories are ordinal.");
+    return order === "yes"
+      ? setGuideResult("Result: Ordinal", "The values are categories with a meaningful order, but the distance between categories is not established as equal.")
+      : setGuideResult("Result: Nominal", "The values are categories or labels without a meaningful order. Numeric codes used as labels remain nominal.");
+  }
+  if (!equal) return setGuideResult("Next: consider the numerical scale.", "Interval and ratio measurement require equal differences to represent equal amounts.");
+  if (equal === "no") return setGuideResult("Result: More information is needed", "If equal differences do not represent equal amounts, the variable does not fit the usual interval/ratio definition. Recheck how it is operationalized; numeric codes may instead represent categories or ranks.");
+  if (!zero) return setGuideResult("Next: consider the meaning of zero.", "If the scale has equal intervals, determine whether zero represents none of the measured quantity.");
+  return zero === "yes"
+    ? setGuideResult("Result: Ratio", "The scale has equal intervals and a meaningful zero representing the absence of the measured quantity. Ratios are meaningful.")
+    : setGuideResult("Result: Interval", "The scale has equal intervals, but zero is not an absence of the measured quantity. Differences are meaningful; ratios are not.");
+}
+document.querySelectorAll('input[name="kind"],input[name="order"],input[name="equal"],input[name="zero"]').forEach(input => input.addEventListener("change", updateGuide));
+document.getElementById("resetGuide").addEventListener("click", () => {
+  document.querySelectorAll('input[name="kind"],input[name="order"],input[name="equal"],input[name="zero"]').forEach(input => input.checked = false);
+  document.getElementById("categoryStep").style.opacity = "1";
+  document.getElementById("numericStep").style.opacity = "1";
+  document.getElementById("zeroStep").style.opacity = "1";
+  setGuideResult("Your result will appear here.", "Answer the applicable questions to identify the measurement level.");
+});
+populateOptions();
 </script>
-
 </body>
 </html>
