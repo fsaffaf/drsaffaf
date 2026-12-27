@@ -113,8 +113,8 @@ button, input {
 
 .resource-columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 45px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
   max-width: 1500px;
   margin: 0 auto;
   padding: 65px 7%;
@@ -158,10 +158,13 @@ button, input {
 
 /* ARTICLE LIST */
 .resource-column:first-child {
-    background: #ffffff;
-    padding: 30px;
-    border-radius: 8px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 8px;
+  width: 100%;
+  min-width: 0;
 }
+  
 .library-section {
   background: transparent;
 }
