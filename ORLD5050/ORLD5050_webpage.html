@@ -109,6 +109,36 @@ button, input {
   color: var(--bright-blue);
 }
 
+  /* HOME BUTTON */
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 17px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all .2s ease;
+}
+
+.home-button span {
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+
+.home-button:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.home-button:hover span {
+  transform: translateX(-3px);
+}
 /* TWO-COLUMN RESOURCE LAYOUT */
 
 .resource-columns {
@@ -395,8 +425,9 @@ color: var(--bright-blue);
   </a>
 
   <div class="nav-links">
-    <a href="https://fsaffaf.github.io/drsaffaf/">HOME</a>
-    <a href="#articles">ARTICLES</a>
+<a href="https://fsaffaf.github.io/drsaffaf/" class="home-button">
+  <span>←</span> HOME
+</a>    <a href="#articles">ARTICLES</a>
     <a href="#tools">TOOLS</a>
     <a href="https://slu.instructure.com/">CANVAS</a>
   </div>
