@@ -7,375 +7,786 @@
 <title>Article Quality Checker</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --blue: #174a73;
+  --bright-blue: #0e68b3;
+  --navy: #142b40;
+  --background: #f4f7fa;
+  --white: #ffffff;
+  --text: #344454;
+  --muted: #718096;
+  --line: #e2e8f0;
+  --light-blue: #eaf3fa;
+  --orange: #e67e22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 20px 70px;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
 .article-tool {
-    max-width: 900px;
-    margin: 0 auto;
-    font-family: Arial, sans-serif;
-    color: #333;
-    line-height: 1.5;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.article-tool h2 {
-    color: #174a73;
-    font-size: 22px;
+.header {
+  margin-bottom: 30px;
 }
 
-.article-tool h3 {
-    color: #0e68b3;
-    font-size: 16px;
-    margin-bottom: 8px;
+.eyebrow {
+  margin-bottom: 12px;
+  color: var(--bright-blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.article-tool h4 {
-    color: #174a73;
-    font-size: 15px;
-    margin: 0 0 8px;
+h1 {
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
 }
 
-.article-tool p {
-    margin: 5px 0 12px;
+.subtitle {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-.article-tool .intro {
-    background: #f4f9fe;
-    border-left: 4px solid #0e68b3;
-    padding: 14px;
-    margin-bottom: 20px;
+/* INTRODUCTION */
+
+.intro {
+  margin-bottom: 32px;
+  padding: 20px 23px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 8px;
 }
 
-.article-tool .section {
-    border: 1px solid #d9e2ec;
-    border-radius: 7px;
-    padding: 18px;
-    margin-bottom: 16px;
-    background: white;
+.intro strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
 }
 
-.article-tool .part-intro {
-    color: #555;
-    margin: 0 0 14px;
+.intro p {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-.article-tool .info-row {
-    display: grid;
-    grid-template-columns: 190px 1fr;
-    align-items: center;
-    gap: 15px;
-    margin: 12px 0;
+/* SECTION HEADINGS */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 14px;
 }
 
-.article-tool .info-row > label {
-    margin: 0;
+.section-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.article-tool label {
-    display: block;
-    font-weight: bold;
-    color: #174a73;
-    margin: 12px 0 5px;
+.section-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.article-tool input,
-.article-tool textarea,
-.article-tool select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 10px;
-    border: 1px solid #bdcbd8;
-    border-radius: 5px;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    background-color: #ffffff;
-    color: #333333;
-    margin-bottom: 5px;
+/* SECTION PANELS */
+
+.section {
+  margin-bottom: 28px;
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  animation: fadeIn .3s ease;
 }
 
-.article-tool select {
-    cursor: pointer;
+.section h3 {
+  margin: 0 0 17px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
-.article-tool select option {
-    color: #333333;
-    background-color: #ffffff;
+.section p {
+  margin: 5px 0 14px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.75;
 }
 
-.article-tool input::placeholder,
-.article-tool textarea::placeholder {
-    color: #777777;
+.part-intro {
+  color: var(--muted) !important;
+  margin-bottom: 18px !important;
+}
+
+/* FORM FIELDS */
+
+.info-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  margin: 17px 0;
+}
+
+.info-row > label {
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin: 12px 0 7px;
+  color: var(--blue);
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.required {
+  color: var(--orange);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  margin-bottom: 5px;
+  border: 1px solid #bdcbd8;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+select {
+  cursor: pointer;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8793a1;
+  opacity: 1;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--bright-blue);
+  box-shadow: 0 0 0 3px rgba(14,104,179,.12);
+}
+
+/* INDIVIDUALIZED QUESTIONS */
+
+#limitationsQuestions {
+  margin-top: 18px;
+}
+
+#limitationsQuestions label {
+  margin-top: 19px;
+  margin-bottom: 7px;
+}
+
+#limitationsQuestions select {
+  margin-bottom: 10px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* BUTTONS */
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+  margin-bottom: 25px;
+}
+
+button {
+  padding: 13px 19px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(14,104,179,.25);
+  outline-offset: 3px;
+}
+
+.primary {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: var(--bright-blue);
+}
+
+.secondary {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.secondary:hover {
+  background: #cf6d19;
+}
+
+.reset {
+  background: var(--white);
+  border-color: var(--line);
+  color: var(--blue);
+}
+
+.reset:hover {
+  background: var(--light-blue);
+  border-color: #a8c7df;
+}
+
+/* GENERATED NOTES */
+
+.output {
+  margin-top: 28px;
+  padding: 25px 27px;
+  border: 1px solid #c8ddeb;
+  border-left: 4px solid var(--bright-blue);
+  border-radius: 9px;
+  background: #edf4f9;
+  animation: fadeIn .3s ease;
+}
+
+.output h3 {
+  margin: 0 0 10px;
+  color: var(--navy);
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.output p {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.output textarea {
+  min-height: 450px;
+  margin-top: 10px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.small-note {
+  color: var(--muted);
+  font-size: 12px !important;
+}
+
+#copyMessage {
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* FOOTER */
+
+.footer {
+  margin-top: 35px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
     opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.article-tool textarea {
-    min-height: 85px;
-    resize: vertical;
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+
+  body {
+    padding: 30px 16px 50px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
 }
 
-.article-tool input:focus,
-.article-tool textarea:focus,
-.article-tool select:focus {
-    outline: 2px solid #0e68b3;
-    border-color: #0e68b3;
+@media (max-width: 550px) {
+
+  body {
+    padding: 25px 13px 45px;
+  }
+
+  .section {
+    padding: 17px;
+  }
+
+  .info-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .info-row > label {
+    margin-top: 10px;
+  }
+
+  .output {
+    padding: 20px;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
 }
 
-.article-tool .hint {
-    font-size: 13px;
-    color: #555;
-    margin-top: 4px;
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 
-.article-tool .required {
-    color: #c45b18;
-}
-
-.article-tool .output {
-    background: #f4f9fe;
-    border: 1px solid #b9d3e8;
-    border-radius: 7px;
-    padding: 18px;
-    margin-top: 25px;
-}
-
-.article-tool .output textarea {
-    min-height: 450px;
-    background: white;
-    line-height: 1.6;
-}
-
-.article-tool button {
-    border: none;
-    border-radius: 5px;
-    padding: 11px 17px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    margin: 8px 5px 5px 0;
-}
-
-.article-tool .primary {
-    background: #0e68b3;
-    color: white;
-}
-
-.article-tool .secondary {
-    background: #e67e22;
-    color: white;
-}
-
-.article-tool .reset {
-    background: #e9edf2;
-    color: #333;
-}
-
-.article-tool button:hover {
-    opacity: .88;
-}
-
-.article-tool .small-note {
-    font-size: 13px;
-    color: #555;
-}
-
-.article-tool .hidden {
-    display: none;
-}
-
-@media (max-width: 600px) {
-    .article-tool .section {
-        padding: 12px;
-    }
-
-    .article-tool .info-row {
-        grid-template-columns: 1fr;
-        gap: 4px;
-    }
-
-    .article-tool .info-row > label {
-        margin-top: 10px;
-    }
-}
 </style>
 </head>
 
 <body>
 
-<div class="article-tool">
+<main class="article-tool">
 
-<h2>Article Quality Checker</h2>
+<header class="header">
 
-<!-- STEP 1: SOURCE TYPE SELECTION -->
+  <div class="eyebrow">
+    AA 5221 · Applied Analytics and Research Methods I
+  </div>
 
-<div class="section">
-    <h3>1. Select Source Type</h3>
+  <h1>Article Quality Checker</h1>
 
-    <p>
-        Select the type of source you are evaluating.
-        The tool will create a research form with questions
-        specific to your source.
-    </p>
+  <p class="subtitle">
+    Evaluate the quality, credibility, relevance, and limitations
+    of research articles and other information sources.
+  </p>
 
-    <label for="sourceType">
-        What type of source are you evaluating?
-        <span class="required">*</span>
-    </label>
+</header>
 
-    <select id="sourceType">
-        <option value="">Select the type of source</option>
-        <option>Peer-reviewed scientific research</option>
-        <option>Academic book or book chapter</option>
-        <option>Government report or public-sector data</option>
-        <option>Internal company or organizational data</option>
-        <option>Industry or market research report</option>
-        <option>Professional association or standards publication</option>
-        <option>Company or organizational report / white paper</option>
-        <option>News article or media report</option>
-        <option>Expert interview or personal communication</option>
-        <option>Other / Not sure</option>
-    </select>
+
+<!-- INTRODUCTION -->
+
+<section class="intro">
+
+  <strong>Evaluating Research Sources</strong>
+
+  <p>
+    Not all sources provide the same type or quality of evidence.
+    This tool helps you evaluate a source by considering how the
+    information was produced, where it came from, and what
+    limitations may affect its usefulness. Select a source type
+    to generate evaluation questions specific to that source.
+  </p>
+
+</section>
+
+
+<!-- STEP 1 -->
+
+<div class="section-heading">
+
+  <h2>01. Select Your Source</h2>
+
+  <span class="section-label">Source Identification</span>
+
 </div>
 
-<!-- STEP 2: INDIVIDUALIZED FORM -->
+<div class="section">
+
+  <label for="sourceType">
+    What type of source are you evaluating?
+    <span class="required">*</span>
+  </label>
+
+  <select id="sourceType">
+
+    <option value="">Select the type of source</option>
+
+    <option>Peer-reviewed scientific research</option>
+
+    <option>Academic book or book chapter</option>
+
+    <option>Government report or public-sector data</option>
+
+    <option>Internal company or organizational data</option>
+
+    <option>Industry or market research report</option>
+
+    <option>Professional association or standards publication</option>
+
+    <option>Company or organizational report / white paper</option>
+
+    <option>News article or media report</option>
+
+    <option>Expert interview or personal communication</option>
+
+    <option>Other / Not sure</option>
+
+  </select>
+
+  <p class="small-note">
+    Your selection determines which evaluation questions appear below.
+  </p>
+
+</div>
+
+
+<!-- INDIVIDUALIZED FORM -->
 
 <div id="individualizedForm" class="hidden">
 
-    <!-- SOURCE IDENTIFICATION -->
 
-    <div class="section">
+<!-- STEP 2 -->
 
-        <h3>2. Source Identification</h3>
+<div class="section-heading">
 
-        <div class="info-row">
-            <label for="articleTitle">
-                Article Title <span class="required">*</span>
-            </label>
-            <input id="articleTitle" placeholder="Enter the full article title">
-        </div>
+  <h2>02. Identify Your Source</h2>
 
-        <div class="info-row">
-            <label for="authors">Author(s)</label>
-            <input id="authors" placeholder="Enter the author name(s) as listed in the source">
-        </div>
+  <span class="section-label">Publication Information</span>
 
-        <div class="info-row">
-            <label for="year">Publication Year</label>
-            <input id="year" placeholder="e.g., 2024">
-        </div>
+</div>
 
-        <div class="info-row">
-            <label for="publication">Journal or Publication</label>
-            <input id="publication" placeholder="e.g., Journal of Applied Psychology, Harvard Business Review, Forbes">
-        </div>
+<div class="section">
 
-    </div>
+  <div class="info-row">
 
-    <!-- SOURCE LOCATION -->
+    <label for="articleTitle">
+      Article Title <span class="required">*</span>
+    </label>
 
-    <div class="section">
+    <input
+      id="articleTitle"
+      placeholder="Enter the full article title"
+    >
 
-        <h3>3. Source Location</h3>
+  </div>
 
-        <div class="info-row">
-            <label for="url">Article Link</label>
-            <input id="url" placeholder="Paste a URL or document link">
-        </div>
+  <div class="info-row">
 
-    </div>
+    <label for="authors">
+      Author(s)
+    </label>
 
-    <!-- UNDERSTANDING THE SOURCE -->
+    <input
+      id="authors"
+      placeholder="Enter the author name(s) as listed in the source"
+    >
 
-    <div class="section">
+  </div>
 
-        <h3>4. Understanding the Source</h3>
+  <div class="info-row">
 
-        <div class="info-row">
-            <label for="purposeType">What is the purpose of this source?</label>
-            <select id="purposeType">
-                <option value="">Select the purpose that best describes the source</option>
-                <option>Investigates a research question or hypothesis</option>
-                <option>Examines a problem or issue</option>
-                <option>Evaluates a program, policy, or intervention</option>
-                <option>Explores relationships between variables</option>
-                <option>Reviews and summarizes existing research</option>
-                <option>Develops an argument or position</option>
-                <option>Provides professional recommendations or guidance</option>
-                <option>Reports news or recent events</option>
-                <option>Presents data or statistics</option>
-                <option>Other / Not sure</option>
-            </select>
-        </div>
+    <label for="year">
+      Publication Year
+    </label>
 
-        <div class="info-row" style="align-items:start;">
-            <label for="findings">Main Findings, Ideas, or Conclusions</label>
-            <div>
-                <textarea
-                    id="findings"
-                    style="min-height:110px;"
-                    placeholder="Summarize the most important findings, ideas, recommendations, or conclusions in 1–3 sentences. Focus on information that may help support or counter your main claim."
-                ></textarea>
-            </div>
-        </div>
+    <input
+      id="year"
+      placeholder="e.g., 2024"
+    >
 
-    </div>
+  </div>
 
-    <!-- SOURCE-SPECIFIC EVALUATION -->
+  <div class="info-row">
 
-    <div class="section" id="limitationsSection">
+    <label for="publication">
+      Journal or Publication
+    </label>
 
-        <h3>5. Limitations and Considerations</h3>
+    <input
+      id="publication"
+      placeholder="e.g., Journal of Applied Psychology, Harvard Business Review, Forbes"
+    >
 
-        <p class="part-intro">
-            Answer the questions below to evaluate the quality,
-            usefulness, and limitations of your source.
-        </p>
+  </div>
 
-        <div id="limitationsQuestions"></div>
+</div>
 
-    </div>
 
-    <!-- GENERATE NOTES -->
+<!-- STEP 3 -->
 
-    <div class="button-row">
+<div class="section-heading">
 
-        <button type="button" class="primary" onclick="generateNotes()">
-            Generate Research Notes
-        </button>
+  <h2>03. Locate Your Source</h2>
 
-        <button type="button" class="reset" onclick="resetNotes()">
-            Start Over
-        </button>
+  <span class="section-label">Source Access</span>
 
-    </div>
+</div>
 
-    <!-- OUTPUT -->
+<div class="section">
 
-    <div class="output" id="outputSection" style="display:none;">
+  <div class="info-row">
 
-        <h3>Your Article Research Notes</h3>
+    <label for="url">
+      Article Link
+    </label>
 
-        <p class="small-note">
-            Review your notes below. You can edit the text directly
-            before copying it into your research document.
-        </p>
+    <input
+      id="url"
+      placeholder="Paste a URL or document link"
+    >
 
-        <textarea id="generatedNotes"></textarea>
+  </div>
 
-        <button type="button" class="secondary" onclick="copyNotes()">
-            Copy Research Notes
-        </button>
+</div>
 
-        <p id="copyMessage" class="small-note" aria-live="polite"></p>
 
-    </div>
+<!-- STEP 4 -->
+
+<div class="section-heading">
+
+  <h2>04. Understand the Source</h2>
+
+  <span class="section-label">Purpose and Findings</span>
+
+</div>
+
+<div class="section">
+
+  <label for="purposeType">
+    What is the purpose of this source?
+  </label>
+
+  <select id="purposeType">
+
+    <option value="">
+      Select the purpose that best describes the source
+    </option>
+
+    <option>Investigates a research question or hypothesis</option>
+
+    <option>Examines a problem or issue</option>
+
+    <option>Evaluates a program, policy, or intervention</option>
+
+    <option>Explores relationships between variables</option>
+
+    <option>Reviews and summarizes existing research</option>
+
+    <option>Develops an argument or position</option>
+
+    <option>Provides professional recommendations or guidance</option>
+
+    <option>Reports news or recent events</option>
+
+    <option>Presents data or statistics</option>
+
+    <option>Other / Not sure</option>
+
+  </select>
+
+
+  <label for="findings">
+    Main Findings, Ideas, or Conclusions
+  </label>
+
+  <textarea
+    id="findings"
+    style="min-height:110px;"
+    placeholder="Summarize the most important findings, ideas, recommendations, or conclusions in 1–3 sentences. Focus on information that may help support or counter your main claim."
+  ></textarea>
+
+</div>
+
+
+<!-- STEP 5 -->
+
+<div class="section-heading">
+
+  <h2>05. Evaluate Source Quality</h2>
+
+  <span class="section-label">Limitations and Considerations</span>
+
+</div>
+
+<div class="section" id="limitationsSection">
+
+  <p class="part-intro">
+    Answer the questions below to evaluate the quality,
+    usefulness, and limitations of your source. The questions
+    change depending on the type of source you selected.
+  </p>
+
+  <div id="limitationsQuestions"></div>
+
+</div>
+
+
+<!-- ACTION BUTTONS -->
+
+<div class="button-row">
+
+  <button
+    type="button"
+    class="primary"
+    onclick="generateNotes()"
+  >
+    Generate Research Notes
+  </button>
+
+  <button
+    type="button"
+    class="reset"
+    onclick="resetNotes()"
+  >
+    Start Over
+  </button>
+
+</div>
+
+
+<!-- OUTPUT -->
+
+<div class="output" id="outputSection" style="display:none;">
+
+  <div class="result-label">
+    Research Documentation
+  </div>
+
+  <h3>Your Article Research Notes</h3>
+
+  <p class="small-note">
+    Review your notes below. You can edit the text directly
+    before copying it into your research document.
+  </p>
+
+  <textarea id="generatedNotes"></textarea>
+
+  <button
+    type="button"
+    class="secondary"
+    onclick="copyNotes()"
+  >
+    Copy Research Notes
+  </button>
+
+  <p
+    id="copyMessage"
+    class="small-note"
+    aria-live="polite"
+  ></p>
 
 </div>
 
 </div>
+
+
+<footer class="footer">
+  AA 5221 · Applied Analytics and Research Methods I
+</footer>
+
+</main>
+
 
 <script>
 
 // Return the trimmed value of a form field.
+
 function getValue(id) {
+
     const field = document.getElementById(id);
+
     return field ? field.value.trim() : "";
+
 }
 
 
@@ -600,14 +1011,18 @@ const limitationQuestions = {
             options: ["Yes", "Somewhat", "No", "Not checked"]
         }
     ]
+
 };
 
-// DISPLAY THE INDIVIDUALIZED QUESTIONS
+
+// DISPLAY INDIVIDUALIZED QUESTIONS
 
 function renderSourceLimitations() {
 
     const sourceType = getValue("sourceType");
-    const container = document.getElementById("limitationsQuestions");
+
+    const container =
+        document.getElementById("limitationsQuestions");
 
     container.innerHTML = "";
 
@@ -622,122 +1037,170 @@ function renderSourceLimitations() {
     questions.forEach(function(question, index) {
 
         const label = document.createElement("label");
+
         const selectId = "sourceLimitation" + index;
 
         label.htmlFor = selectId;
+
         label.textContent = question.label;
 
         const select = document.createElement("select");
+
         select.className = "source-limitation";
+
         select.dataset.question = question.label;
+
         select.id = selectId;
 
         const blank = document.createElement("option");
+
         blank.value = "";
+
         blank.textContent = "Select an option";
+
         select.appendChild(blank);
 
         question.options.forEach(function(value) {
 
             const option = document.createElement("option");
+
             option.value = value;
+
             option.textContent = value;
+
             select.appendChild(option);
 
         });
 
         container.appendChild(label);
+
         container.appendChild(select);
 
     });
+
 }
 
 
-// SHOW OR HIDE THE INDIVIDUALIZED FORM
+// SHOW OR HIDE INDIVIDUALIZED FORM
 
 function handleSourceTypeChange() {
 
     const sourceType = getValue("sourceType");
-    const form = document.getElementById("individualizedForm");
+
+    const form =
+        document.getElementById("individualizedForm");
 
     if (!sourceType) {
+
         form.classList.add("hidden");
+
         return;
+
     }
 
     form.classList.remove("hidden");
 
-    // Generate questions specific to the selected source type.
     renderSourceLimitations();
 
-    // Hide previous output when source type changes.
     document.getElementById("outputSection").style.display = "none";
+
     document.getElementById("copyMessage").textContent = "";
+
 }
 
 
-// generate notes
-    function generateNotes() {
+// GENERATE RESEARCH NOTES
+
+function generateNotes() {
 
     if (!getValue("articleTitle")) {
+
         alert("Please enter the article title first.");
+
         document.getElementById("articleTitle").focus();
+
         return;
+
     }
 
     const notes = [];
 
     // ARTICLE TITLE
-    notes.push(getValue("articleTitle").trim());
+
+    notes.push(getValue("articleTitle"));
 
     // SOURCE IDENTIFICATION
+
     [
         getValue("authors"),
         getValue("year"),
         getValue("publication")
     ].forEach(function(item) {
-        if (item && item.trim()) {
-            notes.push("- " + item.trim());
+
+        if (item) {
+            notes.push("- " + item);
         }
+
     });
 
     // SOURCE LOCATION
+
     const url = getValue("url");
-    if (url && url.trim()) {
-        notes.push("- " + url.trim());
+
+    if (url) {
+        notes.push("- " + url);
     }
 
     // ARTICLE PURPOSE
+
     const purpose = getValue("purposeType");
-    if (purpose && purpose.trim()) {
-        notes.push("- Article Purpose: " + purpose.trim());
+
+    if (purpose) {
+        notes.push("- Article Purpose: " + purpose);
     }
 
-    // MAIN FINDINGS, IDEAS, OR CONCLUSIONS
+    // MAIN FINDINGS
+
     const findings = getValue("findings");
-    if (findings && findings.trim()) {
-        notes.push("- " + findings.trim());
+
+    if (findings) {
+        notes.push("- " + findings);
     }
 
     // SOURCE EVALUATION
-    document.querySelectorAll(".source-limitation").forEach(function(field) {
-        if (field.value && field.value.trim()) {
-            notes.push(
-                "- " + field.dataset.question + ": " + field.value.trim()
-            );
-        }
-    });
+
+    document.querySelectorAll(".source-limitation")
+        .forEach(function(field) {
+
+            if (field.value) {
+
+                notes.push(
+                    "- " +
+                    field.dataset.question +
+                    ": " +
+                    field.value
+                );
+
+            }
+
+        });
 
     // FINAL OUTPUT
+
     const output = notes.join("\n\n");
 
     document.getElementById("generatedNotes").value = output;
+
     document.getElementById("outputSection").style.display = "block";
+
     document.getElementById("copyMessage").textContent = "";
 
     document.getElementById("outputSection").scrollIntoView({
+
         behavior: "smooth",
+
         block: "start"
+
     });
 
 }
@@ -747,32 +1210,44 @@ function handleSourceTypeChange() {
 
 function copyNotes() {
 
-    const output = document.getElementById("generatedNotes");
+    const output =
+        document.getElementById("generatedNotes");
 
     output.select();
+
     output.setSelectionRange(0, output.value.length);
 
     function copied() {
+
         document.getElementById("copyMessage").textContent =
             "Research notes copied! Paste them into your document or research folder.";
+
     }
 
     if (navigator.clipboard && window.isSecureContext) {
 
         navigator.clipboard.writeText(output.value)
+
             .then(copied)
+
             .catch(function() {
+
                 output.focus();
+
                 document.execCommand("copy");
+
                 copied();
+
             });
 
     } else {
 
         document.execCommand("copy");
+
         copied();
 
     }
+
 }
 
 
@@ -781,26 +1256,33 @@ function copyNotes() {
 function resetNotes() {
 
     if (!confirm("Are you sure you want to clear all your entries?")) {
+
         return;
+
     }
 
     document.querySelectorAll(
-        ".article-tool input, .article-tool textarea, .article-tool select"
+        ".article-tool input, " +
+        ".article-tool textarea, " +
+        ".article-tool select"
     ).forEach(function(field) {
+
         field.value = "";
+
     });
 
-    // Hide the form until a source type is selected again.
-    document.getElementById("individualizedForm").classList.add("hidden");
+    document.getElementById("individualizedForm")
+        .classList.add("hidden");
 
-    // Clear the individualized questions.
-    document.getElementById("limitationsQuestions").innerHTML = "";
+    document.getElementById("limitationsQuestions")
+        .innerHTML = "";
 
-    // Hide generated notes.
-    document.getElementById("outputSection").style.display = "none";
-    document.getElementById("copyMessage").textContent = "";
+    document.getElementById("outputSection")
+        .style.display = "none";
 
-    // Return focus to source type selection.
+    document.getElementById("copyMessage")
+        .textContent = "";
+
     document.getElementById("sourceType").focus();
 
 }
