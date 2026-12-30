@@ -51,9 +51,7 @@ button, input {
   font: inherit;
 }
 
-/* =========================================
-   NAVIGATION
-   ========================================= */
+/* NAVIGATION */
 
 .navbar {
   min-height: 78px;
@@ -111,162 +109,26 @@ button, input {
   color: var(--bright-blue);
 }
 
-.canvas-link {
-  background: var(--blue);
-  color: #fff !important;
-  padding: 11px 17px;
-}
+/* TWO-COLUMN RESOURCE LAYOUT */
 
-/* =========================================
-   HERO
-   ========================================= */
-
-.hero {
+.resource-columns {
   display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  min-height: 420px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 65px 7%;
   background: var(--light);
 }
 
-.hero-content {
-  padding: 75px 9% 70px 13%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.eyebrow {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2.2px;
-  color: var(--bright-blue);
-  font-weight: 700;
-  margin-bottom: 18px;
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(42px, 5vw, 62px);
-  font-weight: 500;
-  line-height: 1.12;
-  color: var(--navy);
-  max-width: 600px;
-}
-
-.hero h1 span {
-  color: var(--bright-blue);
-}
-
-.hero-description {
-  font-size: 14px;
-  color: #647587;
-  max-width: 470px;
-  margin: 22px 0 28px;
-  line-height: 1.9;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.primary-button,
-.secondary-button {
-  display: inline-block;
-  padding: 13px 20px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .3px;
-  transition: .2s;
-}
-
-.primary-button {
-  background: var(--blue);
-  color: #fff;
-}
-
-.primary-button:hover {
-  background: var(--bright-blue);
-}
-
-.secondary-button {
-  border: 1px solid #bdcbd7;
-  color: var(--blue);
-}
-
-.secondary-button:hover {
-  background: #fff;
-}
-
-.hero-visual {
-  position: relative;
-  min-height: 420px;
-  background:
-    linear-gradient(135deg,rgba(20,43,64,.92),rgba(23,74,115,.78)),
-    url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85')
-    center/cover;
-  overflow: hidden;
-}
-
-.hero-visual:before,
-.hero-visual:after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(255,255,255,.18);
-  border-radius: 50%;
-}
-
-.hero-visual:before {
-  width: 440px;
-  height: 440px;
-  right: -80px;
-  top: -130px;
-}
-
-.hero-visual:after {
-  width: 300px;
-  height: 300px;
-  right: 5px;
-  top: -60px;
-}
-
-.visual-label {
-  position: absolute;
-  left: 12%;
-  bottom: 13%;
-  color: #fff;
-  z-index: 1;
-}
-
-.visual-label strong {
-  display: block;
-  font-family: 'Playfair Display', serif;
-  font-size: 36px;
-  font-weight: 500;
-}
-
-.visual-label span {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #c8dbea;
-  text-transform: uppercase;
-}
-
-/* =========================================
-   GENERAL SECTIONS
-   ========================================= */
-
-.section {
-  padding: 72px 9%;
+.resource-column {
+  min-width: 0;
 }
 
 .section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 24px;
-  margin-bottom: 30px;
+  display: block;
+  min-height: 145px;
+  margin-bottom: 22px;
 }
 
 .section-head h2 {
@@ -278,162 +140,27 @@ button, input {
 }
 
 .section-head p {
-  max-width: 420px;
+  max-width: 100%;
   font-size: 12px;
   color: var(--muted);
   line-height: 1.8;
+  margin-top: 12px;
 }
 
-/* =========================================
-   START HERE
-   ========================================= */
-
-.how-section {
-  padding-top: 62px;
-  padding-bottom: 65px;
-}
-
-.how-heading {
-  max-width: 650px;
-  margin-bottom: 30px;
-}
-
-.how-heading h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 34px;
-  font-weight: 500;
-  line-height: 1.2;
-  color: var(--navy);
-  margin-bottom: 10px;
-}
-
-.how-intro {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.85;
-  max-width: 570px;
-}
-
-.how-list {
-  border-top: 1px solid var(--line);
-}
-
-.how-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 24px 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.how-number {
-  font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  color: var(--bright-blue);
-  line-height: 1.2;
-  min-width: 34px;
-}
-
-.how-content {
-  flex: 1;
-}
-
-.how-item h3 {
-  font-size: 15px;
-  color: var(--navy);
-  margin-bottom: 5px;
-}
-
-.how-item p {
-  font-size: 12px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 680px;
-}
-
-.how-item a {
-  display: inline-block;
-  margin-top: 9px;
+.eyebrow {
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .4px;
+  text-transform: uppercase;
+  letter-spacing: 2.2px;
   color: var(--bright-blue);
-}
-
-.how-item a:hover {
-  color: var(--orange);
-}
-
-/* =========================================
-   ARTICLE SECTION
-   ========================================= */
-
-.library-section {
-  background: var(--light);
-}
-
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  align-items: center;
-  margin: 0 0 22px;
-}
-
-.search-wrap {
-  position: relative;
-  flex: 1;
-  max-width: 390px;
-}
-
-.search-wrap input {
-  width: 100%;
-  border: 1px solid var(--line);
-  background: #fff;
-  padding: 12px 14px 12px 40px;
-  outline: none;
-  font-size: 12px;
-  color: var(--text);
-}
-
-.search-wrap input:focus {
-  border-color: var(--bright-blue);
-  box-shadow: 0 0 0 3px rgba(14,104,179,.1);
-}
-
-.search-icon {
-  position: absolute;
-  left: 14px;
-  top: 8px;
-  color: var(--muted);
-  font-size: 18px;
-}
-
-.filters {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.filter {
-  border: 1px solid #d7e0e8;
-  background: #fff;
-  color: var(--blue);
-  padding: 8px 12px;
-  font-size: 10px;
   font-weight: 700;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.filter.active,
-.filter:hover {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+  margin-bottom: 18px;
 }
 
 /* ARTICLE LIST */
+
+.library-section {
+  background: transparent;
+}
 
 .resource-list {
   border-top: 1px solid #dce4eb;
@@ -441,24 +168,24 @@ button, input {
 
 .resource-row {
   display: grid;
-  grid-template-columns: 48px minmax(0,1fr) 115px 95px;
+  grid-template-columns: 38px minmax(0,1fr);
   align-items: center;
-  gap: 20px;
-  padding: 21px 12px;
+  gap: 14px;
+  padding: 19px 10px;
   border-bottom: 1px solid #dce4eb;
   transition: background .2s, padding .2s;
 }
 
 .resource-row:hover {
   background: #fff;
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .resource-index {
   font-family: 'Playfair Display', serif;
-  font-size: 25px;
-  color: #aabac8;
+  font-size: 24px;
+  color: var(--bright-blue);
 }
 
 .resource-info {
@@ -466,7 +193,7 @@ button, input {
 }
 
 .resource-info h3 {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--navy);
   font-weight: 700;
   margin-bottom: 4px;
@@ -478,52 +205,10 @@ button, input {
   line-height: 1.7;
 }
 
-.resource-category {
-  justify-self: start;
-  font-size: 9px;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  color: var(--bright-blue);
-  background: #eaf2f8;
-  padding: 5px 8px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.resource-link {
-  justify-self: end;
-  font-size: 10px;
-  color: var(--bright-blue);
-  font-weight: 700;
-  letter-spacing: .3px;
-  white-space: nowrap;
-}
-
-.resource-link span {
-  display: inline-block;
-  transition: transform .2s;
-}
-
-.resource-row:hover .resource-link span {
-  transform: translateX(4px);
-}
-
-.empty-state {
-  display: none;
-  padding: 30px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 13px;
-  background: #fff;
-  border: 1px solid var(--line);
-}
-
-/* =========================================
-   INTERACTIVE TOOLS
-   ========================================= */
+/* INTERACTIVE TOOLS */
 
 .tools-section {
-  background: #fff;
+  background: transparent;
 }
 
 .tools-section .resource-list {
@@ -532,23 +217,23 @@ button, input {
 
 .tool-row {
   display: grid;
-  grid-template-columns: 48px minmax(0,1fr) 115px;
+  grid-template-columns: 38px minmax(0,1fr);
   align-items: center;
-  gap: 20px;
-  padding: 22px 12px;
+  gap: 14px;
+  padding: 22px 10px;
   border-bottom: 1px solid var(--line);
   transition: background .2s, padding .2s;
 }
 
 .tool-row:hover {
-  background: var(--light);
-  padding-left: 18px;
-  padding-right: 18px;
+  background: #fff;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .tool-icon {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: grid;
   place-items: center;
   background: var(--pale-blue);
@@ -561,7 +246,7 @@ button, input {
 }
 
 .tool-info h3 {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--navy);
   font-weight: 700;
   margin-bottom: 4px;
@@ -573,72 +258,16 @@ button, input {
   line-height: 1.7;
 }
 
-.tool-link {
-  justify-self: end;
-  font-size: 10px;
-  color: var(--bright-blue);
-  font-weight: 700;
-  letter-spacing: .3px;
-  white-space: nowrap;
-}
-
-.tool-row:hover .tool-link {
-  color: var(--orange);
-}
-
-/* =========================================
-   CANVAS CALLOUT
-   ========================================= */
-
-.callout {
-  background: var(--navy);
-  color: #fff;
-  padding: 45px 9%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-}
-
-.callout h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  font-weight: 500;
-  margin-bottom: 8px;
-}
-
-.callout p {
-  font-size: 12px;
-  color: #c0d0de;
-  max-width: 600px;
-  line-height: 1.8;
-}
-
-.callout .primary-button {
-  background: #fff;
-  color: var(--blue);
-  white-space: nowrap;
-}
-
-/* =========================================
-   FOOTER
-   ========================================= */
+/* FOOTER */
 
 .footer {
   background: #10283d;
   color: #fff;
-  padding: 38px 9%;
+  padding: 27px 9%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-}
-
-.footer h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 500;
-  margin-bottom: 5px;
 }
 
 .footer p {
@@ -646,22 +275,16 @@ button, input {
   color: #aabac8;
 }
 
-.footer-links {
-  display: flex;
-  gap: 20px;
+.footer .university {
   font-size: 10px;
   color: #d5e0e9;
+  letter-spacing: .5px;
 }
 
-.footer-links a:hover {
-  color: #fff;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-   ========================================= */
+/* RESPONSIVE DESIGN */
 
 @media(max-width:850px) {
+
   .navbar {
     padding: 15px 5%;
     align-items: flex-start;
@@ -673,42 +296,19 @@ button, input {
     justify-content: flex-end;
   }
 
-  .hero {
+  .resource-columns {
     grid-template-columns: 1fr;
+    gap: 55px;
+    padding: 50px 7%;
   }
 
-  .hero-content {
-    padding: 60px 8%;
-  }
-
-  .hero-visual {
-    min-height: 260px;
-  }
-
-  .section {
-    padding: 60px 7%;
-  }
-
-  .resource-row {
-    grid-template-columns: 38px minmax(0,1fr) 95px;
-    gap: 14px;
-  }
-
-  .resource-category {
-    display: none;
-  }
-
-  .tool-row {
-    grid-template-columns: 42px minmax(0,1fr) 95px;
-    gap: 14px;
-  }
-
-  .how-item {
-    gap: 18px;
+  .section-head {
+    min-height: auto;
   }
 }
 
 @media(max-width:560px) {
+
   .navbar {
     flex-direction: column;
   }
@@ -722,75 +322,29 @@ button, input {
     font-size: 9px;
   }
 
-  .hero h1 {
-    font-size: 42px;
+  .resource-columns {
+    padding: 42px 6%;
+    gap: 48px;
   }
 
-  .section-head,
-  .toolbar {
-    align-items: flex-start;
-    flex-direction: column;
+  .section-head h2 {
+    font-size: 32px;
   }
 
-  .search-wrap {
-    max-width: none;
-    width: 100%;
-  }
-
-  .resource-row {
-    grid-template-columns: 30px minmax(0,1fr);
-    gap: 12px;
+  .resource-row,
+  .tool-row {
     padding: 18px 5px;
-  }
-
-  .resource-index {
-    font-size: 21px;
-  }
-
-  .resource-link {
-    grid-column: 2;
-    justify-self: start;
-    margin-top: -5px;
+    gap: 12px;
   }
 
   .resource-info h3,
   .tool-info h3 {
-    font-size: 14px;
+    font-size: 13px;
   }
 
-  .tool-row {
-    grid-template-columns: 38px minmax(0,1fr);
-    gap: 12px;
-    padding: 18px 5px;
-  }
-
-  .tool-link {
-    grid-column: 2;
-    justify-self: start;
-    margin-top: -5px;
-  }
-
-  .how-item {
-    padding: 20px 5px;
-    gap: 14px;
-  }
-
-  .how-heading h2 {
-    font-size: 30px;
-  }
-
-  .callout,
   .footer {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-  }
-
-  .visual-label strong {
-    font-size: 29px;
   }
 }
 </style>
@@ -801,572 +355,205 @@ button, input {
 <!-- NAVIGATION -->
 
 <nav class="navbar">
+
   <a href="#" class="brand" aria-label="AA 5221 Learning Library home">
-    <div class="brand-mark">AA</div>
+    <div class="brand-mark">SPS</div>
     <div>
-      <div class="brand-name">APPLIED ANALYTICS</div>
+      <div class="brand-name">SCHOOL FOR PROFESSIONAL STUDIES</div>
       <div class="brand-sub">Saint Louis University</div>
     </div>
   </a>
 
   <div class="nav-links">
-    <a href="#about">ABOUT THIS SITE</a>
-    <a href="#articles">ARTICLES</a>
-    <a href="#tools">INTERACTIVE TOOLS</a>
-    <a href="https://slu.instructure.com/" class="canvas-link">CANVAS ↗</a>
+    <a href="https://fsaffaf.github.io/drsaffaf/">↩ BACK</a>
+    <a href="https://slu.instructure.com/">CANVAS</a>
   </div>
+
 </nav>
 
+<!-- TWO-COLUMN RESOURCE LIBRARY -->
 
-<!-- HERO -->
+<div class="resource-columns">
 
-<header class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">AA 5221 · APPLIED ANALYTICS &amp; RESEARCH METHODS I</div>
+  <!-- LEFT COLUMN: ARTICLES -->
 
-    <h1>Your course <span>learning library.</span></h1>
+  <section class="resource-column library-section" id="articles">
 
-    <p class="hero-description">
-      Find short articles that explain important course concepts
-      and interactive tools that help you practice using them.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#articles" class="primary-button">BROWSE ARTICLES →</a>
-      <a href="#tools" class="secondary-button">EXPLORE INTERACTIVE TOOLS →</a>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="visual-label">
-      <strong>Understand the concepts.</strong>
-      <span>Read · Explore · Practice</span>
-    </div>
-  </div>
-</header>
-
-
-<!-- ABOUT THIS SITE -->
-
-<section class="section how-section" id="about">
-
-  <div class="how-heading">
-    <div class="eyebrow">01 / START HERE</div>
-    <h2>What will you find here?</h2>
-    <p class="how-intro">
-      Use this site when you want another explanation, an example,
-      or a chance to practice a concept from class.
-    </p>
-  </div>
-
-  <div class="how-list">
-
-    <div class="how-item">
-      <span class="how-number">01</span>
-
-      <div class="how-content">
-        <h3>Use this website to learn and practice.</h3>
-        <p>
-          Read the course articles and try the interactive tools
-          to review research methods and statistical concepts.
-        </p>
-        <a href="#articles">VIEW LEARNING RESOURCES →</a>
-      </div>
+    <div class="section-head">
+      <div class="eyebrow">01 / READ &amp; REVIEW</div>
+      <h2>Articles</h2>
+      <p>
+        Explore the foundations of scientific research, data quality,
+        descriptive statistics, and inferential statistical methods.
+      </p>
     </div>
 
-    <div class="how-item">
-      <span class="how-number">02</span>
+    <div class="resource-list" id="articleCards">
 
-      <div class="how-content">
-        <h3>Use Canvas for your coursework.</h3>
-        <p>
-          Find weekly instructions, assignments, due dates,
-          announcements, grades, and submission links in SLU Canvas.
-        </p>
-        <a href="https://slu.instructure.com/">GO TO CANVAS →</a>
-      </div>
+      <a class="resource-row article-card" href="article_defining_science.html">
+        <span class="resource-index">01</span>
+        <div class="resource-info">
+          <h3>Defining Science</h3>
+          <p>Understand the characteristics of scientific research and how scientific knowledge is developed and evaluated.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_research_designs.html">
+        <span class="resource-index">02</span>
+        <div class="resource-info">
+          <h3>Research Designs</h3>
+          <p>Explore research designs and how researchers structure studies to investigate questions and evaluate relationships.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_data_types.html">
+        <span class="resource-index">03</span>
+        <div class="resource-info">
+          <h3>Understanding Data Types</h3>
+          <p>Distinguish between categorical and continuous variables and understand how measurement affects statistical analysis.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_data_cleaning.html">
+        <span class="resource-index">04</span>
+        <div class="resource-info">
+          <h3>Data Cleaning and Quality</h3>
+          <p>Identify missing values, duplicate records, inconsistent labels, and other data-quality issues before analysis.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_descriptive_statistics.html">
+        <span class="resource-index">05</span>
+        <div class="resource-info">
+          <h3>Descriptive Statistics</h3>
+          <p>Learn how measures of central tendency, variability, and data distributions summarize information.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_inferentials.html">
+        <span class="resource-index">06</span>
+        <div class="resource-info">
+          <h3>Inferential Statistics</h3>
+          <p>Understand how researchers use samples to draw conclusions about populations and evaluate statistical evidence.</p>
+        </div>
+      </a>
+
+      <a class="resource-row article-card" href="article_inferential_tests.html">
+        <span class="resource-index">07</span>
+        <div class="resource-info">
+          <h3>Inferential Statistical Tests</h3>
+          <p>Explore statistical tests, their purposes, assumptions, and appropriate applications to research questions.</p>
+        </div>
+      </a>
+
     </div>
 
-  </div>
-</section>
+  </section>
 
+  <!-- RIGHT COLUMN: INTERACTIVE TOOLS -->
 
-<!-- ARTICLES -->
+  <section class="resource-column tools-section" id="tools">
 
-<section class="section library-section" id="articles">
-
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">02 / READ &amp; REVIEW</div>
-      <h2>Articles &amp; explanations.</h2>
+    <div class="section-head">
+      <div class="eyebrow">02 / LEARN BY DOING</div>
+      <h2>Interactive Tools</h2>
+      <p>
+        Use guided tools to identify variables, develop hypotheses,
+        select statistical methods, and interpret analytical results.
+      </p>
     </div>
 
-    <p>
-      Explore core ideas in scientific research, descriptive and
-      inferential statistics, and the methods used to examine
-      relationships and differences.
-    </p>
-  </div>
+    <div class="resource-list">
 
-  <!-- SEARCH AND FILTERS -->
+      <a class="tool-row" href="tool_data_type_identifier.html">
+        <span class="tool-icon">◈</span>
+        <div class="tool-info">
+          <h3>Data Type Identifier</h3>
+          <p>Identify whether variables are categorical or continuous and determine their measurement characteristics.</p>
+        </div>
+      </a>
 
-  <div class="toolbar">
+      <a class="tool-row" href="tool_research_design_selector.html">
+        <span class="tool-icon">⌘</span>
+        <div class="tool-info">
+          <h3>Research Design Selector</h3>
+          <p>Explore research designs based on the structure of a research question and the relationships being investigated.</p>
+        </div>
+      </a>
 
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input
-        id="articleSearch"
-        type="search"
-        placeholder="Search articles..."
-        aria-label="Search articles">
+      <a class="tool-row" href="tool_hypothesis_writer.html">
+        <span class="tool-icon">✎</span>
+        <div class="tool-info">
+          <h3>Hypothesis Builder</h3>
+          <p>Develop research and null hypotheses that align with research questions and proposed statistical analyses.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="tool_stat_selector.html">
+        <span class="tool-icon">▤</span>
+        <div class="tool-info">
+          <h3>Statistical Test Selector</h3>
+          <p>Identify an appropriate statistical test based on variable types, research design, and the research question.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="tool_descriptives_visualizer.html">
+        <span class="tool-icon">▥</span>
+        <div class="tool-info">
+          <h3>Descriptive Statistics Visualizer</h3>
+          <p>Explore how mean, median, mode, range, and standard deviation describe different data distributions.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="tool_pvalue_interpreter.html">
+        <span class="tool-icon">%</span>
+        <div class="tool-info">
+          <h3>p-Value Interpreter</h3>
+          <p>Enter a p-value and explore what statistical significance means when interpreting research findings.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="tool_correlation.html">
+        <span class="tool-icon">↗</span>
+        <div class="tool-info">
+          <h3>Correlation Tool</h3>
+          <p>Explore relationships between variables and interpret the direction and strength of correlations.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="test_chi.html">
+        <span class="tool-icon">χ²</span>
+        <div class="tool-info">
+          <h3>Chi-Square Test</h3>
+          <p>Explore how chi-square tests evaluate associations between categorical variables.</p>
+        </div>
+      </a>
+
+      <a class="tool-row" href="test_ttest.html">
+        <span class="tool-icon">t</span>
+        <div class="tool-info">
+          <h3>t-Test Tool</h3>
+          <p>Explore t-tests for comparing group means and evaluating differences between conditions.</p>
+        </div>
+      </a>
+
     </div>
 
-    <div class="filters" aria-label="Filter articles">
-      <button class="filter active" data-filter="all">ALL ARTICLES</button>
-      <button class="filter" data-filter="foundations">FOUNDATIONS</button>
-      <button class="filter" data-filter="statistics">STATISTICS</button>
-      <button class="filter" data-filter="analysis">ANALYSIS</button>
-    </div>
+  </section>
 
-  </div>
-
-  <!-- ARTICLE LIST -->
-
-  <div class="resource-list" id="articleCards">
-
-    <a class="resource-row article-card"
-       data-category="foundations"
-       href="article_defining_science.html">
-
-      <span class="resource-index">01</span>
-
-      <div class="resource-info">
-        <h3>Scientific Research</h3>
-        <p>
-          Research questions, scientific inquiry, variables,
-          evidence, and the logic of research design.
-        </p>
-      </div>
-
-      <span class="resource-category">Foundations</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="foundations"
-       href="article_research_designs.html">
-
-      <span class="resource-index">02</span>
-
-      <div class="resource-info">
-        <h3>Research Designs</h3>
-        <p>Explore different approaches to designing research studies.</p>
-      </div>
-
-      <span class="resource-category">Foundations</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="foundations"
-       href="article_data_types.html">
-
-      <span class="resource-index">03</span>
-
-      <div class="resource-info">
-        <h3>Data Types</h3>
-        <p>Learn about different types of data and how variables are measured.</p>
-      </div>
-
-      <span class="resource-category">Foundations</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="statistics"
-       href="article_data_cleaning.html">
-
-      <span class="resource-index">04</span>
-
-      <div class="resource-info">
-        <h3>Data Cleaning</h3>
-        <p>Understand how to identify and address data quality issues before analysis.</p>
-      </div>
-
-      <span class="resource-category">Statistics</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="statistics"
-       href="article_descriptive_statistics.html">
-
-      <span class="resource-index">05</span>
-
-      <div class="resource-info">
-        <h3>Descriptive Statistics</h3>
-        <p>
-          Understand distributions, central tendency, variability,
-          and how to summarize a dataset.
-        </p>
-      </div>
-
-      <span class="resource-category">Statistics</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="statistics"
-       href="article_inferentials.html">
-
-      <span class="resource-index">06</span>
-
-      <div class="resource-info">
-        <h3>Inferential Statistics</h3>
-        <p>
-          Learn how samples inform conclusions about populations,
-          including hypothesis testing and confidence intervals.
-        </p>
-      </div>
-
-      <span class="resource-category">Statistics</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="analysis"
-       href="test_chi.html">
-
-      <span class="resource-index">07</span>
-
-      <div class="resource-info">
-        <h3>Chi-Squared Tests</h3>
-        <p>
-          Examine associations between categorical variables
-          using observed and expected frequencies.
-        </p>
-      </div>
-
-      <span class="resource-category">Analysis</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="analysis"
-       href="articles/correlations.html">
-
-      <span class="resource-index">08</span>
-
-      <div class="resource-info">
-        <h3>Correlations</h3>
-        <p>
-          Explore the direction and strength of relationships
-          between variables—and what correlation cannot tell us.
-        </p>
-      </div>
-
-      <span class="resource-category">Analysis</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="analysis"
-       href="test_ttest.html">
-
-      <span class="resource-index">09</span>
-
-      <div class="resource-info">
-        <h3>T-Tests</h3>
-        <p>
-          Understand comparisons between means, independent
-          and paired designs, assumptions, and effect sizes.
-        </p>
-      </div>
-
-      <span class="resource-category">Analysis</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-
-    <a class="resource-row article-card"
-       data-category="analysis"
-       href="articles/correlations.html">
-
-      <span class="resource-index">10</span>
-
-      <div class="resource-info">
-        <h3>Regression</h3>
-        <p>
-          Explore how regression examines relationships between
-          predictors and an outcome variable.
-        </p>
-      </div>
-
-      <span class="resource-category">Analysis</span>
-      <span class="resource-link">READ ARTICLE <span>→</span></span>
-    </a>
-
-  </div>
-
-  <div class="empty-state" id="emptyState">
-    No articles match your search. Try another keyword or category.
-  </div>
-
-</section>
-
-
-<!-- INTERACTIVE TOOLS -->
-
-<section class="section tools-section" id="tools">
-
-  <div class="section-head">
-    <div>
-      <div class="eyebrow">03 / LEARN BY DOING</div>
-      <h2>Interactive tools.</h2>
-    </div>
-
-    <p>
-      Use these guided resources to explore research decisions,
-      understand statistical results, and practice interpreting evidence.
-    </p>
-  </div>
-
-
-  <div class="resource-list">
-
-    <a class="tool-row" href="tool_hypothesis_writer.html">
-
-      <span class="tool-icon">⌕</span>
-
-      <div class="tool-info">
-        <h3>Hypothesis Writer</h3>
-        <p>
-          Work through the components of a focused, researchable
-          question and identify the variables involved.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_descriptives_visualizer.html">
-
-      <span class="tool-icon">±</span>
-
-      <div class="tool-info">
-        <h3>Descriptive Statistics Visualizer</h3>
-        <p>
-          Explore how mean, median, mode, range, and standard
-          deviation describe different datasets.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_data_type_identifier.html">
-
-      <span class="tool-icon">▥</span>
-
-      <div class="tool-info">
-        <h3>Variables &amp; Measurement Guide</h3>
-        <p>
-          Explore variable types, levels of measurement,
-          and how these choices shape an analysis.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_stat_selector.html">
-
-      <span class="tool-icon">⌘</span>
-
-      <div class="tool-info">
-        <h3>Statistical Test Selector</h3>
-        <p>
-          Use the research question, variable types, and study
-          design to identify a suitable statistical test.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_research_design_selector.html">
-
-      <span class="tool-icon">▤</span>
-
-      <div class="tool-info">
-        <h3>Research Design Selector</h3>
-        <p>
-          Explore research design options and identify
-          an appropriate approach for a study.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_correlation.html">
-
-      <span class="tool-icon">∿</span>
-
-      <div class="tool-info">
-        <h3>Correlation Explorer</h3>
-        <p>
-          Visualize positive, negative, and near-zero relationships
-          and practice interpreting correlation coefficients.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-
-    <a class="tool-row" href="tool_pvalue_interpreter.html">
-
-      <span class="tool-icon">±</span>
-
-      <div class="tool-info">
-        <h3>Statistical Results Interpreter</h3>
-        <p>
-          Practice translating statistical output into clear,
-          accurate language about findings and uncertainty.
-        </p>
-      </div>
-
-      <span class="tool-link">OPEN TOOL →</span>
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- CANVAS CALLOUT -->
-
-<section class="callout">
-
-  <div>
-    <h2>Ready to work on your course?</h2>
-
-    <p>
-      Weekly learning instructions, assignment details, due dates,
-      grades, and submissions are located in SLU Canvas.
-    </p>
-  </div>
-
-  <a class="primary-button" href="https://slu.instructure.com/">
-    GO TO CANVAS ↗
-  </a>
-
-</section>
-
+</div>
 
 <!-- FOOTER -->
 
 <footer class="footer">
 
-  <div>
-    <h3>AA 5221 · Applied Analytics &amp; Research Methods I</h3>
-    <p>Saint Louis University · School for Professional Studies</p>
-  </div>
+  <p>Dr. Falak Saffaf · Assistant Professor</p>
 
-  <div class="footer-links">
-    <a href="#about">ABOUT</a>
-    <a href="#articles">ARTICLES</a>
-    <a href="#tools">TOOLS</a>
-    <a href="https://slu.instructure.com/">CANVAS ↗</a>
+  <div class="university">
+    SAINT LOUIS UNIVERSITY · SCHOOL FOR PROFESSIONAL STUDIES
   </div>
 
 </footer>
-
-
-<!-- ARTICLE SEARCH AND FILTER FUNCTIONALITY -->
-
-<script>
-
-const searchInput = document.getElementById('articleSearch');
-
-const filters = [
-  ...document.querySelectorAll('.filter')
-];
-
-const articleRows = [
-  ...document.querySelectorAll('.article-card')
-];
-
-const emptyState = document.getElementById('emptyState');
-
-let activeFilter = 'all';
-
-
-function updateArticles() {
-
-  const term = searchInput.value.trim().toLowerCase();
-
-  let visible = 0;
-
-  articleRows.forEach(row => {
-
-    const categoryMatch =
-      activeFilter === 'all' ||
-      row.dataset.category === activeFilter;
-
-    const textMatch =
-      row.innerText.toLowerCase().includes(term);
-
-    const show = categoryMatch && textMatch;
-
-    row.style.display = show ? 'grid' : 'none';
-
-    if (show) visible++;
-
-  });
-
-  emptyState.style.display =
-    visible ? 'none' : 'block';
-
-}
-
-
-filters.forEach(button => {
-
-  button.addEventListener('click', () => {
-
-    filters.forEach(item =>
-      item.classList.remove('active')
-    );
-
-    button.classList.add('active');
-
-    activeFilter = button.dataset.filter;
-
-    updateArticles();
-
-  });
-
-});
-
-
-searchInput.addEventListener('input', updateArticles);
-
-</script>
 
 </body>
 </html>
