@@ -113,8 +113,8 @@ button, input {
 
 .resource-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 45px;
   max-width: 1500px;
   margin: 0 auto;
   padding: 65px 7%;
@@ -205,40 +205,55 @@ button, input {
   line-height: 1.7;
 }
 
-/* INTERACTIVE TOOLS */
+/* INTERACTIVE TOOLS - SQUARE TILES */
 
 .tools-section {
   background: transparent;
 }
 
 .tools-section .resource-list {
-  border-top: 1px solid var(--line);
+  border: none;
 }
 
-.tool-row {
+.tool-grid {
   display: grid;
-  grid-template-columns: 38px minmax(0,1fr);
-  align-items: center;
-  gap: 14px;
-  padding: 22px 10px;
-  border-bottom: 1px solid var(--line);
-  transition: background .2s, padding .2s;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
 }
 
-.tool-row:hover {
+.tool-tile {
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 14px;
   background: #fff;
-  padding-left: 16px;
-  padding-right: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+}
+
+.tool-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--bright-blue);
+  box-shadow: 0 8px 22px rgba(23, 74, 115, .09);
+  background: #fff;
 }
 
 .tool-icon {
-  width: 36px;
-  height: 36px;
+  width: 49px;
+  height: 49px;
   display: grid;
   place-items: center;
   background: var(--pale-blue);
   color: var(--blue);
-  font-size: 19px;
+  font-size: 25px;
+  margin-bottom: 17px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .tool-info {
@@ -246,16 +261,22 @@ button, input {
 }
 
 .tool-info h3 {
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--navy);
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 7px;
 }
 
 .tool-info p {
-  font-size: 11px;
+  font-size: 10px;
   color: var(--muted);
-  line-height: 1.7;
+  line-height: 1.55;
+}
+
+.tool-tile:focus-visible {
+  outline: 3px solid var(--bright-blue);
+  outline-offset: 3px;
 }
 
 /* FOOTER */
@@ -283,8 +304,26 @@ button, input {
 
 /* RESPONSIVE DESIGN */
 
-@media(max-width:850px) {
+@media(max-width:1000px) {
+  .resource-columns {
+    gap: 28px;
+    padding: 55px 5%;
+  }
 
+  .tool-grid {
+    gap: 11px;
+  }
+
+  .tool-tile {
+    padding: 12px 9px;
+  }
+
+  .tool-info p {
+    font-size: 9px;
+  }
+}
+
+@media(max-width:850px) {
   .navbar {
     padding: 15px 5%;
     align-items: flex-start;
@@ -305,10 +344,21 @@ button, input {
   .section-head {
     min-height: auto;
   }
+
+  .tool-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tool-tile {
+    padding: 12px;
+  }
+
+  .tool-info p {
+    display: none;
+  }
 }
 
 @media(max-width:560px) {
-
   .navbar {
     flex-direction: column;
   }
@@ -331,15 +381,33 @@ button, input {
     font-size: 32px;
   }
 
-  .resource-row,
-  .tool-row {
+  .resource-row {
     padding: 18px 5px;
     gap: 12px;
   }
 
-  .resource-info h3,
-  .tool-info h3 {
+  .resource-info h3 {
     font-size: 13px;
+  }
+
+  .tool-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tool-tile {
+    padding: 15px 10px;
+  }
+
+  .tool-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .tool-info h3 {
+    font-size: 12px;
   }
 
   .footer {
@@ -362,11 +430,11 @@ button, input {
       <div class="brand-sub">Saint Louis University</div>
     </div>
   </a>
-<div class="nav-links">
-  <a href="https://www.slu.edu/registrar/calendars/sps-calendar.php">SPS CALENDAR</a>
-  <a href="https://slu.instructure.com/">CANVAS</a>
-  </div>
 
+  <div class="nav-links">
+    <a href="https://www.slu.edu/registrar/calendars/sps-calendar.php">SPS CALENDAR</a>
+    <a href="https://slu.instructure.com/">CANVAS</a>
+  </div>
 </nav>
 
 <!-- TWO-COLUMN RESOURCE LIBRARY -->
@@ -435,8 +503,8 @@ button, input {
           <p>Understand how researchers use samples to draw conclusions about populations and evaluate statistical evidence.</p>
         </div>
       </a>
-    </div>
 
+    </div>
   </section>
 
   <!-- RIGHT COLUMN: INTERACTIVE TOOLS -->
@@ -452,74 +520,73 @@ button, input {
       </p>
     </div>
 
-    <div class="resource-list">
+    <div class="tool-grid">
 
-      <a class="tool-row" href="tool_data_type_identifier.html">
+      <a class="tool-tile" href="tool_data_type_identifier.html">
         <span class="tool-icon">◈</span>
         <div class="tool-info">
           <h3>Data Type Identifier</h3>
-          <p>Identify whether variables are categorical or continuous and determine their measurement characteristics.</p>
+          <p>Identify variable types and measurement characteristics.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_research_design_selector.html">
+      <a class="tool-tile" href="tool_research_design_selector.html">
         <span class="tool-icon">⌘</span>
         <div class="tool-info">
           <h3>Research Design Selector</h3>
-          <p>Explore research designs based on the structure of a research question and the relationships being investigated.</p>
+          <p>Explore research designs and study structures.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_hypothesis_writer.html">
+      <a class="tool-tile" href="tool_hypothesis_writer.html">
         <span class="tool-icon">✎</span>
         <div class="tool-info">
           <h3>Hypothesis Builder</h3>
-          <p>Develop research and null hypotheses that align with research questions and proposed statistical analyses.</p>
+          <p>Develop research and null hypotheses.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_stat_selector.html">
+      <a class="tool-tile" href="tool_stat_selector.html">
         <span class="tool-icon">▤</span>
         <div class="tool-info">
           <h3>Statistical Test Selector</h3>
-          <p>Identify an appropriate statistical test based on variable types, research design, and the research question.</p>
+          <p>Identify an appropriate statistical test.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_descriptives_visualizer.html">
+      <a class="tool-tile" href="tool_descriptives_visualizer.html">
         <span class="tool-icon">▥</span>
         <div class="tool-info">
           <h3>Descriptive Statistics Visualizer</h3>
-          <p>Explore how mean, median, mode, range, and standard deviation describe different data distributions.</p>
+          <p>Explore measures and data distributions.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_pvalue_interpreter.html">
+      <a class="tool-tile" href="tool_pvalue_interpreter.html">
         <span class="tool-icon">%</span>
         <div class="tool-info">
           <h3>p-Value Interpreter</h3>
-          <p>Enter a p-value and explore what statistical significance means when interpreting research findings.</p>
+          <p>Interpret p-values and statistical significance.</p>
         </div>
       </a>
 
-      <a class="tool-row" href="tool_correlation.html">
+      <a class="tool-tile" href="tool_correlation.html">
         <span class="tool-icon">↗</span>
         <div class="tool-info">
           <h3>Correlation Tool</h3>
-          <p>Explore relationships between variables and interpret the direction and strength of correlations.</p>
+          <p>Explore the direction and strength of relationships.</p>
         </div>
       </a>
-      
-      <a class="tool-row" href="tool_matching.html">
+
+      <a class="tool-tile" href="tool_matching.html">
         <span class="tool-icon">t</span>
         <div class="tool-info">
-          <h3>Test & Design Matching</h3>
-          <p>Match the research design with the correct inferential test.</p>
+          <h3>Test &amp; Design Matching</h3>
+          <p>Match research designs with inferential tests.</p>
         </div>
       </a>
 
     </div>
-
   </section>
 
 </div>
@@ -527,13 +594,11 @@ button, input {
 <!-- FOOTER -->
 
 <footer class="footer">
-
   <p>Dr. Falak Saffaf · Assistant Professor</p>
 
   <div class="university">
     SAINT LOUIS UNIVERSITY · SCHOOL FOR PROFESSIONAL STUDIES
   </div>
-
 </footer>
 
 </body>
