@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +23,6 @@
   --light-blue: #eef6fc;
   --blue-border: #c9dfef;
   --soft-gray: #f6f8fa;
-  --success-text: #174a73;
 }
 
 *,
@@ -141,6 +141,10 @@ h1 {
   border-radius: 12px;
 }
 
+.input-area + .input-area {
+  margin-top: 15px;
+}
+
 .input-label {
   display: block;
   margin-bottom: 9px;
@@ -178,6 +182,13 @@ h1 {
   font-weight: 400;
 }
 
+select.p-value-input {
+  appearance: auto;
+  cursor: pointer;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
 .input-hint {
   margin: 9px 0 0;
   color: var(--muted);
@@ -190,6 +201,17 @@ h1 {
   color: #a33b3b;
   font-size: 0.86rem;
   font-weight: 600;
+}
+
+.test-description {
+  margin-top: 14px;
+  padding: 13px 15px;
+  color: #536577;
+  background: var(--light-blue);
+  border: 1px solid var(--blue-border);
+  border-radius: 9px;
+  font-size: 0.88rem;
+  line-height: 1.7;
 }
 
 .result {
@@ -338,26 +360,60 @@ h1 {
 
 <body>
 <main class="wrapper">
+
   <header class="page-header">
     <div class="eyebrow">AA 5221 · Applied Analytics and Research Methods I</div>
     <h1>p-Value Interpreter</h1>
     <p class="page-description">
-      Enter the p-value from your statistical test to determine whether the result
-      is statistically significant at the .05 significance level.
+      Select the type of statistical test you performed and enter
+      its p-value. The interpreter will explain what the result
+      means based on the purpose of that test.
     </p>
   </header>
 
   <section class="panel" aria-labelledby="entry-heading">
     <div class="panel-content">
-      <p class="section-kicker">01 / Enter your result</p>
-      <h2 class="section-title" id="entry-heading">What is your obtained p-value?</h2>
+
+      <p class="section-kicker">01 / Identify your test</p>
+      <h2 class="section-title" id="entry-heading">What are you interpreting?</h2>
       <p class="section-description">
-        Type the p-value reported in your statistical output. The interpretation
-        will update automatically.
+        Different statistical tests answer different questions.
+        Select your test type to receive the appropriate interpretation.
+      </p>
+
+      <div class="input-area">
+        <label class="input-label" for="testType">
+          Type of statistical test
+        </label>
+
+        <select class="p-value-input" id="testType">
+          <option value="inferential">Inferential test</option>
+          <option value="shapiro">Shapiro-Wilk test (normality)</option>
+          <option value="levene">Levene's test (homogeneity of variance)</option>
+          <option value="effect">Effect size significance test</option>
+          <option value="other">Other statistical test</option>
+        </select>
+
+        <div class="test-description" id="testDescription">
+          Determines whether the results provide sufficient statistical
+          evidence against the null hypothesis.
+        </div>
+      </div>
+
+      <p class="section-kicker" style="margin-top: 28px;">
+        02 / Enter your result
+      </p>
+
+      <h2 class="section-title">What is your obtained p-value?</h2>
+
+      <p class="section-description">
+        Type the p-value reported in your statistical output.
+        The interpretation will update automatically.
       </p>
 
       <div class="input-area">
         <label class="input-label" for="pValue">Your p-value</label>
+
         <div class="input-row">
           <input
             class="p-value-input"
@@ -372,30 +428,50 @@ h1 {
             aria-describedby="inputHint inputError"
           />
         </div>
-        <p class="input-hint" id="inputHint">Enter a number from 0 to 1 (for example, 0.032 or .071).</p>
-        <p class="input-error" id="inputError" role="alert">Enter a valid p-value between 0 and 1.</p>
+
+        <p class="input-hint" id="inputHint">
+          Enter a number from 0 to 1 (for example, 0.032 or .071).
+        </p>
+
+        <p class="input-error" id="inputError" role="alert">
+          Enter a valid p-value between 0 and 1.
+        </p>
       </div>
 
-      <section id="result" class="result" aria-live="polite" aria-atomic="true">
+      <section
+        id="result"
+        class="result"
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <div class="result-heading">
           <h2 id="resultTitle">Interpretation</h2>
           <span class="status" id="resultStatus"></span>
         </div>
+
         <p class="result-intro" id="resultSubtitle"></p>
+
         <div class="result-items" id="resultList"></div>
+
         <div class="guidance" id="guidance"></div>
       </section>
 
       <p class="footer-note">
-        Decision rule: compare the obtained p-value with α = .05. A p-value exactly
-        equal to .05 is not below the .05 threshold.
+        Decision rule: compare the obtained p-value with α = .05.
+        A p-value exactly equal to .05 is not below the .05 threshold.
+        Interpret the result in the context of the statistical test
+        being performed.
       </p>
+
     </div>
   </section>
 </main>
 
 <script>
 const pValueInput = document.getElementById("pValue");
+const testType = document.getElementById("testType");
+const testDescription = document.getElementById("testDescription");
+
 const result = document.getElementById("result");
 const resultTitle = document.getElementById("resultTitle");
 const resultStatus = document.getElementById("resultStatus");
@@ -403,6 +479,23 @@ const resultSubtitle = document.getElementById("resultSubtitle");
 const resultList = document.getElementById("resultList");
 const guidance = document.getElementById("guidance");
 const inputError = document.getElementById("inputError");
+
+const testDescriptions = {
+  inferential:
+    "Determines whether the results provide sufficient statistical evidence against the null hypothesis. Examples include t-tests, ANOVA, chi-square tests, and correlation tests.",
+
+  shapiro:
+    "Tests whether the sample data significantly deviate from a normal distribution. A significant result suggests that the normality assumption may not be satisfied.",
+
+  levene:
+    "Tests whether the variances of two or more groups are significantly different. A significant result suggests that the homogeneity of variance assumption may not be satisfied.",
+
+  effect:
+    "Tests whether an effect or population parameter differs significantly from zero (or another specified null value). The p-value evaluates statistical evidence, not the magnitude of the effect.",
+
+  other:
+    "Provides a general interpretation of statistical significance. The specific meaning of a significant result depends on the null and alternative hypotheses of your test."
+};
 
 function clearResult() {
   result.style.display = "none";
@@ -417,59 +510,252 @@ function addResultItem(message) {
   resultList.appendChild(item);
 }
 
+function updateTestType() {
+  testDescription.textContent = testDescriptions[testType.value];
+  interpretPValue();
+}
+
 function interpretPValue() {
   const rawValue = pValueInput.value.trim();
 
+  clearResult();
+
   if (rawValue === "") {
-    clearResult();
     return;
   }
 
   const pValue = Number(rawValue);
 
   if (!Number.isFinite(pValue) || pValue < 0 || pValue > 1) {
-    clearResult();
     inputError.style.display = "block";
     return;
   }
 
-  inputError.style.display = "none";
   resultList.innerHTML = "";
 
-  const formattedP = pValue.toFixed(4).replace(/^0/, "");
+  const formattedP = pValue < 0.0001
+    ? "< .0001"
+    : pValue.toFixed(4).replace(/^0/, "");
 
-  if (pValue < 0.05) {
-    result.className = "result sig";
-    resultTitle.textContent = "Statistically Significant";
-    resultStatus.textContent = "p < .05";
-    resultSubtitle.textContent =
-      `Your p-value is ${formattedP}, which is less than .05. The result is statistically significant at the .05 level.`;
+  const significant = pValue < 0.05;
+  const selectedTest = testType.value;
 
-    addResultItem("Reject the null hypothesis.");
-    addResultItem("The results are statistically significant.");
-    addResultItem("The findings provide evidence in favor of the alternative hypothesis.");
+  result.className = significant
+    ? "result sig"
+    : "result nonsig";
 
-    guidance.innerHTML =
-      "<strong>Next step:</strong> Report and interpret an appropriate effect size alongside your statistical test results. Statistical significance and effect size describe different aspects of a finding.";
-  } else {
-    result.className = "result nonsig";
-    resultTitle.textContent = "Not Statistically Significant";
-    resultStatus.textContent = "p ≥ .05";
-    resultSubtitle.textContent =
-      `Your p-value is ${formattedP}, which is greater than or equal to .05. The result is not statistically significant at the .05 level.`;
+  resultStatus.textContent = significant
+    ? "p < .05"
+    : "p ≥ .05";
 
-    addResultItem("Fail to reject the null hypothesis.");
-    addResultItem("The results are not statistically significant.");
-    addResultItem("The analysis does not provide sufficient evidence to support the alternative hypothesis.");
+  // SHAPIRO-WILK TEST
 
-    guidance.innerHTML =
-      "<strong>Important:</strong> A non-significant result does not prove that the null hypothesis is true. Effect sizes can still be informative and should not be withheld solely because a result is not statistically significant.";
+  if (selectedTest === "shapiro") {
+
+    if (significant) {
+      resultTitle.textContent = "Evidence of Non-Normality";
+
+      resultSubtitle.textContent =
+        `Your Shapiro-Wilk p-value is ${formattedP}. The result is statistically significant.`;
+
+      addResultItem(
+        "Reject the null hypothesis of normality."
+      );
+
+      addResultItem(
+        "There is evidence that the data deviate significantly from a normal distribution."
+      );
+
+      addResultItem(
+        "The normality assumption may not be satisfied."
+      );
+
+      guidance.innerHTML =
+        "<strong>Next step:</strong> Examine a histogram or Q-Q plot to evaluate the nature and extent of the deviation. Consider whether your planned analysis is robust to this deviation. A significant Shapiro-Wilk result does not automatically mean you must use a nonparametric test.";
+
+    } else {
+      resultTitle.textContent = "No Significant Evidence of Non-Normality";
+
+      resultSubtitle.textContent =
+        `Your Shapiro-Wilk p-value is ${formattedP}. The result is not statistically significant.`;
+
+      addResultItem(
+        "Fail to reject the null hypothesis of normality."
+      );
+
+      addResultItem(
+        "There is insufficient evidence to conclude that the data deviate from a normal distribution."
+      );
+
+      addResultItem(
+        "The normality assumption is not rejected based on this test."
+      );
+
+      guidance.innerHTML =
+        "<strong>Important:</strong> A nonsignificant result does not prove that the data are perfectly normally distributed. Also consider sample size and visual inspection of the distribution.";
+    }
+
+  }
+
+  // LEVENE'S TEST
+
+  else if (selectedTest === "levene") {
+
+    if (significant) {
+      resultTitle.textContent = "Unequal Variances";
+
+      resultSubtitle.textContent =
+        `Your Levene's test p-value is ${formattedP}. The result is statistically significant.`;
+
+      addResultItem(
+        "Reject the null hypothesis of equal variances."
+      );
+
+      addResultItem(
+        "There is evidence that the group variances differ significantly."
+      );
+
+      addResultItem(
+        "The homogeneity of variance assumption may not be satisfied."
+      );
+
+      guidance.innerHTML =
+        "<strong>Next step:</strong> For an independent-samples comparison of two means, consider Welch's t-test rather than the equal-variances Student's t-test. For other analyses, select an appropriate method that accounts for unequal variances.";
+
+    } else {
+      resultTitle.textContent = "No Significant Difference in Variances";
+
+      resultSubtitle.textContent =
+        `Your Levene's test p-value is ${formattedP}. The result is not statistically significant.`;
+
+      addResultItem(
+        "Fail to reject the null hypothesis of equal variances."
+      );
+
+      addResultItem(
+        "There is insufficient evidence that the group variances differ."
+      );
+
+      addResultItem(
+        "The homogeneity of variance assumption is not rejected based on this test."
+      );
+
+      guidance.innerHTML =
+        "<strong>Important:</strong> A nonsignificant result does not prove that variances are identical. It indicates that the test did not detect a statistically significant difference in variances.";
+    }
+
+  }
+
+  // EFFECT SIZE SIGNIFICANCE TEST
+
+  else if (selectedTest === "effect") {
+
+    if (significant) {
+      resultTitle.textContent = "Statistically Significant Effect";
+
+      resultSubtitle.textContent =
+        `Your p-value is ${formattedP}. The test of the effect is statistically significant.`;
+
+      addResultItem(
+        "Reject the null hypothesis that the population effect equals zero (or the specified null value)."
+      );
+
+      addResultItem(
+        "There is statistical evidence that the population effect differs from the specified null value."
+      );
+
+      addResultItem(
+        "The result provides evidence that an effect or relationship exists."
+      );
+
+      guidance.innerHTML =
+        "<strong>Next step:</strong> Examine the effect size estimate and its confidence interval to understand the magnitude and precision of the effect. Statistical significance does not automatically mean that the effect is large or practically important.";
+
+    } else {
+      resultTitle.textContent = "No Statistically Significant Effect";
+
+      resultSubtitle.textContent =
+        `Your p-value is ${formattedP}. The test of the effect is not statistically significant.`;
+
+      addResultItem(
+        "Fail to reject the null hypothesis that the population effect equals zero (or the specified null value)."
+      );
+
+      addResultItem(
+        "There is insufficient statistical evidence that the population effect differs from the specified null value."
+      );
+
+      addResultItem(
+        "The analysis does not establish that an effect or relationship exists."
+      );
+
+      guidance.innerHTML =
+        "<strong>Important:</strong> A nonsignificant result does not prove that the effect is zero. Examine the estimated effect size and confidence interval. The study may have insufficient statistical power to detect an effect.";
+    }
+
+  }
+
+  // INFERENTIAL TEST OR OTHER STATISTICAL TEST
+
+  else {
+
+    if (significant) {
+      resultTitle.textContent = "Statistically Significant";
+
+      resultSubtitle.textContent =
+        `Your p-value is ${formattedP}, which is less than .05. The result is statistically significant at the .05 level.`;
+
+      addResultItem(
+        "Reject the null hypothesis."
+      );
+
+      addResultItem(
+        "The results are statistically significant."
+      );
+
+      addResultItem(
+        "The findings provide evidence against the null hypothesis."
+      );
+
+      guidance.innerHTML =
+        "<strong>Next step:</strong> Report and interpret an appropriate effect size alongside your statistical test results. Statistical significance and effect size describe different aspects of a finding.";
+
+    } else {
+      resultTitle.textContent = "Not Statistically Significant";
+
+      resultSubtitle.textContent =
+        `Your p-value is ${formattedP}, which is greater than or equal to .05. The result is not statistically significant at the .05 level.`;
+
+      addResultItem(
+        "Fail to reject the null hypothesis."
+      );
+
+      addResultItem(
+        "The results are not statistically significant."
+      );
+
+      addResultItem(
+        "The analysis does not provide sufficient evidence against the null hypothesis."
+      );
+
+      guidance.innerHTML =
+        "<strong>Important:</strong> A nonsignificant result does not prove that the null hypothesis is true. Effect sizes can still be informative and should not be disregarded solely because a result is not statistically significant.";
+    }
+
   }
 
   result.style.display = "block";
 }
 
+// EVENT LISTENERS
+
+testType.addEventListener("change", updateTestType);
 pValueInput.addEventListener("input", interpretPValue);
+
+// INITIAL DISPLAY
+
+updateTestType();
 </script>
+
 </body>
 </html>
