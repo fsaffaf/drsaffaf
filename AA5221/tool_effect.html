@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Effect Size Visualizer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0e68b3;--blue-dark:#174a73;--blue-pale:#f1f7fc;--orange:#e67e22;--ink:#243447;--muted:#64748b;--line:#dce5ed;--bg:#f4f7fa;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 22px 48px}
+header{margin-bottom:22px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+h1,h2,h3{font-family:Manrope,sans-serif;margin:0;color:var(--blue-dark)}
+h1{font-size:clamp(27px,4vw,38px);letter-spacing:-.04em}
+.intro{max-width:780px;color:#536477;margin:9px 0 0;font-size:15px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:21px;margin-top:17px;box-shadow:0 2px 8px rgba(23,74,115,.035)}
+.panel-title{font:700 17px Manrope,sans-serif;color:var(--blue-dark);margin-bottom:5px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 15px}
+.mode-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.mode-btn,.preset{border:1px solid #cbd9e5;background:#fff;color:var(--blue-dark);border-radius:9px;padding:9px 15px;font:700 13px "DM Sans";cursor:pointer;transition:.15s}
+.mode-btn.active,.preset.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.mode-btn:hover,.preset:hover{border-color:var(--blue)}
+.presets{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 0}
+.preset span{display:block;font-size:11px;font-weight:500;opacity:.8;margin-top:2px}
+.visual-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.legend{display:flex;gap:17px;flex-wrap:wrap;font-size:12px;color:#526477}
+.key{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-wrap{margin-top:7px}
+.axis{stroke:#aebdca;stroke-width:1}
+.gridline{stroke:#e8eef3;stroke-width:1;stroke-dasharray:3 5}
+.curve1{fill:rgba(14,104,179,.22);stroke:var(--blue);stroke-width:2.8}
+.curve2{fill:rgba(230,126,34,.20);stroke:var(--orange);stroke-width:2.8}
+.meanline1{stroke:var(--blue);stroke-width:1.7;stroke-dasharray:5 4}
+.meanline2{stroke:var(--orange);stroke-width:1.7;stroke-dasharray:5 4}
+.axis-label{font:12px "DM Sans";fill:#64748b}
+.mean-label{font:700 12px "DM Sans"}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.control{background:#f8fafc;border:1px solid #e5edf3;border-radius:11px;padding:14px}
+.control-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.control label{font-weight:700;font-size:13px;color:#334b60}
+.value{font:800 15px Manrope;color:var(--blue);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer}
+.range-labels{display:flex;justify-content:space-between;color:#8291a0;font-size:10px;margin-top:2px}
+.help{font-size:11px;color:#718096;margin-top:7px;min-height:30px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}
+.metric{background:#f7fafc;border:1px solid #e5edf3;border-radius:10px;padding:13px}
+.metric .k{font-size:11px;color:#64748b;font-weight:600}
+.metric .v{font:800 22px Manrope;color:var(--blue-dark);margin-top:3px;font-variant-numeric:tabular-nums}
+.metric .note{font-size:10px;color:#7b8997;margin-top:2px}
+.interpret{background:var(--blue-pale);border-left:4px solid var(--blue);padding:14px 16px;border-radius:8px;margin-top:15px;font-size:13px;color:#34516b}
+.formula{font-family:Manrope,sans-serif;font-size:17px;font-weight:700;color:var(--blue-dark);text-align:center;padding:14px;background:#f8fafc;border-radius:9px;margin-top:12px}
+.learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.callout{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.callout h3{font-size:14px;margin-bottom:5px}
+.callout p{font-size:12px;color:#5d6d7d;margin:0}
+.disclaimer{font-size:11px;color:#718096;margin-top:12px}
+@media(max-width:760px){.controls{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.learning-grid{grid-template-columns:1fr}.wrap{padding:22px 14px 35px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Applied Analytics · Interactive Learning Tool</div>
+  <h1>Effect Size Visualizer</h1>
+  <p class="intro">Explore how the distance between two group means and the variability within each group shape the magnitude of an effect. Start with guided examples, then experiment with the distributions yourself.</p>
+  <div class="mode-row" role="group" aria-label="Visualization mode">
+    <button class="mode-btn active" id="guidedMode" type="button">Guided examples</button>
+    <button class="mode-btn" id="experimentMode" type="button">Experiment mode</button>
+  </div>
+</header>
+
+<section class="panel" id="guidedPanel">
+  <div class="panel-title">Explore conventional Cohen's d examples</div>
+  <p class="sub">Choose an example to see how the distributions overlap. These are illustrative reference points, not universal cutoffs for practical importance.</p>
+  <div class="presets">
+    <button class="preset" data-d=".2" type="button">Small effect <span>Cohen's d = 0.20</span></button>
+    <button class="preset active" data-d=".5" type="button">Medium effect <span>Cohen's d = 0.50</span></button>
+    <button class="preset" data-d=".8" type="button">Large effect <span>Cohen's d = 0.80</span></button>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="visual-head">
+    <div>
+      <div class="panel-title">Two-group distributions</div>
+      <p class="sub" style="margin-bottom:0">Each curve represents the distribution of scores within a group.</p>
+    </div>
+    <div class="legend">
+      <span class="key"><i class="dot" style="background:#0e68b3"></i>Group 1 · Control</span>
+      <span class="key"><i class="dot" style="background:#e67e22"></i>Group 2 · Treatment</span>
+    </div>
+  </div>
+  <div class="chart-wrap">
+    <svg id="chart" viewBox="0 0 900 360" role="img" aria-label="Overlapping normal distributions for two groups">
+      <defs><clipPath id="plotClip"><rect x="55" y="25" width="815" height="275"/></clipPath></defs>
+      <g id="grid"></g>
+      <g clip-path="url(#plotClip)">
+        <path id="area1" class="curve1"></path>
+        <path id="area2" class="curve2"></path>
+        <line id="mean1line" class="meanline1" y1="25" y2="300"></line>
+        <line id="mean2line" class="meanline2" y1="25" y2="300"></line>
+      </g>
+      <line class="axis" x1="55" y1="300" x2="870" y2="300"></line>
+      <text x="462" y="345" text-anchor="middle" class="axis-label">Observed score</text>
+      <text x="18" y="160" text-anchor="middle" transform="rotate(-90 18 160)" class="axis-label">Relative frequency</text>
+      <text id="mean1label" y="20" class="mean-label" fill="#0e68b3"></text>
+      <text id="mean2label" y="20" class="mean-label" fill="#e67e22"></text>
+      <g id="ticks"></g>
+    </svg>
+  </div>
+  <div class="metrics">
+    <div class="metric"><div class="k">Mean difference</div><div class="v" id="diffOut">5.0</div><div class="note">Group 2 − Group 1</div></div>
+    <div class="metric"><div class="k">Pooled SD</div><div class="v" id="sdOut">10.0</div><div class="note">Within-group variability</div></div>
+    <div class="metric"><div class="k">Cohen's d</div><div class="v" id="dOut">0.50</div><div class="note">Standardized mean difference</div></div>
+    <div class="metric"><div class="k">Distribution overlap</div><div class="v" id="overlapOut">80.3%</div><div class="note">Equal-SD normal model</div></div>
+  </div>
+  <div class="interpret" id="interpretation" aria-live="polite">The group means are half a pooled standard deviation apart. The distributions still overlap substantially.</div>
+  <div class="formula">Cohen's d = (M₂ − M₁) ÷ SD<sub>pooled</sub></div>
+</section>
+
+<section class="panel" id="experimentPanel">
+  <div class="panel-title">Experiment with the distributions</div>
+  <p class="sub">Adjust the sliders and observe what changes. Group 1 is held at a mean of 50; Group 2 moves relative to it.</p>
+  <div class="controls">
+    <div class="control">
+      <div class="control-top"><label for="difference">Mean difference</label><output class="value" id="differenceValue">5</output></div>
+      <input id="difference" type="range" min="0" max="30" step=".5" value="5">
+      <div class="range-labels"><span>0</span><span>30 points</span></div>
+      <div class="help">Move the Group 2 mean farther from or closer to Group 1.</div>
+    </div>
+    <div class="control">
+      <div class="control-top"><label for="sd">Standard deviation</label><output class="value" id="sdValue">10</output></div>
+      <input id="sd" type="range" min="3" max="20" step=".5" value="10">
+      <div class="range-labels"><span>3</span><span>20 points</span></div>
+      <div class="help">Change the spread of scores within both groups. Both groups use the same SD here.</div>
+    </div>
+    <div class="control">
+      <div class="control-top"><label for="sample">Participants per group</label><output class="value" id="sampleValue">50</output></div>
+      <input id="sample" type="range" min="10" max="500" step="10" value="50">
+      <div class="range-labels"><span>10</span><span>500 people</span></div>
+      <div class="help">Change sample size. Notice that Cohen's d does not change just because n changes.</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">What should you notice?</div>
+  <div class="learning-grid">
+    <div class="callout"><h3>Mean difference increases</h3><p>With variability held constant, the distributions move farther apart and Cohen's d increases.</p></div>
+    <div class="callout"><h3>Variability increases</h3><p>With the mean difference held constant, the curves spread out, overlap increases, and Cohen's d decreases.</p></div>
+    <div class="callout"><h3>Sample size increases</h3><p>Cohen's d stays the same. A larger sample can make an estimate more precise and increase statistical power.</p></div>
+    <div class="callout"><h3>Significance is different</h3><p>A p-value addresses evidence against a null hypothesis; effect size describes the magnitude of a difference. They answer different questions.</p></div>
+  </div>
+  <p class="disclaimer">Model assumptions: two independent groups with normally distributed scores and equal standard deviations. The overlap percentage is a theoretical estimate for this equal-SD normal model. The graph is illustrative, not a plot of sampled participant data.</p>
+</section>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const diff = $('difference'), sd = $('sd'), sample = $('sample');
+  let currentMode = 'guided';
+  const mean1 = 50;
+  const normal = z => Math.exp(-.5*z*z) / Math.sqrt(2*Math.PI);
+  const overlapPct = d => 200 * (1 - (0.5 * (1 + erf(d / (2*Math.SQRT2)))));
+  function erf(x){
+    const sign = x < 0 ? -1 : 1; x = Math.abs(x);
+    const a1=.254829592,a2=-.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=.3275911;
+    const t=1/(1+p*x);
+    return sign*(1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x));
+  }
+  function setMode(mode){
+    currentMode=mode;
+    $('guidedMode').classList.toggle('active',mode==='guided');
+    $('experimentMode').classList.toggle('active',mode==='experiment');
+    $('guidedPanel').style.display=mode==='guided'?'block':'none';
+    $('experimentPanel').style.display=mode==='experiment'?'block':'none';
+  }
+  $('guidedMode').addEventListener('click',()=>setMode('guided'));
+  $('experimentMode').addEventListener('click',()=>setMode('experiment'));
+  function setValues(d,s=10,n=50){
+    diff.value=(d*s).toString(); sd.value=s; sample.value=n;
+    update();
+    document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.d)-d)<.001));
+  }
+  document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{
+    const d=Number(b.dataset.d); setValues(d,10,50);
+  }));
+  [diff,sd,sample].forEach(el=>el.addEventListener('input',()=>{
+    document.querySelectorAll('.preset').forEach(b=>b.classList.remove('active'));
+    update();
+  }));
+  function update(){
+    const delta=Number(diff.value), s=Number(sd.value), n=Number(sample.value);
+    const d=delta/s, m2=mean1+delta;
+    $('differenceValue').textContent=delta.toFixed(1);
+    $('sdValue').textContent=s.toFixed(1);
+    $('sampleValue').textContent=n;
+    $('diffOut').textContent=delta.toFixed(1);
+    $('sdOut').textContent=s.toFixed(1);
+    $('dOut').textContent=d.toFixed(2);
+    $('overlapOut').textContent=Math.max(0,Math.min(100,overlapPct(d))).toFixed(1)+'%';
+    const desc=d<.2?'very small':d<.5?'small':d<.8?'moderate':d<1.2?'large':'very large';
+    $('interpretation').textContent=`The means are ${d.toFixed(2)} pooled standard deviations apart. This is a ${desc} standardized difference in this example. The estimated overlap is ${Math.max(0,Math.min(100,overlapPct(d))).toFixed(1)}%.`;
+    draw(s,delta);
+  }
+  function draw(s,delta){
+    const W=815, left=55, base=300, top=25, height=245;
+    const min=20, max=90, x=v=>left+(v-min)/(max-min)*W;
+    const peak=1/(s*Math.sqrt(2*Math.PI));
+    const maxY=peak*1.12, y=v=>base-(v/maxY)*height;
+    const points1=[],points2=[];
+    for(let i=0;i<=280;i++){
+      const xv=min+(max-min)*i/280;
+      points1.push([x(xv),y(normal((xv-50)/s)/s)]);
+      points2.push([x(xv),y(normal((xv-(50+delta))/s)/s)]);
+    }
+    const path=pts=>'M '+pts.map(p=>p[0].toFixed(2)+' '+p[1].toFixed(2)).join(' L ')+' L '+pts[pts.length-1][0].toFixed(2)+' '+base+' L '+pts[0][0].toFixed(2)+' '+base+' Z';
+    $('area1').setAttribute('d',path(points1)); $('area2').setAttribute('d',path(points2));
+    const x1=x(50),x2=x(50+delta);
+    $('mean1line').setAttribute('x1',x1);$('mean1line').setAttribute('x2',x1);
+    $('mean2line').setAttribute('x1',x2);$('mean2line').setAttribute('x2',x2);
+    $('mean1label').setAttribute('x',Math.max(left,Math.min(left+W-120,x1-55)));
+    $('mean1label').textContent='Group 1 mean: 50';
+    $('mean2label').setAttribute('x',Math.max(left,Math.min(left+W-145,x2-55)));
+    $('mean2label').textContent='Group 2 mean: '+(50+delta).toFixed(1);
+    let grid='',ticks='';
+    for(let v=20;v<=90;v+=10){
+      const xx=x(v); grid+=`<line class="gridline" x1="${xx}" y1="${top}" x2="${xx}" y2="${base}"/>`;
+      ticks+=`<text class="axis-label" x="${xx}" y="320" text-anchor="middle">${v}</text>`;
+    }
+    $('grid').innerHTML=grid; $('ticks').innerHTML=ticks;
+  }
+  setMode('guided'); update();
+})();
+</script>
+</body>
+</html>
