@@ -13,27 +13,6 @@
 
 <body>
 
-<div class="container">
-
-    <h1>How Inferential Tests Work</h1>
-
-    <section class="learning-objectives">
-
-        <strong>Learning Objectives</strong>
-
-        <p>By the end of this lesson, you should be able to:</p>
-
-        <ul>
-            <li>Explain the purpose of inferential statistical tests.</li>
-            <li>Understand what a p-value represents.</li>
-            <li>Determine whether a result is statistically significant.</li>
-            <li>Explain the purpose of an effect size.</li>
-            <li>Distinguish statistical significance from the magnitude of a result.</li>
-        </ul>
-
-    </section>
-
-
     <!-- =========================
          INFERENTIAL STATISTICS
     ========================= -->
@@ -135,37 +114,10 @@
             The p-value ranges from
             <strong>0 to 1 (0% to 100%).</strong>
         </p>
-
-        <ul>
-            <li>
-                <strong>Small p-values:</strong>
-                Our observed results would be relatively
-                unusual if the null hypothesis were true.
-            </li>
-
-            <li>
-                <strong>Large p-values:</strong>
-                Our observed results are more consistent
-                with what we might observe if
-                the null hypothesis were true.
-            </li>
-        </ul>
-
-        <div class="highlight">
-
-            <strong>Remember:</strong>
-
             <p>
-                Generally, smaller p-values provide
-                stronger evidence against the null hypothesis.
+                Smaller p-values provide stronger supporting the alternate hypothesis.
             </p>
-
-            <p>
-                However, a p-value does not tell us
-                the probability that the null hypothesis
-                is true or false.
-            </p>
-
+<p>But how small is small enough?</p>
         </div>
 
     </section>
@@ -299,7 +251,7 @@
         <p>
             Inferential tests can be accompanied by
             an <strong>effect size</strong>
-            that helps us understand the magnitude
+            that helps us understand the magnitude (or "strength")
             of the results.
         </p>
 
@@ -312,9 +264,7 @@
 
         <p>
             Other times, an effect size needs
-            to be calculated separately,
-            such as Cramer's V for the
-            Chi-Square Test of Independence.
+            to be calculated seperately, using an additional test.
         </p>
 
         <p>
@@ -371,59 +321,6 @@
             the two groups is relatively
             small or large.
         </p>
-
-        <h3>Common Effect Sizes</h3>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Inferential Test</th>
-                    <th>Effect Size</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td>Pearson Correlation</td>
-                    <td>r (Pearson's correlation coefficient)</td>
-                </tr>
-
-                <tr>
-                    <td>Spearman Correlation</td>
-                    <td>ρ (Spearman's rho)</td>
-                </tr>
-
-                <tr>
-                    <td>Chi-Square Test of Independence</td>
-                    <td>Cramer's V</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        <div class="highlight">
-
-            <strong>Remember:</strong>
-
-            <p>
-                The p-value helps us determine
-                whether our results are statistically
-                significant.
-            </p>
-
-            <p>
-                The effect size helps us understand
-                how strong or large the observed
-                relationship, association, or difference is.
-            </p>
-
-        </div>
-
-    </section>
-
 
     <!-- =========================
          SIGNIFICANCE VS EFFECT SIZE
@@ -530,66 +427,6 @@
             </p>
 
         </div>
-
-    </section>
-
-
-    <!-- =========================
-         SUMMARY
-    ========================= -->
-
-    <section class="card">
-
-        <h2>Key Takeaways</h2>
-
-        <ul>
-
-            <li>
-                <strong>Inferential statistics</strong>
-                help us draw conclusions about
-                populations using sample data.
-            </li>
-
-            <li>
-                <strong>The p-value</strong>
-                helps us evaluate how compatible
-                our observed results are with
-                the null hypothesis.
-            </li>
-
-            <li>
-                <strong>Alpha (α)</strong>
-                is the significance threshold
-                used to evaluate the p-value.
-            </li>
-
-            <li>
-                <strong>p &lt; .05</strong>
-                indicates statistical significance
-                when α = .05.
-            </li>
-
-            <li>
-                <strong>p ≥ .05</strong>
-                indicates that the result
-                is not statistically significant
-                when α = .05.
-            </li>
-
-            <li>
-                <strong>Effect size</strong>
-                describes the magnitude
-                of a relationship,
-                association, or difference.
-            </li>
-
-            <li>
-                <strong>Statistical significance
-                does not necessarily mean
-                practical significance.</strong>
-            </li>
-
-        </ul>
 
     </section>
 
