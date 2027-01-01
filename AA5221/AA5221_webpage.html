@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,6 +24,8 @@
   --pale-blue: #eaf2f8;
 }
 
+/* GLOBAL */
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -47,7 +48,8 @@ a {
   text-decoration: none;
 }
 
-button, input {
+button,
+input {
   font: inherit;
 }
 
@@ -168,7 +170,7 @@ button, input {
 
 .resource-row {
   display: grid;
-  grid-template-columns: 38px minmax(0,1fr);
+  grid-template-columns: 38px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
   padding: 19px 10px;
@@ -205,7 +207,7 @@ button, input {
   line-height: 1.7;
 }
 
-/* INTERACTIVE TOOLS - SQUARE TILES */
+/* INTERACTIVE TOOLS - FLEXIBLE CARDS */
 
 .tools-section {
   background: transparent;
@@ -219,59 +221,75 @@ button, input {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px;
+  align-items: stretch;
 }
 
 .tool-tile {
-  aspect-ratio: 1 / 1;
   min-width: 0;
+  min-height: 180px;
+  height: 100%;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   text-align: center;
-  padding: 18px 14px;
+  padding: 24px 18px;
+
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 4px;
-  transition: transform .2s, border-color .2s, box-shadow .2s, background .2s;
+  border-radius: 6px;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    transform .2s,
+    border-color .2s,
+    box-shadow .2s,
+    background .2s;
 }
 
 .tool-tile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--bright-blue);
   box-shadow: 0 8px 22px rgba(23, 74, 115, .09);
-  background: #fff;
 }
 
 .tool-icon {
   width: 49px;
   height: 49px;
+
   display: grid;
   place-items: center;
+
   background: var(--pale-blue);
   color: var(--blue);
+
   font-size: 25px;
-  margin-bottom: 17px;
   border-radius: 50%;
+
+  margin-bottom: 16px;
   flex-shrink: 0;
 }
 
 .tool-info {
   min-width: 0;
+  width: 100%;
 }
 
 .tool-info h3 {
   font-size: 13px;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--navy);
   font-weight: 700;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .tool-info p {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--muted);
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .tool-tile:focus-visible {
@@ -304,26 +322,22 @@ button, input {
 
 /* RESPONSIVE DESIGN */
 
-@media(max-width:1000px) {
+@media (max-width: 1000px) {
   .resource-columns {
     gap: 28px;
     padding: 55px 5%;
   }
 
   .tool-grid {
-    gap: 11px;
+    gap: 12px;
   }
 
   .tool-tile {
-    padding: 12px 9px;
-  }
-
-  .tool-info p {
-    font-size: 9px;
+    padding: 20px 14px;
   }
 }
 
-@media(max-width:850px) {
+@media (max-width: 850px) {
   .navbar {
     padding: 15px 5%;
     align-items: flex-start;
@@ -346,19 +360,22 @@ button, input {
   }
 
   .tool-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .tool-tile {
-    padding: 12px;
+    min-height: 170px;
+    padding: 22px 16px;
   }
 
   .tool-info p {
-    display: none;
+    display: block;
+    font-size: 11px;
   }
 }
 
-@media(max-width:560px) {
+@media (max-width: 560px) {
   .navbar {
     flex-direction: column;
   }
@@ -391,12 +408,13 @@ button, input {
   }
 
   .tool-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 12px;
   }
 
   .tool-tile {
-    padding: 15px 10px;
+    min-height: 130px;
+    padding: 22px 20px;
   }
 
   .tool-icon {
@@ -407,7 +425,11 @@ button, input {
   }
 
   .tool-info h3 {
-    font-size: 12px;
+    font-size: 13px;
+  }
+
+  .tool-info p {
+    font-size: 11px;
   }
 
   .footer {
